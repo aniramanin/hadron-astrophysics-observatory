@@ -1867,3 +1867,125 @@ textarea.hud-text-input {
 .hud-dock-sub {
   color: var(--txt-3);
 }
+
+/* ---------- Telescope tools ---------- */
+.tele-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  color: var(--txt-2);
+  transition: all 0.2s var(--ease);
+}
+
+.tele-tool-btn:hover {
+  color: #ffffff;
+  border-color: var(--line-3);
+}
+
+.tele-tool-btn.is-on {
+  color: var(--mint);
+  border-color: var(--mint-40);
+  background: var(--mint-08);
+}
+
+.tele-fs-btn {
+  position: absolute;
+  z-index: 6;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line-2);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  color: var(--txt-1);
+  transition: all 0.2s var(--ease);
+}
+
+.tele-fs-btn:hover {
+  color: var(--mint);
+  border-color: var(--mint-40);
+}
+
+.tele-ocular:fullscreen {
+  background: #000;
+}
+
+.tele-shortcuts {
+  position: absolute;
+  z-index: 8;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(360px, calc(100% - 24px));
+  padding: 16px 18px;
+  background: rgba(6, 9, 8, 0.96);
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  font-size: 12.5px;
+  animation: hud-rise 0.25s var(--ease) both;
+}
+
+.tele-shortcuts-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.tele-shortcuts-head button {
+  color: var(--txt-3);
+  background: none;
+  border: 0;
+}
+
+.tele-shortcuts dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  align-items: center;
+}
+
+.tele-shortcuts dt {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--txt-3);
+}
+
+.tele-shortcuts dd {
+  margin: 0;
+  color: var(--txt-1);
+}
+
+.tele-shortcuts kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 6px;
+  border: 1px solid var(--line-3);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #ffffff;
+}
+
+/* Night vision: everything in deep red, preserving dark adaptation */
+.telescope-lab-root.night-vision {
+  filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.72) contrast(1.05);
+}

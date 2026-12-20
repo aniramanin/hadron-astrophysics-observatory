@@ -9,6 +9,10 @@ import {
   Clock,
   Crosshair,
   Eye,
+  Keyboard,
+  Maximize2,
+  Minimize2,
+  Moon,
   Focus,
   LocateFixed,
   MapPin,
@@ -234,6 +238,18 @@ export default function TelescopeObservatoryApp() {
   const [showBahtinov, setShowBahtinov] = useState<boolean>(false);
   const [showLabels, setShowLabels] = useState<boolean>(true);
 
+  // Night vision: astronomers use red light so their eyes stay dark-adapted.
+  const [nightMode, setNightMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('hadron_night_mode') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [showShortcuts, setShowShortcuts] = useState<boolean>(false);
+  const ocularRef = useRef<HTMLDivElement>(null);
+
   const [capturedFrames, setCapturedFrames] = useState<CapturedFrame[]>(() => {
     try {
       const raw = localStorage.getItem(STORAGE_FRAMES_KEY);
@@ -393,10 +409,84 @@ export default function TelescopeObservatoryApp() {
   }, [allCatalogObjects, activeSite.lat, lstHours, quickSearch]);
 
   const currentSpeed = SLEW_SPEEDS[slewSpeedIdx];
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('hadron_night_mode', nightMode ? '1' : '0');
+    } catch {
+      /* storage unavailable */
+    }
+  }, [nightMode]);
+
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(document.fullscreenElement === ocularRef.current);
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    const node = ocularRef.current;
+    if (!node) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen();
+    } else if (node.requestFullscreen) {
+      void node.requestFullscreen().catch(() => undefined);
+    }
+  }, []);
+
+  const captureRef = useRef<() => void>(() => undefined);
+  const nudgeRef = useRef<(dRa: number, dDec: number) => void>(() => undefined);
+
+  // Keyboard control of the telescope.
+  useEffect(() => {
+    if (activeView !== 'telescope') return;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const step = SLEW_SPEEDS[slewSpeedIdx].degPerPress;
+      let handled = true;
+      switch (e.key) {
+        case 'ArrowUp': nudgeRef.current(0, step); break;
+        case 'ArrowDown': nudgeRef.current(0, -step); break;
+        case 'ArrowLeft': nudgeRef.current(step, 0); break;
+        case 'ArrowRight': nudgeRef.current(-step, 0); break;
+        case '+': case '=':
+          setZoomFactor((z) => Math.min(8, Number((z * 1.25).toFixed(2)))); break;
+        case '-': case '_':
+          setZoomFactor((z) => Math.max(0.4, Number((z / 1.25).toFixed(2)))); break;
+        case '0': setZoomFactor(1); break;
+        case '1': case '2': case '3': case '4':
+          setSlewSpeedIdx(Number(e.key) - 1); break;
+        case 'c': case 'C': captureRef.current(); break;
+        case 'f': case 'F': toggleFullscreen(); break;
+        case 'n': case 'N': setNightMode((v) => !v); break;
+        case 'g': case 'G': setShowGrid((v) => !v); break;
+        case 'l': case 'L': setShowLabels((v) => !v); break;
+        case 'k': case 'K': setShowConstellations((v) => !v); break;
+        case 't': case 'T': setTrackingEnabled((v) => !v); break;
+        case '?': setShowShortcuts((v) => !v); break;
+        case 'Escape':
+          if (showShortcuts) setShowShortcuts(false);
+          else setSelectedObject(null);
+          break;
+        default: handled = false;
+      }
+      if (handled) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [activeView, slewSpeedIdx, toggleFullscreen, showShortcuts]);
   const fwhmArcsec = Number((seeingArcsec + Math.abs(focusMm) * 1.45).toFixed(2));
 
+  captureRef.current = handleCaptureFrame;
+  nudgeRef.current = nudgeMount;
+
   return (
-    <div className="telescope-lab-root h-full min-h-[600px] flex flex-col bg-[#030605] text-slate-100">
+    <div className={`telescope-lab-root${nightMode ? ' night-vision' : ''} h-full min-h-[600px] flex flex-col bg-[#030605] text-slate-100`}>
       {/* Sub-header for Telescope Observatory Modes */}
       <header className="flex items-center justify-between gap-8 px-6 py-2.5 border-b border-slate-800 bg-[#070B0A] shrink-0">
         <button
@@ -487,7 +577,26 @@ export default function TelescopeObservatoryApp() {
           </button>
         </nav>
 
-        <div className="shrink-0">
+        <div className="shrink-0 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setNightMode((v) => !v)}
+            title="Modo noturno (luz vermelha) — tecla N"
+            aria-label="Modo noturno (luz vermelha)"
+            aria-pressed={nightMode}
+            className={`tele-tool-btn${nightMode ? ' is-on' : ''}`}
+          >
+            <Moon className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowShortcuts((v) => !v)}
+            title="Atalhos de teclado — tecla ?"
+            aria-label="Atalhos de teclado"
+            className={`tele-tool-btn hidden md:inline-flex${showShortcuts ? ' is-on' : ''}`}
+          >
+            <Keyboard className="w-4 h-4" />
+          </button>
           <button
             type="button"
             onClick={handleCaptureFrame}
@@ -987,7 +1096,39 @@ export default function TelescopeObservatoryApp() {
           </aside>
 
           <main className="flex-1 flex flex-col min-w-0 min-h-0">
-            <div className="relative flex-1 flex min-h-0">
+            <div ref={ocularRef} className="tele-ocular relative flex-1 flex min-h-0">
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                title={isFullscreen ? 'Sair da tela cheia — tecla F' : 'Tela cheia — tecla F'}
+                aria-label={isFullscreen ? 'Sair da tela cheia' : 'Tela cheia'}
+                className="tele-fs-btn"
+              >
+                {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+              </button>
+
+              {showShortcuts && (
+                <div className="tele-shortcuts" role="dialog" aria-label="Atalhos de teclado">
+                  <div className="tele-shortcuts-head">
+                    <span>Atalhos de teclado</span>
+                    <button type="button" onClick={() => setShowShortcuts(false)} aria-label="Fechar">✕</button>
+                  </div>
+                  <dl>
+                    <dt><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd></dt><dd>Mover o telescópio</dd>
+                    <dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Velocidade da montagem</dd>
+                    <dt><kbd>+</kbd><kbd>−</kbd><kbd>0</kbd></dt><dd>Zoom / zoom original</dd>
+                    <dt><kbd>C</kbd></dt><dd>Capturar frame</dd>
+                    <dt><kbd>F</kbd></dt><dd>Tela cheia</dd>
+                    <dt><kbd>N</kbd></dt><dd>Modo noturno</dd>
+                    <dt><kbd>G</kbd></dt><dd>Grade de coordenadas</dd>
+                    <dt><kbd>K</kbd></dt><dd>Constelações</dd>
+                    <dt><kbd>L</kbd></dt><dd>Nomes dos objetos</dd>
+                    <dt><kbd>T</kbd></dt><dd>Rastreamento sideral</dd>
+                    <dt><kbd>Esc</kbd></dt><dd>Fechar ficha do objeto</dd>
+                  </dl>
+                </div>
+              )}
+
               <TelescopeViewport
                 ref={viewportRef}
                 centerRaHours={mountRaHours}
@@ -1042,7 +1183,7 @@ export default function TelescopeObservatoryApp() {
                     {selectedObject.notes}
                   </p>
 
-                  <div className="grid grid-cols-3 gap-2 mt-3 pt-2.5 border-t border-slate-800 font-mono text-[11px]">
+                  <div className="grid grid-cols-[auto_auto_1fr] gap-x-4 gap-y-2 mt-3 pt-2.5 border-t border-slate-800 font-mono text-[11px]">
                     <div>
                       <span className="text-slate-500 block">Magnitude</span>
                       <span className="text-slate-100">{selectedObject.magnitude.toFixed(1)}</span>
@@ -1053,7 +1194,7 @@ export default function TelescopeObservatoryApp() {
                     </div>
                     <div>
                       <span className="text-slate-500 block">Distância</span>
-                      <span className="text-slate-100 truncate block">{selectedObject.distanceLabel}</span>
+                      <span className="text-slate-100 block break-words">{selectedObject.distanceLabel}</span>
                     </div>
                   </div>
 

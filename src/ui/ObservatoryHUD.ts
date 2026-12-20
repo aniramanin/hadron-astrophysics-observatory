@@ -38,7 +38,7 @@ import {
 } from '../data/tabularParser.ts';
 import { HadronLabScene } from '../scene/HadronLabScene.ts';
 import { renderScientificChart } from './scientificChart.ts';
-import { LOCALES, getLocale, onLocaleChange, setLocale } from '../i18n/i18n.ts';
+import { LOCALES, getLocale, onLocaleChange, setLocale, t } from '../i18n/i18n.ts';
 import { publicAsset } from '../data/runtime.ts';
 import { createElement } from 'react';
 import { createRoot, Root } from 'react-dom/client';
@@ -217,7 +217,22 @@ export class ObservatoryHUD {
     onLocaleChange(() => {
       if (this.isReactModule(this.activeTab)) this.renderTopbar();
       else this.render();
+      this.updateDocumentTitle(this.activeTab);
     });
+
+    const moduleFromHash = (): SimulationModuleId => {
+      const raw = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+      const ids = Object.values(SimulationModuleId) as string[];
+      return ids.includes(raw) ? (raw as SimulationModuleId) : SimulationModuleId.LAB_DASHBOARD;
+    };
+    window.addEventListener('popstate', () => this.goTo(moduleFromHash(), true));
+    window.addEventListener('hashchange', () => {
+      const id = moduleFromHash();
+      if (id !== this.activeTab) this.goTo(id, true);
+    });
+    const initial = moduleFromHash();
+    if (initial !== SimulationModuleId.LAB_DASHBOARD) this.goTo(initial, true);
+    else this.updateDocumentTitle(initial);
 
     window.addEventListener('keydown', (e) => {
       const target = e.target as HTMLElement | null;
@@ -478,13 +493,28 @@ export class ObservatoryHUD {
     return wrap;
   }
 
-  private goTo(id: SimulationModuleId): void {
+  private goTo(id: SimulationModuleId, fromHistory = false): void {
+    if (!fromHistory) {
+      // Every module has its own link (…/#telescope) and works with the browser's back button.
+      const hash = id === SimulationModuleId.LAB_DASHBOARD ? ' ' : `#${id}`;
+      if (location.hash !== hash.trim()) {
+        history.pushState({ module: id }, '', hash === ' ' ? location.pathname + location.search : hash);
+      }
+    }
+    this.updateDocumentTitle(id);
     this.activeTab = id;
     if (this.isPhysicsModule(id)) {
       this.scene.setActiveModule(id);
     } else {
       this.render();
     }
+  }
+
+  private updateDocumentTitle(id: SimulationModuleId): void {
+    document.title =
+      id === SimulationModuleId.LAB_DASHBOARD
+        ? 'hadron — Astrophysics Observatory'
+        : `${t(TAB_LABELS[id])} · hadron`;
   }
 
   private renderDashboard(): void {
