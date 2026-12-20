@@ -40,6 +40,22 @@ import { HadronLabScene } from '../scene/HadronLabScene.ts';
 import { renderScientificChart } from './scientificChart.ts';
 import { LOCALES, getLocale, onLocaleChange, setLocale, t } from '../i18n/i18n.ts';
 import { publicAsset } from '../data/runtime.ts';
+import {
+  FACEBOOK_ENABLED,
+  addMember,
+  approveRequest,
+  dismissRequest,
+  gateEnabled,
+  getAuthState,
+  hasAccess,
+  initAuth,
+  listMembers,
+  listRequests,
+  onAuthChange,
+  removeMember,
+  signIn,
+  signOut,
+} from '../auth/auth.ts';
 import { createElement } from 'react';
 import { createRoot, Root } from 'react-dom/client';
 import BlackHoleLabApp from '../blackhole/BlackHoleLabApp.tsx';
@@ -59,6 +75,9 @@ const ICONS = {
   globe: `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.2"/><path d="M1.8 8h12.4M8 1.7c1.8 1.8 2.6 3.9 2.6 6.3S9.8 12.5 8 14.3M8 1.7C6.2 3.5 5.4 5.6 5.4 8s.8 4.5 2.6 6.3" stroke="currentColor" stroke-width="1.2"/></svg>`,
   arrow: `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   target: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><path d="M8 0.5v3M8 12.5v3M0.5 8h3M12.5 8h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`,
+  lock: `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7.5" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+  google: `<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>`,
+  facebook: `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877F2" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v2.9h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>`,
   ruler: `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 11.5 11.5 2 14 4.5 4.5 14z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 9.5l1.2 1.2M7 7.5l1.6 1.6M9 5.5l1.2 1.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`,
 };
 
@@ -205,6 +224,12 @@ export class ObservatoryHUD {
     mount.appendChild(this.root);
 
     this.buildShell();
+    initAuth();
+    onAuthChange(() => {
+      // Access may have just been granted on a 3D physics module: start its scene.
+      if (hasAccess() && this.isPhysicsModule(this.activeTab)) this.scene.setActiveModule(this.activeTab);
+      else this.render();
+    });
     this.render();
     let wasCompact = window.innerWidth < 1100;
     window.addEventListener('resize', () => {
@@ -307,8 +332,21 @@ export class ObservatoryHUD {
     this.reactModuleId = null;
   }
 
+  private isLocked(id: SimulationModuleId = this.activeTab): boolean {
+    return id !== SimulationModuleId.LAB_DASHBOARD && gateEnabled() && !hasAccess();
+  }
+
   private render(): void {
     this.renderTopbar();
+
+    if (this.isLocked()) {
+      this.scene.setViewportSuppressed(true);
+      this.unmountReactLab();
+      this.bodyEl.classList.remove('hud-body-bh', 'hud-hidden');
+      this.bodyEl.replaceChildren();
+      this.renderGate();
+      return;
+    }
 
     if (this.isReactModule(this.activeTab)) {
       this.scene.setViewportSuppressed(true);
@@ -465,6 +503,8 @@ export class ObservatoryHUD {
       actions.append(unitBtn, toggleBtn);
     }
 
+    if (gateEnabled()) actions.appendChild(this.buildAccountButton());
+
     row.append(brand, nav, actions);
     this.topbarEl.appendChild(row);
     const activeBtn = nav.querySelector<HTMLElement>('.hud-nav-btn.active');
@@ -503,7 +543,7 @@ export class ObservatoryHUD {
     }
     this.updateDocumentTitle(id);
     this.activeTab = id;
-    if (this.isPhysicsModule(id)) {
+    if (this.isPhysicsModule(id) && !this.isLocked(id)) {
       this.scene.setActiveModule(id);
     } else {
       this.render();
@@ -515,6 +555,273 @@ export class ObservatoryHUD {
       id === SimulationModuleId.LAB_DASHBOARD
         ? 'hadron — Astrophysics Observatory'
         : `${t(TAB_LABELS[id])} · hadron`;
+  }
+
+  // ---------------------------------------------------------------- access
+
+  private buildAccountButton(): HTMLElement {
+    const st = getAuthState();
+    if (!st.user) {
+      const btn = el('button', 'hud-signin-btn', st.status === 'loading' ? '…' : 'Entrar');
+      btn.type = 'button';
+      btn.disabled = st.status === 'loading';
+      btn.addEventListener('click', () => this.openSignIn());
+      return btn;
+    }
+    const wrap = el('div', 'hud-account');
+    const trigger = el('button', 'hud-avatar-btn');
+    trigger.type = 'button';
+    trigger.setAttribute('aria-label', 'Minha conta');
+    trigger.setAttribute('aria-haspopup', 'true');
+    trigger.appendChild(this.avatar(st.user.name, st.user.photo));
+    const panel = el('div', 'hud-account-panel');
+    const who = el('div', 'hud-account-who');
+    who.setAttribute('data-no-i18n', '');
+    who.append(el('strong', '', st.user.name), el('span', '', st.user.email ?? ''));
+    panel.appendChild(who);
+    const status = el(
+      'div',
+      `hud-account-status${st.status === 'member' ? ' is-member' : ''}`,
+      st.status === 'member' ? (st.isAdmin ? 'Administrador' : 'Membro') : 'Acesso em análise'
+    );
+    panel.appendChild(status);
+    if (st.isAdmin) {
+      const admin = el('button', 'hud-account-item', 'Gerenciar acessos');
+      admin.type = 'button';
+      admin.addEventListener('click', () => {
+        wrap.classList.remove('open');
+        this.openAdminPanel();
+      });
+      panel.appendChild(admin);
+    }
+    const out = el('button', 'hud-account-item', 'Sair');
+    out.type = 'button';
+    out.addEventListener('click', () => {
+      wrap.classList.remove('open');
+      void signOut();
+    });
+    panel.appendChild(out);
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = wrap.classList.toggle('open');
+      if (open) document.addEventListener('click', () => wrap.classList.remove('open'), { once: true });
+    });
+    panel.addEventListener('click', (e) => e.stopPropagation());
+    wrap.append(trigger, panel);
+    return wrap;
+  }
+
+  private avatar(name: string, photo: string | null, size = 30): HTMLElement {
+    const a = el('span', 'hud-avatar');
+    a.style.width = a.style.height = `${size}px`;
+    if (photo) {
+      const img = el('img');
+      img.src = photo;
+      img.alt = '';
+      img.referrerPolicy = 'no-referrer';
+      a.appendChild(img);
+    } else {
+      a.textContent = (name.trim()[0] ?? '?').toUpperCase();
+    }
+    return a;
+  }
+
+  private signInButtons(): HTMLElement {
+    const box = el('div', 'hud-auth-buttons');
+    const google = el('button', 'hud-auth-btn');
+    google.type = 'button';
+    google.innerHTML = `${ICONS.google}<span>Continuar com Google</span>`;
+    google.addEventListener('click', () => void signIn('google'));
+    box.appendChild(google);
+    if (FACEBOOK_ENABLED) {
+      const fb = el('button', 'hud-auth-btn');
+      fb.type = 'button';
+      fb.innerHTML = `${ICONS.facebook}<span>Continuar com Facebook</span>`;
+      fb.addEventListener('click', () => void signIn('facebook'));
+      box.appendChild(fb);
+    }
+    const err = getAuthState().error;
+    if (err) box.appendChild(el('p', 'hud-auth-error', err));
+    return box;
+  }
+
+  /** Opening any tool while signed out lands on the gate for that tool. */
+  private openSignIn(): void {
+    if (this.activeTab === SimulationModuleId.LAB_DASHBOARD) this.goTo(SimulationModuleId.TELESCOPE);
+    else this.render();
+  }
+
+  private renderGate(): void {
+    const st = getAuthState();
+    const wrap = el('section', 'hud-gate');
+    const card = el('div', 'hud-gate-card');
+    const icon = el('div', 'hud-gate-icon');
+    icon.innerHTML = ICONS.lock;
+    card.appendChild(icon);
+
+    if (st.status === 'loading') {
+      card.append(el('h1', 'hud-gate-title', 'Verificando seu acesso…'));
+    } else if (st.status === 'pending' && st.user) {
+      card.append(
+        el('h1', 'hud-gate-title', 'Seu acesso está em análise'),
+        el(
+          'p',
+          'hud-gate-text',
+          'Recebemos seu pedido. Assim que a equipe Hadron liberar sua conta, as ferramentas abrem automaticamente.'
+        )
+      );
+      const who = el('div', 'hud-gate-who');
+      who.setAttribute('data-no-i18n', '');
+      const txt = el('div');
+      txt.append(el('strong', '', st.user.name), el('span', '', st.user.email ?? ''));
+      who.append(this.avatar(st.user.name, st.user.photo, 36), txt);
+      card.appendChild(who);
+      if (st.error) card.appendChild(el('p', 'hud-auth-error', st.error));
+      const row = el('div', 'hud-gate-actions');
+      const back = el('button', 'hud-cta hud-cta-ghost', 'Voltar ao início');
+      back.type = 'button';
+      back.addEventListener('click', () => this.goTo(SimulationModuleId.LAB_DASHBOARD));
+      const out = el('button', 'hud-cta hud-cta-ghost', 'Usar outra conta');
+      out.type = 'button';
+      out.addEventListener('click', () => void signOut());
+      row.append(back, out);
+      card.appendChild(row);
+    } else {
+      card.append(
+        el('h1', 'hud-gate-title', 'Área exclusiva para membros'),
+        el(
+          'p',
+          'hud-gate-text',
+          `${t(TAB_LABELS[this.activeTab] ?? '')} e as demais ferramentas do Hadron são exclusivas para alunos e membros. Entre com sua conta para continuar.`
+        ),
+        this.signInButtons()
+      );
+      const back = el('button', 'hud-gate-link', 'Voltar ao início');
+      back.type = 'button';
+      back.addEventListener('click', () => this.goTo(SimulationModuleId.LAB_DASHBOARD));
+      card.appendChild(back);
+    }
+    wrap.appendChild(card);
+    this.bodyEl.appendChild(wrap);
+  }
+
+  private openAdminPanel(): void {
+    document.querySelector('.hud-modal-backdrop')?.remove();
+    const backdrop = el('div', 'hud-modal-backdrop');
+    const modal = el('div', 'hud-modal');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    const head = el('div', 'hud-modal-head');
+    head.appendChild(el('h2', 'hud-modal-title', 'Gerenciar acessos'));
+    const close = el('button', 'hud-modal-close', '×');
+    close.type = 'button';
+    close.setAttribute('aria-label', 'Fechar');
+    head.appendChild(close);
+    const body = el('div', 'hud-modal-body');
+    modal.append(head, body);
+    backdrop.appendChild(modal);
+    document.body.appendChild(backdrop);
+    const dismiss = () => {
+      backdrop.remove();
+      document.removeEventListener('keydown', onKey);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && dismiss();
+    document.addEventListener('keydown', onKey);
+    close.addEventListener('click', dismiss);
+    backdrop.addEventListener('click', (e) => e.target === backdrop && dismiss());
+
+    const load = async () => {
+      body.replaceChildren(el('p', 'hud-modal-muted', 'Carregando…'));
+      try {
+        const [requests, members] = await Promise.all([listRequests(), listMembers()]);
+        body.replaceChildren();
+
+        // Add by e-mail
+        const form = el('form', 'hud-admin-add');
+        const input = el('input', 'hud-admin-input');
+        input.type = 'email';
+        input.required = true;
+        input.placeholder = 'email@exemplo.com';
+        input.setAttribute('aria-label', 'E-mail do novo membro');
+        const add = el('button', 'hud-cta hud-cta-primary', 'Liberar acesso');
+        add.type = 'submit';
+        form.append(input, add);
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          add.disabled = true;
+          try {
+            await addMember(input.value);
+            await load();
+          } catch (err) {
+            add.disabled = false;
+            alert((err as Error).message);
+          }
+        });
+        body.append(
+          el('p', 'hud-modal-muted', 'Libere pelo e-mail que a pessoa usa no Google ou no Facebook.'),
+          form
+        );
+
+        const section = (title: string, count: number) => {
+          const h = el('h3', 'hud-admin-sec');
+          h.append(document.createTextNode(title), el('span', 'hud-admin-count', String(count)));
+          return h;
+        };
+        const row = (name: string, email: string, photo: string | null, buttons: HTMLElement[]) => {
+          const r = el('div', 'hud-admin-row');
+          const who = el('div', 'hud-admin-who');
+          who.setAttribute('data-no-i18n', '');
+          const txt = el('div');
+          txt.append(el('strong', '', name || email), el('span', '', email));
+          who.append(this.avatar(name || email, photo, 32), txt);
+          const acts = el('div', 'hud-admin-acts');
+          acts.append(...buttons);
+          r.append(who, acts);
+          return r;
+        };
+        const action = (label: string, primary: boolean, fn: () => Promise<void>) => {
+          const b = el('button', `hud-admin-btn${primary ? ' is-primary' : ''}`, label);
+          b.type = 'button';
+          b.addEventListener('click', async () => {
+            b.disabled = true;
+            try {
+              await fn();
+              await load();
+            } catch (err) {
+              b.disabled = false;
+              alert((err as Error).message);
+            }
+          });
+          return b;
+        };
+
+        body.appendChild(section('Pedidos de acesso', requests.length));
+        if (!requests.length) body.appendChild(el('p', 'hud-modal-muted', 'Nenhum pedido no momento.'));
+        for (const r of requests) {
+          body.appendChild(
+            row(r.name, r.email ?? '—', r.photo, [
+              action('Aprovar', true, () => approveRequest(r)),
+              action('Recusar', false, () => dismissRequest(r)),
+            ])
+          );
+        }
+
+        body.appendChild(section('Membros', members.length));
+        if (!members.length) body.appendChild(el('p', 'hud-modal-muted', 'Nenhum membro ainda.'));
+        for (const m of members) {
+          body.appendChild(
+            row(m.name, m.email, null, [
+              action('Remover', false, async () => {
+                if (confirm(`Remover o acesso de ${m.email}?`)) await removeMember(m.email);
+              }),
+            ])
+          );
+        }
+      } catch (err) {
+        body.replaceChildren(el('p', 'hud-auth-error', (err as Error).message || 'Erro ao carregar.'));
+      }
+    };
+    void load();
   }
 
   private renderDashboard(): void {
@@ -563,8 +870,10 @@ export class ObservatoryHUD {
       card.type = 'button';
       card.style.animationDelay = `${0.03 * idx}s`;
       const head = el('div', 'hud-module-top');
-      const go = el('span', 'hud-module-go');
-      go.innerHTML = ICONS.arrow;
+      const locked = gateEnabled() && !hasAccess();
+      const go = el('span', `hud-module-go${locked ? ' is-locked' : ''}`);
+      go.innerHTML = locked ? ICONS.lock : ICONS.arrow;
+      if (locked) go.title = 'Exclusivo para membros';
       head.append(el('div', 'hud-module-title', titleText), go);
       card.append(head, el('div', 'hud-module-desc', desc));
       card.addEventListener('click', onClick);

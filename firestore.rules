@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// Hadron access control.
+//   admins/{email}   — who can manage access (create these by hand in the Firebase console)
+//   members/{email}  — who can use the observatory's tools ({ active: true })
+//   requests/{uid}   — sign-ins waiting for approval
+// Document IDs are lowercase e-mail addresses.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function myEmail() {
+      return request.auth.token.email != null ? request.auth.token.email.lower() : '';
+    }
+    function isAdmin() {
+      return signedIn() && myEmail() != ''
+        && exists(/databases/$(database)/documents/admins/$(myEmail()));
+    }
+
+    match /admins/{email} {
+      allow read: if signedIn() && (email == myEmail() || isAdmin());
+      allow write: if false;
+    }
+
+    match /members/{email} {
+      allow read: if signedIn() && (email == myEmail() || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    match /requests/{uid} {
+      allow read, delete: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if signedIn() && request.auth.uid == uid;
+    }
+  }
+}
