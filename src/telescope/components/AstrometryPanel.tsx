@@ -102,6 +102,9 @@ function TeamFields({ team, onChange, compact = false }: { team: ReportTeam; onC
   );
 }
 
+// the report's own print button needs JS, which the sandbox blocks; the viewer bar has one instead
+const HIDE_INNER_PRINT = '<style>[onclick*="print"]{display:none!important}</style>';
+
 function ReportViewer({ html, title, onClose }: { html: string; title: string; onClose: () => void }) {
   const frame = useRef<HTMLIFrameElement>(null);
   return (
@@ -118,7 +121,7 @@ function ReportViewer({ html, title, onClose }: { html: string; title: string; o
         </div>
       </div>
       {/* no scripts: the report is static HTML from the Astrometry */}
-      <iframe ref={frame} className="astro-viewer-frame" title={title} sandbox="allow-same-origin allow-modals" srcDoc={html} />
+      <iframe ref={frame} className="astro-viewer-frame" title={title} sandbox="allow-same-origin allow-modals" srcDoc={html + HIDE_INNER_PRINT} />
     </div>
   );
 }
