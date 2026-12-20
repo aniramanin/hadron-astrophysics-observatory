@@ -39,6 +39,7 @@ import {
 import { HadronLabScene } from '../scene/HadronLabScene.ts';
 import { renderScientificChart } from './scientificChart.ts';
 import { LOCALES, getLocale, onLocaleChange, setLocale } from '../i18n/i18n.ts';
+import { publicAsset } from '../data/runtime.ts';
 import { createElement } from 'react';
 import { createRoot, Root } from 'react-dom/client';
 import BlackHoleLabApp from '../blackhole/BlackHoleLabApp.tsx';
@@ -54,7 +55,6 @@ import {
 
 const ICONS = {
   globe: `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.2"/><path d="M1.8 8h12.4M8 1.7c1.8 1.8 2.6 3.9 2.6 6.3S9.8 12.5 8 14.3M8 1.7C6.2 3.5 5.4 5.6 5.4 8s.8 4.5 2.6 6.3" stroke="currentColor" stroke-width="1.2"/></svg>`,
-  logo: `<svg class="hud-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="5.6" stroke="currentColor" stroke-width="1.4" transform="rotate(-28 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.6" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.1" transform="rotate(32 16 16)"/><circle cx="27.4" cy="10.2" r="1.6" fill="#ffffff"/></svg>`,
   arrow: `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   target: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><path d="M8 0.5v3M8 12.5v3M0.5 8h3M12.5 8h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`,
   ruler: `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 11.5 11.5 2 14 4.5 4.5 14z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 9.5l1.2 1.2M7 7.5l1.6 1.6M9 5.5l1.2 1.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`,
@@ -343,7 +343,7 @@ export class ObservatoryHUD {
     const brand = el('button', 'hud-brand');
     brand.type = 'button';
     brand.setAttribute('aria-label', 'Hadron — voltar ao Observatório');
-    brand.innerHTML = `${ICONS.logo}<span class="hud-brand-text"><span class="hud-brand-title">Hadron</span><span class="hud-brand-sub">Astrophysics Observatory</span></span>`;
+    brand.innerHTML = `<img class="hud-brand-logo" src="${publicAsset('brand/hadron-logo.png')}" alt="hadron" width="92" height="21" /><span class="hud-brand-divider"></span><span class="hud-brand-sub" data-no-i18n>Astrophysics<br/>Observatory</span>`;
     brand.addEventListener('click', () => this.goTo(SimulationModuleId.LAB_DASHBOARD));
 
     const telemetry = el('div', 'hud-telemetry');

@@ -528,11 +528,25 @@
   text-align: left;
 }
 
-.hud-brand-mark {
-  width: 30px;
-  height: 30px;
+.hud-brand-logo {
+  display: block;
+  height: 21px;
+  width: auto;
   flex: none;
-  color: var(--mint);
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: filter 0.3s var(--ease);
+}
+
+.hud-brand:hover .hud-brand-logo {
+  filter: drop-shadow(0 0 10px rgba(17, 196, 160, 0.55));
+}
+
+.hud-brand-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--line-3);
+  flex: none;
 }
 
 .hud-brand-text {
@@ -551,9 +565,9 @@
 }
 
 .hud-brand-sub {
-  margin-top: 3px;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 8.5px;
+  line-height: 1.35;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--mint);
@@ -2196,7 +2210,8 @@ textarea.hud-text-input {
   .hud-topbar-row {
     padding: 0 14px;
   }
-  .hud-brand-sub {
+  .hud-brand-sub,
+  .hud-brand-divider {
     display: none;
   }
   .hud-viewer-label.tr,
