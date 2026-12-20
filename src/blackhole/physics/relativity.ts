@@ -1,3 +1,4 @@
+import { localeTag } from '../../i18n/i18n.ts';
 export const G_CONST = 6.6743e-11; // m^3 kg^-1 s^-2
 export const C_CONST = 299792458; // m/s
 export const SOLAR_MASS_KG = 1.98847e30; // kg
@@ -397,7 +398,7 @@ export function formatClockDisplay(totalSeconds: number): {
   if (years >= 1e6) {
     sub = `${(totalSeconds / SECONDS_PER_YEAR).toExponential(2)} anos`;
   } else if (years > 0) {
-    sub = `${years.toLocaleString('pt-BR')} ${years === 1 ? 'ano' : 'anos'}, ${days} d`;
+    sub = `${years.toLocaleString(localeTag())} ${years === 1 ? 'ano' : 'anos'}, ${days} d`;
   } else if (days > 0) {
     sub = `${days} ${days === 1 ? 'dia' : 'dias'}`;
   }
@@ -412,7 +413,7 @@ export function formatDistancePt(meters: number): string {
   if (!Number.isFinite(meters)) return '—';
   if (meters < 1000) return `${meters.toFixed(1)} m`;
   const km = meters / 1000;
-  if (km < 1e6) return `${km.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} km`;
+  if (km < 1e6) return `${km.toLocaleString(localeTag(), { maximumFractionDigits: 1 })} km`;
   const au = meters / 1.495978707e11;
   if (au < 0.05) return `${(km / 1e6).toFixed(2)} milhões km`;
   if (au < 1000) return `${au.toFixed(2)} UA`;

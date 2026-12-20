@@ -1,3 +1,4 @@
+import { fetchNetworkLocation, fetchReverseGeocode } from '../../data/runtime.ts';
 import { ObservatorySite } from './types.ts';
 
 export interface GeoDetectionResult {
@@ -57,10 +58,7 @@ export async function reverseGeocodeLabel(
   lon: number
 ): Promise<{ city: string; region: string } | null> {
   try {
-    const resp = await fetch(
-      `/api/reverse-geocode?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`,
-      { signal: AbortSignal.timeout(4500) }
-    );
+    const resp = await fetchReverseGeocode(lat, lon, AbortSignal.timeout(4500));
     if (!resp.ok) return null;
     const data = (await resp.json()) as { city?: string; region?: string };
     if (data.city) {
@@ -77,9 +75,7 @@ export async function reverseGeocodeLabel(
 
 export async function detectNetworkLocation(): Promise<GeoDetectionResult | null> {
   try {
-    const resp = await fetch('/api/geolocate', {
-      signal: AbortSignal.timeout(4500),
-    });
+    const resp = await fetchNetworkLocation(AbortSignal.timeout(4500));
     if (!resp.ok) return null;
     const data = (await resp.json()) as {
       lat?: number;

@@ -1,3 +1,4 @@
+import { localeTag } from '../../i18n/i18n.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import { BRIGHT_STARS, CONSTELLATION_LINES } from '../astronomy/catalog.ts';
 import {
@@ -418,7 +419,7 @@ export const SkyDomeMap: React.FC<SkyDomeMapProps> = ({
           <h2 className="text-sm font-semibold text-slate-100">{title}</h2>
           <p className="text-[11px] text-slate-400 mt-0.5">
             {subtitle ||
-              `${site.name} · ${simDate.toLocaleDateString('pt-BR')} às ${simDate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })} · Clique para apontar`}
+              `${site.name} · ${simDate.toLocaleDateString(localeTag())} às ${simDate.toLocaleTimeString(localeTag(), { hour: '2-digit', minute: '2-digit' })} · Clique para apontar`}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-300">

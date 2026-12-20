@@ -1,4 +1,5 @@
 import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { publicAsset, skyTileUrl } from '../../data/runtime.ts';
 import {
   BRIGHT_STARS,
   CONSTELLATION_LINES,
@@ -55,11 +56,11 @@ interface TelescopeViewportProps {
 }
 
 const PLANET_IMAGE_PATHS: Record<string, string> = {
-  moon: '/assets/planets/moon.jpg',
-  saturn: '/assets/planets/saturn.jpg',
-  jupiter: '/assets/planets/jupiter.jpg',
-  mars: '/assets/planets/mars.jpg',
-  venus: '/assets/planets/venus.jpg',
+  moon: publicAsset('assets/planets/moon.jpg'),
+  saturn: publicAsset('assets/planets/saturn.jpg'),
+  jupiter: publicAsset('assets/planets/jupiter.jpg'),
+  mars: publicAsset('assets/planets/mars.jpg'),
+  venus: publicAsset('assets/planets/venus.jpg'),
 };
 
 interface LoadedSkyTile {
@@ -269,7 +270,7 @@ export const TelescopeViewport = React.forwardRef<
       setSkyLoading(true);
       const requestFov = Math.min(32, Math.max(0.16, effectiveFovDeg * 1.42));
       const raDeg = centerRaHours * 15;
-      const url = `/api/sky-tile?hips=${encodeURIComponent(targetHips)}&ra=${raDeg.toFixed(4)}&dec=${centerDecDeg.toFixed(4)}&fov=${requestFov.toFixed(4)}&width=768`;
+      const url = skyTileUrl(targetHips, raDeg, centerDecDeg, requestFov, 768);
 
       try {
         const resp = await fetch(url, { signal: controller.signal });

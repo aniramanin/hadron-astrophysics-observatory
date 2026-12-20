@@ -1,3 +1,4 @@
+import { localeTag } from '../i18n/i18n.ts';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Camera,
@@ -578,7 +579,7 @@ export default function TelescopeObservatoryApp() {
             <span>{activeSite.name}</span>
             <span className="text-slate-600">·</span>
             <span className="font-mono text-slate-200">
-              {simDate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+              {simDate.toLocaleTimeString(localeTag(), { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
             </span>
           </button>
           <button
@@ -1269,7 +1270,7 @@ export default function TelescopeObservatoryApp() {
                     <div className="p-2.5 bg-[#030605] border border-slate-800">
                       <span className="text-[10px] text-slate-500 block">Hora Local</span>
                       <span className="text-slate-100 text-sm font-semibold">
-                        {simDate.toLocaleTimeString('pt-BR')}
+                        {simDate.toLocaleTimeString(localeTag())}
                       </span>
                     </div>
                     <div className="p-2.5 bg-[#030605] border border-slate-800">
@@ -1302,7 +1303,7 @@ export default function TelescopeObservatoryApp() {
                         Deslocamento: {timeOffsetHours >= 0 ? '+' : ''}{timeOffsetHours.toFixed(1)} h
                       </span>
                       <span className="text-amber-400">
-                        {simDate.toLocaleDateString('pt-BR')} · {simDate.toLocaleTimeString('pt-BR')}
+                        {simDate.toLocaleDateString(localeTag())} · {simDate.toLocaleTimeString(localeTag())}
                       </span>
                     </div>
                     <input

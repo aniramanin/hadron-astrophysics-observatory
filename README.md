@@ -11,6 +11,10 @@
 
 ---
 
+**🌐 Acesse no navegador:** https://aniramanin.github.io/hadron-astrophysics-observatory/
+
+**Idiomas:** English · Português · Español (seletor no canto superior direito)
+
 ## Visão geral
 
 Hadron é um observatório virtual inspirado nos painéis de controle de missão da NASA. Reúne simuladores
@@ -35,6 +39,19 @@ baseados em equações físicas consolidadas, solvers numéricos e integração 
 Interface no estilo *mission control*: fundo preto profundo, linhas finas, tipografia **Inter / Inter Tight**
 com dados em **IBM Plex Mono**, e um único tom de destaque, o verde-menta **`#11C4A0`**, aplicado em todo o
 app por meio de tokens de design (`src/index.css`).
+
+## Idiomas
+
+O app é trilíngue (EN / PT / ES). A camada de tradução fica em `src/i18n/`: um dicionário com cerca de
+1.700 entradas e um tradutor de interface que aplica o idioma escolhido em todos os módulos, inclusive
+nos textos desenhados em gráficos. A escolha fica salva no navegador.
+
+## Versão web (GitHub Pages)
+
+Cada push na branch `main` publica o site automaticamente pelo GitHub Actions
+(`.github/workflows/deploy-pages.yml`). Na versão web, as imagens reais do céu (CDS hips2fits) e a
+localização são buscadas direto do navegador. As consultas ao vivo ao NASA Exoplanet Archive, SIMBAD e
+arXiv, e os recursos de IA (Gemini), precisam do servidor e funcionam ao rodar o projeto localmente.
 
 ## Como rodar
 
@@ -65,7 +82,8 @@ src/
 ├── telescope/   Telescópio, efemérides e catálogo
 ├── engine/      Motor matemático e física de cada módulo
 ├── scene/       Cena 3D WebXR principal
-├── data/        Parsers FITS / CSV e API dos observatórios
+├── data/        Parsers FITS / CSV, API dos observatórios e modo estático
+├── i18n/        Idiomas (EN / PT / ES)
 └── ui/          Shell do observatório (HUD), gráficos e FITS
 server.ts        Servidor Express: proxies de arquivos científicos e Gemini
 ```

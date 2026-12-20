@@ -1,3 +1,4 @@
+import { localeTag } from '../../i18n/i18n.ts';
 import React, { useState } from 'react';
 import {
   ALL_PHASES,
@@ -115,7 +116,7 @@ export const HRDiagram: React.FC<HRDiagramProps> = ({
           <div className="text-right text-xs font-mono tabular-nums">
             <div className="text-amber-400 font-medium">{activePoint.title}</div>
             <div className="text-slate-400">
-              {activePoint.tempK.toLocaleString('pt-BR')} K ·{' '}
+              {activePoint.tempK.toLocaleString(localeTag())} K ·{' '}
               {activePoint.lumSolar >= 100
                 ? activePoint.lumSolar.toExponential(1)
                 : activePoint.lumSolar.toPrecision(2)}{' '}

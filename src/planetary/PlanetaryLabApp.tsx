@@ -1,3 +1,4 @@
+import { localeTag } from '../i18n/i18n.ts';
 import { HelpCircle, Info, X } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BottomControlDock } from './components/BottomControlDock.tsx';
@@ -9,7 +10,7 @@ import {
 import { TelemetryDrawer } from './components/TelemetryDrawer.tsx';
 import { CELESTIAL_BODIES, SPEED_PRESETS } from './data/solarSystemData.ts';
 
-const DATE_FORMATTER = new Intl.DateTimeFormat('pt-BR', {
+const dateFormatter = () => new Intl.DateTimeFormat(localeTag(), {
   day: '2-digit',
   month: 'short',
   year: 'numeric',
@@ -109,7 +110,7 @@ export default function PlanetaryLabApp() {
         </div>
 
         <div className="flex items-center gap-2 text-xs font-mono tabular-nums text-slate-200 whitespace-nowrap">
-          <span>{DATE_FORMATTER.format(new Date(telemetry.simDateMs))} UTC</span>
+          <span>{dateFormatter().format(new Date(telemetry.simDateMs))} UTC</span>
           <span className="hidden md:inline text-slate-600" aria-hidden="true">
             ·
           </span>

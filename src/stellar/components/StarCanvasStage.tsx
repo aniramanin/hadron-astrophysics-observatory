@@ -1,3 +1,4 @@
+import { localeTag } from '../../i18n/i18n.ts';
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -916,7 +917,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
           <div className="text-slate-400">
             T<sub className="text-[10px]">sup</sub>:{' '}
             <span className="text-slate-100 font-medium">
-              {metrics.surfaceTempK > 0 ? `${metrics.surfaceTempK.toLocaleString('pt-BR')} K` : '< 10⁻⁷ K (Horizonte)'}
+              {metrics.surfaceTempK > 0 ? `${metrics.surfaceTempK.toLocaleString(localeTag())} K` : '< 10⁻⁷ K (Horizonte)'}
             </span>
           </div>
           <div className="text-slate-400">

@@ -1,3 +1,4 @@
+import { localeTag } from '../../i18n/i18n.ts';
 import React from 'react';
 import {
   Play,
@@ -222,7 +223,7 @@ export const EvolutionControls: React.FC<EvolutionControlsProps> = ({
               {metrics.coreTempMK >= 1000
                 ? `${(metrics.coreTempMK / 1000).toFixed(1).replace('.', ',')} GK`
                 : metrics.coreTempMK >= 0.01
-                  ? `${metrics.coreTempMK.toLocaleString('pt-BR')} MK`
+                  ? `${metrics.coreTempMK.toLocaleString(localeTag())} MK`
                   : '< 0,001 MK'}
             </div>
           </div>

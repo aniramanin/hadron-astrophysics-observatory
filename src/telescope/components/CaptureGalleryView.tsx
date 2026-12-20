@@ -1,3 +1,4 @@
+import { localeTag } from '../../i18n/i18n.ts';
 import React from 'react';
 import { Download, Trash2, Telescope } from 'lucide-react';
 import { formatDec, formatRA } from '../astronomy/coordinates.ts';
@@ -56,7 +57,7 @@ export const CaptureGalleryView: React.FC<CaptureGalleryViewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {frames.map((frame) => {
             const dt = new Date(frame.capturedAtIso);
-            const dateStr = dt.toLocaleString('pt-BR', {
+            const dateStr = dt.toLocaleString(localeTag(), {
               day: '2-digit',
               month: '2-digit',
               year: 'numeric',

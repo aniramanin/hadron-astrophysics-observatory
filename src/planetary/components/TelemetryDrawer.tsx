@@ -1,3 +1,4 @@
+import { localeTag } from '../../i18n/i18n.ts';
 import { Crosshair, X } from 'lucide-react';
 import { CelestialBodyData } from '../data/solarSystemData.ts';
 import { LiveTelemetry } from './SolarSystemViewport.tsx';
@@ -107,7 +108,7 @@ export function TelemetryDrawer({
               <span className="ml-1 text-[11px] font-normal text-slate-400">km/s</span>
             </div>
             <div className="font-mono tabular-nums text-[11px] text-slate-500">
-              {(telemetry.selectedBodySpeedKms * 3600).toLocaleString('pt-BR', {
+              {(telemetry.selectedBodySpeedKms * 3600).toLocaleString(localeTag(), {
                 maximumFractionDigits: 0,
               })}{' '}
               km/h
@@ -123,7 +124,7 @@ export function TelemetryDrawer({
           <div>
             <div className="text-slate-500">Raio Equatorial</div>
             <div className="font-mono tabular-nums text-slate-200">
-              {body.radiusKm.toLocaleString('pt-BR')} km
+              {body.radiusKm.toLocaleString(localeTag())} km
             </div>
           </div>
           <div>

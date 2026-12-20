@@ -38,6 +38,7 @@ import {
 } from '../data/tabularParser.ts';
 import { HadronLabScene } from '../scene/HadronLabScene.ts';
 import { renderScientificChart } from './scientificChart.ts';
+import { LOCALES, getLocale, onLocaleChange, setLocale } from '../i18n/i18n.ts';
 import { createElement } from 'react';
 import { createRoot, Root } from 'react-dom/client';
 import BlackHoleLabApp from '../blackhole/BlackHoleLabApp.tsx';
@@ -52,6 +53,7 @@ import {
 } from './fitsCanvas.ts';
 
 const ICONS = {
+  globe: `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.2"/><path d="M1.8 8h12.4M8 1.7c1.8 1.8 2.6 3.9 2.6 6.3S9.8 12.5 8 14.3M8 1.7C6.2 3.5 5.4 5.6 5.4 8s.8 4.5 2.6 6.3" stroke="currentColor" stroke-width="1.2"/></svg>`,
   logo: `<svg class="hud-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="5.6" stroke="currentColor" stroke-width="1.4" transform="rotate(-28 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.6" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.1" transform="rotate(32 16 16)"/><circle cx="27.4" cy="10.2" r="1.6" fill="#ffffff"/></svg>`,
   arrow: `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   target: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><path d="M8 0.5v3M8 12.5v3M0.5 8h3M12.5 8h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`,
@@ -198,6 +200,10 @@ export class ObservatoryHUD {
     this.buildShell();
     this.render();
     this.startClock();
+    onLocaleChange(() => {
+      if (this.isReactModule(this.activeTab)) this.renderTopbar();
+      else this.render();
+    });
 
     window.addEventListener('keydown', (e) => {
       const target = e.target as HTMLElement | null;
@@ -359,6 +365,7 @@ export class ObservatoryHUD {
     );
 
     const actions = el('div', 'hud-top-actions');
+    actions.appendChild(this.buildLanguageSwitch());
     if (!this.isReactModule(this.activeTab)) {
       const unitBtn = el('button', 'hud-chip-btn');
       unitBtn.type = 'button';
@@ -403,6 +410,26 @@ export class ObservatoryHUD {
     if (activeBtn) {
       requestAnimationFrame(() => activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
     }
+  }
+
+  private buildLanguageSwitch(): HTMLElement {
+    const wrap = el('div', 'hud-lang');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('data-no-i18n', '');
+    wrap.setAttribute('aria-label', 'Language · Idioma');
+    const icon = el('span', 'hud-lang-icon');
+    icon.innerHTML = ICONS.globe;
+    wrap.appendChild(icon);
+    const current = getLocale();
+    for (const loc of LOCALES) {
+      const b = el('button', `hud-lang-btn${loc.id === current ? ' active' : ''}`, loc.label);
+      b.type = 'button';
+      b.title = loc.name;
+      b.setAttribute('aria-pressed', String(loc.id === current));
+      b.addEventListener('click', () => setLocale(loc.id));
+      wrap.appendChild(b);
+    }
+    return wrap;
   }
 
   private goTo(id: SimulationModuleId): void {
@@ -881,7 +908,8 @@ export class ObservatoryHUD {
       for (const q of output.quantities) {
         const row = el('div', 'hud-quantity-row');
         const left = el('div', 'hud-q-meta');
-        const nameSpan = el('div', 'hud-q-label', `${q.label} (${q.symbol})`);
+        const nameSpan = el('div', 'hud-q-label');
+        nameSpan.append(document.createTextNode(q.label), document.createTextNode(` (${q.symbol})`));
         const badge = el('span', `hud-badge badge-${q.classification}`, q.classification);
         left.append(nameSpan, badge);
         if (q.notes) left.append(el('div', 'hud-q-note', q.notes));

@@ -1,4 +1,5 @@
 import { ArxivPaper, ExoplanetRecord, SimbadRecord } from '../types.ts';
+import { assertServerAvailable } from './runtime.ts';
 
 async function parseJsonOrThrow<T>(response: Response): Promise<T> {
   const data = (await response.json()) as T & { error?: string };
@@ -13,6 +14,7 @@ export async function queryExoplanetArchive(query: string): Promise<{
   count: number;
   records: ExoplanetRecord[];
 }> {
+  assertServerAvailable();
   const res = await fetch(`/api/archives/exoplanets?q=${encodeURIComponent(query)}`);
   return parseJsonOrThrow(res);
 }
@@ -22,6 +24,7 @@ export async function querySimbadArchive(query: string): Promise<{
   count: number;
   records: SimbadRecord[];
 }> {
+  assertServerAvailable();
   const res = await fetch(`/api/archives/simbad?q=${encodeURIComponent(query)}`);
   return parseJsonOrThrow(res);
 }
@@ -31,6 +34,7 @@ export async function queryArxivPapers(query: string): Promise<{
   count: number;
   papers: ArxivPaper[];
 }> {
+  assertServerAvailable();
   const res = await fetch(`/api/archives/arxiv?q=${encodeURIComponent(query)}`);
   return parseJsonOrThrow(res);
 }
@@ -43,6 +47,7 @@ export async function queryGeminiSearchGrounding(
   groundingChunks: Array<{ title: string; uri: string }>;
   model: string;
 }> {
+  assertServerAvailable();
   const res = await fetch('/api/ai/search-grounding', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -57,6 +62,7 @@ export async function analyzeDocumentWithGemini(payload: {
   base64Data: string;
   question?: string;
 }): Promise<{ text: string; model: string }> {
+  assertServerAvailable();
   const res = await fetch('/api/ai/analyze-document', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -72,6 +78,7 @@ export async function semanticSearchWorkspace(
   results: Array<{ id: string; title: string; score: number }>;
   model: string;
 }> {
+  assertServerAvailable();
   const res = await fetch('/api/ai/embed-search', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

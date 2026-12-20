@@ -1,3 +1,4 @@
+import { localeTag } from '../../i18n/i18n.ts';
 import { CelestialObject } from './types.ts';
 import { normalizeDeg, normalizeHours, toJulianDate } from './coordinates.ts';
 
@@ -255,7 +256,7 @@ export function computeSolarSystemObjects(date: Date): CelestialObject[] {
       decDeg,
       magnitude: -10.5 - (phasePercent / 100) * 2.2,
       sizeArcmin: angDiamArcmin,
-      distanceLabel: `${distKm.toLocaleString('pt-BR')} km`,
+      distanceLabel: `${distKm.toLocaleString(localeTag())} km`,
       spectralOrType: `Satélite Natural · Iluminação ${phasePercent}%`,
       bestFilter: 'ir_850',
       phasePercent,

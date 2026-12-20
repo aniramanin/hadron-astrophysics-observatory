@@ -1,4 +1,7 @@
+import { initI18n } from './i18n/i18n.ts';
 import * as xb from 'xrblocks';
+
+initI18n();
 import { HadronLabScene } from './scene/HadronLabScene.ts';
 import { ObservatoryHUD } from './ui/ObservatoryHUD.ts';
 import { SimulationModuleId, SimulationOutput } from './types.ts';

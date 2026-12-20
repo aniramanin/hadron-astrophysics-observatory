@@ -1,3 +1,4 @@
+import { localeTag } from '../../i18n/i18n.ts';
 import React, { useState } from 'react';
 import {
   BLACK_HOLE_PRESETS,
@@ -106,7 +107,7 @@ export const TimeConverterSection: React.FC<TimeConverterSectionProps> = ({
               </strong>
             </span>
             {Number.isFinite(earthYears) && earthYears >= 0.01 && (
-              <span>({earthYears.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} anos)</span>
+              <span>({earthYears.toLocaleString(localeTag(), { maximumFractionDigits: 2 })} anos)</span>
             )}
           </div>
         </div>
