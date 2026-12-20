@@ -50,6 +50,7 @@ import {
   OpticalPresetId,
 } from './astronomy/types.ts';
 import { CaptureGalleryView } from './components/CaptureGalleryView.tsx';
+import { AstrometryPanel } from './components/AstrometryPanel.tsx';
 import { CatalogView } from './components/CatalogView.tsx';
 import { SkyDomeMap } from './components/SkyDomeMap.tsx';
 import { SkyMapCalendarView } from './components/SkyMapCalendarView.tsx';
@@ -243,6 +244,7 @@ export default function TelescopeObservatoryApp() {
   });
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [showShortcuts, setShowShortcuts] = useState<boolean>(false);
+  const [showAstrometry, setShowAstrometry] = useState<boolean>(false);
   const ocularRef = useRef<HTMLDivElement>(null);
 
   const [capturedFrames, setCapturedFrames] = useState<CapturedFrame[]>(() => {
@@ -577,6 +579,16 @@ export default function TelescopeObservatoryApp() {
             className={`tele-tool-btn hidden md:inline-flex${showShortcuts ? ' is-on' : ''}`}
           >
             <Keyboard className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowAstrometry(true)}
+            title="Montar pacote de imagens do Pan-STARRS e abrir no Astrometry da LIASTRA"
+            className="tele-astro-btn"
+          >
+            <span className="tele-astro-dot" aria-hidden="true" />
+            <span className="hidden sm:inline">Astrometry</span>
+            <span className="sm:hidden">Astro</span>
           </button>
           <button
             type="button"
@@ -1096,6 +1108,14 @@ export default function TelescopeObservatoryApp() {
                 {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
               </button>
 
+              {showAstrometry && (
+                <AstrometryPanel
+                  raHours={mountRaHours}
+                  decDeg={mountDecDeg}
+                  target={selectedObject ? selectedObject.name : `Campo RA ${formatRA(mountRaHours).slice(0, 8)} Dec ${formatDec(mountDecDeg).slice(0, 7)}`}
+                  onClose={() => setShowAstrometry(false)}
+                />
+              )}
               {showShortcuts && (
                 <div className="tele-shortcuts" role="dialog" aria-label="Atalhos de teclado">
                   <div className="tele-shortcuts-head">

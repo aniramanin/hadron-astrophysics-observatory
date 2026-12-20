@@ -2979,3 +2979,64 @@ textarea.hud-text-input {
 .site-dept-capsule { border: 1px solid rgba(255, 255, 255, 0.22); background: #000; }
 .site-dept-card:hover .site-dept-capsule { border-color: rgba(17, 196, 160, 0.6); }
 .site-dept-capsule.is-empty .site-dept-name { left: 22px; right: 22px; text-shadow: none; }
+
+/* Telescope → Astrometry (LIASTRA) */
+.tele-astro-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18); background: transparent; color: #e5e5e5;
+  font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.tele-astro-btn:hover { border-color: var(--green); color: #fff; }
+.tele-astro-dot { width: 6px; height: 6px; border-radius: 99px; background: var(--green); box-shadow: 0 0 8px var(--green); }
+.astro-backdrop {
+  position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-start; justify-content: center;
+  padding: 6vh 16px 24px; overflow-y: auto; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
+}
+.astro-modal {
+  width: min(640px, 100%); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px;
+  background: #0a0a0a; color: #e5e5e5; font-family: var(--site-font, inherit); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.astro-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 24px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.astro-kicker { margin: 0 0 4px; color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.astro-title { margin: 0; color: #fff; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.astro-close { display: inline-flex; padding: 8px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 99px; background: none; color: #bbb; cursor: pointer; }
+.astro-close:hover { color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+.astro-body { display: flex; flex-direction: column; gap: 16px; padding: 18px 24px 24px; }
+.astro-text { margin: 0; color: #b5b5b5; font-size: 14px; line-height: 1.6; }
+.astro-text strong { color: #fff; font-weight: 600; }
+.astro-field { display: grid; grid-template-columns: 1.3fr 1.4fr auto; gap: 14px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; background: #050505; }
+.astro-label { display: block; margin-bottom: 5px; color: #7d7d7d; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.astro-value { color: #fff; font-size: 14px; }
+.astro-value.mono, .astro-body .mono { font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12.5px; }
+.astro-select { padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; background: #000; color: #fff; font-size: 13px; }
+.astro-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.astro-btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 99px; background: transparent; color: #e5e5e5; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s;
+}
+.astro-btn:hover:not(:disabled) { border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+.astro-btn:disabled { opacity: 0.45; cursor: default; }
+.astro-btn-primary { border-color: #fff; background: #fff; color: #000; }
+.astro-btn-primary:hover:not(:disabled) { background: #e9e9e9; color: #000; }
+.astro-btn-ghost { padding: 9px 11px; }
+.astro-night-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.astro-night { display: grid; grid-template-columns: auto 1.2fr 1fr 1fr 1fr; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; color: #bdbdbd; font-size: 13px; cursor: pointer; }
+.astro-night.is-on { border-color: rgba(17, 196, 160, 0.55); color: #fff; }
+.astro-night input { accent-color: var(--green); }
+.astro-ready { padding: 14px 16px; border: 1px solid rgba(17, 196, 160, 0.35); border-radius: 12px; }
+.astro-ready .astro-text { margin-bottom: 12px; }
+.astro-status { display: flex; align-items: center; gap: 8px; margin: 0; color: #cfcfcf; font-size: 13px; line-height: 1.5; }
+.astro-status.is-warn { color: #f2b84b; }
+.astro-results { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.astro-muted { margin: 0; color: #7d7d7d; font-size: 12.5px; line-height: 1.5; }
+.astro-muted a { color: var(--green); }
+.astro-result { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; }
+.astro-result-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; color: #bdbdbd; font-size: 13px; }
+.astro-result-head strong { color: #fff; }
+.astro-mpc { max-height: 160px; margin: 0; padding: 10px 12px; overflow: auto; border-radius: 8px; background: #000; color: #d6d6d6; font: 11.5px/1.45 ui-monospace, 'JetBrains Mono', monospace; white-space: pre; }
+@media (max-width: 640px) {
+  .astro-field { grid-template-columns: 1fr; }
+  .astro-night { grid-template-columns: auto 1fr 1fr; }
+  .astro-night span:nth-child(5) { display: none; }
+}
