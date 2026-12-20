@@ -907,7 +907,7 @@ export class ObservatoryHUD {
         el(
           'p',
           'hud-gate-text',
-          this.sitePage.startsWith('dep:')
+          this.activeTab === SimulationModuleId.LAB_DASHBOARD && this.sitePage.startsWith('dep:')
             ? 'Os departamentos, o observatório e as ferramentas da Hadron são exclusivos para alunos e membros. Entre com sua conta para continuar.'
             : this.sitePage === 'observatorio' && this.activeTab === SimulationModuleId.LAB_DASHBOARD
               ? 'O observatório e as ferramentas da Hadron são exclusivos para alunos e membros. Entre com sua conta para continuar.'
