@@ -82,9 +82,9 @@
   --txt-1: #c7d2cf;
   --txt-2: #8a9894;
   --txt-3: #5f6c69;
-  --radius-sm: 4px;
-  --radius: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 9px;
+  --radius: 13px;
+  --radius-lg: 18px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --topbar-h: 56px;
 }
@@ -1988,4 +1988,265 @@ textarea.hud-text-input {
 /* Night vision: everything in deep red, preserving dark adaptation */
 .telescope-lab-root.night-vision {
   filter: grayscale(1) sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.72) contrast(1.05);
+}
+
+
+/* =====================================================================
+   Modern skin — applied to every lab and tool, not only the home page
+   ===================================================================== */
+
+/* ---------- HUD tool pages (Lab Numérico, Arquivos, Workspace…) ---------- */
+.hud-full-card:not(.hud-dash) {
+  max-width: 1320px;
+  padding: 36px 40px 40px;
+  gap: 22px;
+  background: rgba(5, 8, 7, 0.88);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.hud-full-card:not(.hud-dash) > .hud-title,
+.hud-full-card:not(.hud-dash) .hud-title:first-child {
+  font-size: clamp(24px, 2.4vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hud-full-card:not(.hud-dash) > .hud-subtitle {
+  max-width: 760px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--txt-2);
+}
+
+.hud-two-col {
+  gap: 18px;
+}
+
+.hud-panel-box {
+  background: rgba(255, 255, 255, 0.022);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px 24px;
+  gap: 14px;
+}
+
+.hud-panel-h3 {
+  font-size: 16px;
+  letter-spacing: -0.015em;
+}
+
+.hud-muted-note {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Inputs, selects and buttons */
+.hud-text-input,
+.hud-num-input,
+.hud-select,
+.hud-search-bar input,
+.hud-full-card input[type='text'],
+.hud-full-card input[type='number'],
+.hud-full-card textarea {
+  min-height: 40px;
+  border-radius: 12px;
+  font-size: 13px;
+  padding-left: 14px;
+  padding-right: 14px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line-2);
+}
+
+.hud-text-input:focus,
+.hud-num-input:focus,
+.hud-select:focus,
+.hud-full-card input:focus,
+.hud-full-card textarea:focus {
+  outline: none;
+  border-color: var(--mint-40);
+  box-shadow: 0 0 0 3px rgba(17, 196, 160, 0.12);
+}
+
+.hud-search-bar {
+  gap: 10px;
+}
+
+.hud-primary-btn,
+.hud-secondary-btn {
+  min-height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.hud-secondary-btn {
+  background: transparent;
+  border: 1px solid var(--line-3);
+  color: #ffffff;
+}
+
+.hud-secondary-btn:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hud-file-input::file-selector-button {
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+
+/* Segmented sub-tabs */
+.hud-subtabs {
+  padding: 4px;
+  gap: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.hud-subtab {
+  border-radius: 999px !important;
+  padding: 8px 16px !important;
+  font-size: 12.5px !important;
+}
+
+/* Tables */
+.hud-table-scroll {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: auto;
+}
+
+.hud-table-scroll table th {
+  font-family: var(--font-sans, inherit);
+  letter-spacing: 0.02em;
+}
+
+/* Charts inside panels */
+.hud-chart-canvas,
+.hud-fits-canvas {
+  border-radius: 14px;
+}
+
+/* Banners */
+.hud-stat-banner,
+.hud-error-banner {
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+/* Docks (physics modules) */
+.hud-dock {
+  border-radius: 20px;
+}
+
+.hud-preset-btn {
+  border-radius: 999px !important;
+}
+
+/* ---------- React labs: Telescope, Stellar, Black holes, Solar System ---------- */
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell, .planetary-lab-root) {
+  --lab-r-sm: 10px;
+  --lab-r: 14px;
+  --lab-r-lg: 20px;
+}
+
+/* Tailwind radius scale, rounder and softer */
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell, .planetary-lab-root) :is(.rounded-sm, .rounded) {
+  border-radius: var(--lab-r-sm);
+}
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell, .planetary-lab-root) :is(.rounded-md, .rounded-lg) {
+  border-radius: var(--lab-r);
+}
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell, .planetary-lab-root) :is(.rounded-xl, .rounded-2xl) {
+  border-radius: var(--lab-r-lg);
+}
+
+/* Bordered cards and panels get soft corners */
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell, .planetary-lab-root)
+  :is(div, section, article, aside, label, details)[class~='border']:not(.rounded-full) {
+  border-radius: var(--lab-r);
+}
+
+/* Controls */
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell, .planetary-lab-root) button:not(.rounded-full) {
+  border-radius: var(--lab-r-sm);
+}
+
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell, .planetary-lab-root)
+  :is(input[type='text'], input[type='number'], input[type='search'], input[type='date'], input[type='time'], input[type='datetime-local'], select, textarea) {
+  border-radius: var(--lab-r-sm);
+  min-height: 36px;
+}
+
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell, .planetary-lab-root)
+  :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--mint-40) !important;
+  box-shadow: 0 0 0 3px rgba(17, 196, 160, 0.12);
+}
+
+/* Primary action buttons become pills */
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell, .planetary-lab-root) button:is(.bg-amber-500, .bg-cyan-500, .bg-emerald-500, [class*='bg-amber-500 '], [class*='bg-cyan-500 ']) {
+  border-radius: 999px;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+/* Canvases and the eyepiece keep their own shapes */
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell, .planetary-lab-root) canvas {
+  border-radius: 0;
+}
+
+/* Softer panel surfaces */
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell) :is(.bg-\[\#070B0A\], .bg-\[\#070b0a\]) {
+  background-color: rgba(10, 15, 14, 0.92);
+}
+
+/* Telescope: sidebar list rows and panels breathe a little more */
+.telescope-lab-root aside {
+  background: #040706;
+}
+
+.telescope-lab-root aside button[class~='border'] {
+  border-radius: 12px;
+}
+
+.telescope-lab-root header {
+  min-height: 60px;
+}
+
+.telescope-lab-root .tele-ocular > div[class*='absolute'][class~='border'] {
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hud-param-sym {
+  color: var(--txt-3);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+@media (max-width: 767px) {
+  .telescope-lab-root .tele-ocular {
+    min-height: 420px;
+    flex: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .hud-full-card:not(.hud-dash) {
+    padding: 24px 18px 26px;
+    border-radius: 18px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .hud-panel-box {
+    padding: 18px 16px;
+  }
+  .hud-two-col {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
 }

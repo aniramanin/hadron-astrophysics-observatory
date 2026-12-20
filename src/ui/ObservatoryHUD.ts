@@ -342,7 +342,7 @@ export class ObservatoryHUD {
     }
 
     // The home page is a calm, static screen: pause the 3D viewport behind it.
-    this.scene.setViewportSuppressed(this.activeTab === SimulationModuleId.LAB_DASHBOARD);
+    this.scene.setViewportSuppressed(!this.isPhysicsModule(this.activeTab));
     this.unmountReactLab();
     this.bodyEl.classList.remove('hud-body-bh');
     this.bodyEl.replaceChildren();
@@ -769,8 +769,16 @@ export class ObservatoryHUD {
       const val = params[spec.id] ?? spec.defaultValue;
       const pItem = el('div', 'hud-param-item');
       const top = el('div', 'hud-row-between');
+      // Label and symbol as separate text nodes so the label can be translated.
+      const pName = el('span', 'hud-param-name');
+      pName.append(document.createTextNode(spec.label));
+      if (!spec.label.includes("(")) {
+        const sym = el('span', 'hud-param-sym', ` ${spec.symbol}`);
+        sym.setAttribute('data-no-i18n', '');
+        pName.append(sym);
+      }
       top.append(
-        el('span', 'hud-param-name', `${spec.label} (${spec.symbol})`),
+        pName,
         el('span', 'hud-param-val', `${formatScientific(val, 4)} ${spec.unit}`)
       );
 

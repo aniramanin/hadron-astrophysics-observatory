@@ -494,29 +494,8 @@ export default function TelescopeObservatoryApp() {
           onClick={() => setActiveView('telescope')}
           className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-slate-100 whitespace-nowrap shrink-0 text-left cursor-pointer"
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
-            className="text-cyan-400 shrink-0"
-          >
-            <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
-            <ellipse
-              cx="12"
-              cy="12"
-              rx="9"
-              ry="3.6"
-              transform="rotate(-30 12 12)"
-              stroke="#11C4A0"
-              strokeWidth="1.25"
-            />
-            <circle cx="12" cy="12" r="2" fill="currentColor" />
-          </svg>
-          <span>
-            observatório <span className="font-normal text-slate-400 tracking-wide text-xs ml-1">TELESCÓPIO & CÉU REAL</span>
-          </span>
+          <span className="text-[17px] font-semibold tracking-tight">Telescópio</span>
+          <span className="hidden lg:inline text-xs font-normal text-slate-500">Céu real · DSS2</span>
         </button>
 
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
