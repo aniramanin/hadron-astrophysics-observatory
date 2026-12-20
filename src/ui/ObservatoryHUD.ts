@@ -52,8 +52,10 @@ import {
   initAuth,
   listMembers,
   listRequests,
+  hasDeptAccess,
   onAuthChange,
   removeMember,
+  setMemberDepartments,
   signIn,
   signOut,
 } from '../auth/auth.ts';
@@ -345,7 +347,9 @@ export class ObservatoryHUD {
   private isLocked(id: SimulationModuleId = this.activeTab): boolean {
     const protectedPage =
       id !== SimulationModuleId.LAB_DASHBOARD || this.sitePage === 'observatorio' || this.sitePage.startsWith('dep:');
-    return protectedPage && gateEnabled() && !hasAccess();
+    if (!protectedPage || !gateEnabled()) return false;
+    if (!hasAccess()) return true;
+    return id === SimulationModuleId.LAB_DASHBOARD && this.sitePage.startsWith('dep:') && !hasDeptAccess(this.sitePage.slice(4));
   }
 
   /** Public institutional pages (home, departments) use the site header instead of the tools nav. */
@@ -876,6 +880,30 @@ export class ObservatoryHUD {
 
     if (st.status === 'loading') {
       card.append(el('h1', 'hud-gate-title', 'Verificando seu acesso…'));
+    } else if (hasAccess() && this.sitePage.startsWith('dep:')) {
+      const mine = DEPARTMENTS.filter((d) => hasDeptAccess(d.id));
+      card.append(
+        el('h1', 'hud-gate-title', 'Departamento de outra equipe'),
+        el(
+          'p',
+          'hud-gate-text',
+          mine.length
+            ? 'Sua conta tem acesso somente ao seu departamento. Se você também faz parte deste, peça à coordenação da Hadron.'
+            : 'Sua conta ainda não foi ligada a um departamento. Peça à coordenação da Hadron.'
+        )
+      );
+      const row = el('div', 'hud-gate-actions');
+      for (const d of mine) {
+        const go = el('button', 'hud-cta hud-cta-primary', `Ir para ${d.code}`);
+        go.type = 'button';
+        go.addEventListener('click', () => this.goSite(`dep:${d.id}`));
+        row.appendChild(go);
+      }
+      const back = el('button', 'hud-cta hud-cta-ghost', 'Voltar ao início');
+      back.type = 'button';
+      back.addEventListener('click', () => this.goSite('home'));
+      row.appendChild(back);
+      card.appendChild(row);
     } else if (st.status === 'pending' && st.user) {
       card.append(
         el('h1', 'hud-gate-title', 'Seu acesso está em análise'),
@@ -949,6 +977,18 @@ export class ObservatoryHUD {
     close.addEventListener('click', dismiss);
     backdrop.addEventListener('click', (e) => e.target === backdrop && dismiss());
 
+    const deptPicker = (value: string[] | null, label: string) => {
+      const sel = el('select', 'hud-admin-select');
+      sel.setAttribute('aria-label', label);
+      sel.appendChild(new Option('Todos os departamentos', 'all'));
+      for (const d of DEPARTMENTS) sel.appendChild(new Option(`${d.code} · ${d.name.replace('Departamento de ', '')}`, d.id));
+      sel.appendChild(new Option('Nenhum departamento', 'none'));
+      sel.value = value === null ? 'all' : value.length ? value[0] : 'none';
+      return sel;
+    };
+    const pickedDepts = (sel: HTMLSelectElement): string[] | null =>
+      sel.value === 'all' ? null : sel.value === 'none' ? [] : [sel.value];
+
     const load = async () => {
       body.replaceChildren(el('p', 'hud-modal-muted', 'Carregando…'));
       try {
@@ -962,14 +1002,16 @@ export class ObservatoryHUD {
         input.required = true;
         input.placeholder = 'email@exemplo.com';
         input.setAttribute('aria-label', 'E-mail do novo membro');
+        const addDept = deptPicker([], 'Departamento do novo membro');
+        addDept.value = 'oad';
         const add = el('button', 'hud-cta hud-cta-primary', 'Liberar acesso');
         add.type = 'submit';
-        form.append(input, add);
+        form.append(input, addDept, add);
         form.addEventListener('submit', async (e) => {
           e.preventDefault();
           add.disabled = true;
           try {
-            await addMember(input.value);
+            await addMember(input.value, '', pickedDepts(addDept));
             await load();
           } catch (err) {
             add.disabled = false;
@@ -977,7 +1019,11 @@ export class ObservatoryHUD {
           }
         });
         body.append(
-          el('p', 'hud-modal-muted', 'Libere pelo e-mail que a pessoa usa no Google ou no Facebook.'),
+          el(
+            'p',
+            'hud-modal-muted',
+            'Libere pelo e-mail que a pessoa usa no Google e escolha o departamento dela: cada pessoa vê só o próprio departamento. Administradores veem todos.'
+          ),
           form
         );
 
@@ -1017,9 +1063,12 @@ export class ObservatoryHUD {
         body.appendChild(section('Pedidos de acesso', requests.length));
         if (!requests.length) body.appendChild(el('p', 'hud-modal-muted', 'Nenhum pedido no momento.'));
         for (const r of requests) {
+          const reqDept = deptPicker([], `Departamento de ${r.email ?? r.name}`);
+          reqDept.value = 'oad';
           body.appendChild(
             row(r.name, r.email ?? '—', r.photo, [
-              action('Aprovar', true, () => approveRequest(r)),
+              reqDept,
+              action('Aprovar', true, () => approveRequest(r, pickedDepts(reqDept))),
               action('Recusar', false, () => dismissRequest(r)),
             ])
           );
@@ -1028,8 +1077,20 @@ export class ObservatoryHUD {
         body.appendChild(section('Membros', members.length));
         if (!members.length) body.appendChild(el('p', 'hud-modal-muted', 'Nenhum membro ainda.'));
         for (const m of members) {
+          const memDept = deptPicker(m.departments, `Departamento de ${m.email}`);
+          memDept.addEventListener('change', async () => {
+            memDept.disabled = true;
+            try {
+              await setMemberDepartments(m.email, pickedDepts(memDept));
+            } catch (err) {
+              alert((err as Error).message);
+            } finally {
+              memDept.disabled = false;
+            }
+          });
           body.appendChild(
             row(m.name, m.email, null, [
+              memDept,
               action('Remover', false, async () => {
                 if (confirm(`Remover o acesso de ${m.email}?`)) await removeMember(m.email);
               }),

@@ -3040,3 +3040,33 @@ textarea.hud-text-input {
   .astro-night { grid-template-columns: auto 1fr 1fr; }
   .astro-night span:nth-child(5) { display: none; }
 }
+
+.hud-admin-select {
+  height: 34px; max-width: 230px; padding: 0 8px; border: 1px solid var(--line-2, rgba(255,255,255,0.15));
+  border-radius: 8px; background: #050505; color: var(--txt-0, #fff); font-size: 12px;
+}
+.hud-admin-add .hud-admin-select { height: 42px; }
+.hud-admin-acts { flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 640px) { .hud-admin-add { flex-wrap: wrap; } .hud-admin-select { max-width: 100%; } }
+
+/* Astrometry report: team, tabs, finalize, viewer */
+.astro-team { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-bottom: 12px; }
+.astro-team label { display: flex; flex-direction: column; min-width: 0; }
+.astro-team-wide { grid-column: 1 / -1; }
+.astro-input {
+  width: 100%; padding: 8px 10px; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px;
+  background: #000; color: #fff; font: inherit; font-size: 13px; resize: vertical;
+}
+.astro-input:focus { outline: none; border-color: rgba(17, 196, 160, 0.6); }
+.astro-tabs { display: flex; gap: 4px; padding: 3px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 99px; align-self: flex-start; }
+.astro-tabs button { padding: 6px 12px; border: 0; border-radius: 99px; background: none; color: #9a9a9a; font-size: 12px; font-weight: 600; cursor: pointer; }
+.astro-tabs button.is-on { background: #fff; color: #000; }
+.astro-pill { padding: 2px 9px; border: 1px solid rgba(17, 196, 160, 0.55); border-radius: 99px; color: var(--green); font-size: 11px; font-weight: 600; }
+.astro-finalize { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; padding-top: 12px; border-top: 1px dashed rgba(255, 255, 255, 0.1); }
+.astro-viewer {
+  position: fixed; inset: 3vh 3vw; z-index: 90; display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 14px; background: #0a0a0a; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+}
+.astro-viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; color: #fff; font-size: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.astro-viewer-frame { flex: 1; width: 100%; border: 0; background: #fff; }
+@media (max-width: 640px) { .astro-team { grid-template-columns: 1fr; } .astro-viewer { inset: 0; border-radius: 0; } }

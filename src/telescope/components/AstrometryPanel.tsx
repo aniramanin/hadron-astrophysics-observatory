@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Copy, Download, ExternalLink, Loader2, Search, Trash2, X } from 'lucide-react';
+import { Copy, Download, ExternalLink, FileText, Loader2, Printer, Search, Send, Trash2, X } from 'lucide-react';
 import { formatDec, formatRA } from '../astronomy/coordinates.ts';
+import { DEPARTMENTS } from '../../ui/site.ts';
+import { getAuthState } from '../../auth/auth.ts';
 import {
   buildPack,
   findNights,
@@ -12,11 +14,18 @@ import {
 } from '../astrometry/ps1Pack.ts';
 import {
   ASTROMETRY_HOME,
+  astrometryWindowOpen,
   deleteResult,
   loadResults,
+  loadTeam,
   openInAstrometry,
+  saveResult,
+  saveTeam,
+  submitToIcbs,
+  teamComplete,
   type AstrometryResult,
   type LinkState,
+  type ReportTeam,
 } from '../astrometry/astrometryLink.ts';
 
 interface AstrometryPanelProps {
@@ -37,14 +46,218 @@ function download(name: string, blob: Blob) {
   window.setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
+const DEPT_NAMES = DEPARTMENTS.map((d) => d.name);
+
+/** Department of the signed-in person, when the account is tied to exactly one. */
+function myDepartment(): string {
+  const deps = getAuthState().departments;
+  if (deps && deps.length === 1) return DEPARTMENTS.find((d) => d.id === deps[0])?.name ?? '';
+  return '';
+}
+
 const LINK_TEXT: Record<LinkState, string> = {
   idle: '',
   waiting: 'Astrometry aberto em outra aba. Entre com sua conta LIASTRA; as imagens chegam assim que o app abrir.',
   sending: 'Enviando as imagens para o Astrometry…',
-  sent: 'Imagens abertas no Astrometry. Meça os objetos e clique em “Enviar relatório para a Hadron”.',
+  sent: 'Imagens abertas no Astrometry. Meça os objetos e clique em “Enviar relatório para a Hadron”. Deixe a aba do Astrometry aberta até enviar ao ICBS.',
   result: 'Relatório recebido do Astrometry.',
   closed: '',
 };
+
+function TeamFields({ team, onChange, compact = false }: { team: ReportTeam; onChange: (t: ReportTeam) => void; compact?: boolean }) {
+  const set = (k: keyof ReportTeam) => (e: { target: { value: string } }) => onChange({ ...team, [k]: e.target.value });
+  return (
+    <div className="astro-team">
+      <label>
+        <span className="astro-label">Quem pesquisou</span>
+        <input className="astro-input" value={team.researchers} onChange={set('researchers')} placeholder="Nomes, separados por vírgula" />
+      </label>
+      <label>
+        <span className="astro-label">Quem fez a análise</span>
+        <input className="astro-input" value={team.analysts} onChange={set('analysts')} placeholder="Nomes, separados por vírgula" />
+      </label>
+      <label>
+        <span className="astro-label">Departamento</span>
+        <select className="astro-input" value={team.department} onChange={set('department')}>
+          <option value="">Escolha…</option>
+          {DEPT_NAMES.map((n) => (
+            <option key={n} value={n}>
+              {n}
+            </option>
+          ))}
+          {team.department && !DEPT_NAMES.includes(team.department) && <option value={team.department}>{team.department}</option>}
+        </select>
+      </label>
+      <label>
+        <span className="astro-label">Projeto</span>
+        <input className="astro-input" value={team.project} onChange={set('project')} placeholder="Ex.: Caça Asteroides 2026" />
+      </label>
+      {!compact && (
+        <label className="astro-team-wide">
+          <span className="astro-label">Observações</span>
+          <textarea className="astro-input" rows={2} value={team.notes} onChange={set('notes')} />
+        </label>
+      )}
+    </div>
+  );
+}
+
+function ReportViewer({ html, title, onClose }: { html: string; title: string; onClose: () => void }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  return (
+    <div className="astro-viewer" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
+      <div className="astro-viewer-bar">
+        <strong data-no-i18n>{title}</strong>
+        <div className="astro-actions">
+          <button type="button" className="astro-btn" onClick={() => frame.current?.contentWindow?.print()}>
+            <Printer className="w-3.5 h-3.5" /> Imprimir / salvar PDF
+          </button>
+          <button type="button" className="astro-close" onClick={onClose} aria-label="Fechar">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+      {/* no scripts: the report is static HTML from the Astrometry */}
+      <iframe ref={frame} className="astro-viewer-frame" title={title} sandbox="allow-same-origin allow-modals" srcDoc={html} />
+    </div>
+  );
+}
+
+function ResultCard({ r, onChange, onDelete }: { r: AstrometryResult; onChange: (r: AstrometryResult) => void; onDelete: () => void }) {
+  const [tab, setTab] = useState<'full' | 'iasc'>(r.fullHtml ? 'full' : 'iasc');
+  const [team, setTeam] = useState<ReportTeam>(() => ({ ...loadTeam(), ...Object.fromEntries(Object.entries(r.team ?? {}).filter(([, v]) => v)) }));
+  const [viewing, setViewing] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [msg, setMsg] = useState<{ text: string; warn?: boolean } | null>(null);
+  const [copied, setCopied] = useState(false);
+  const iasc = r.iascText || r.mpc80;
+  const base = `hadron_${r.reportId || r.id}`;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(iasc);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard blocked: download still works */
+    }
+  };
+
+  const sendIcbs = async () => {
+    setMsg(null);
+    if (!teamComplete(team)) {
+      setMsg({ text: 'Preencha quem pesquisou, quem fez a análise e o departamento.', warn: true });
+      return;
+    }
+    saveTeam(team);
+    setSending(true);
+    try {
+      const { id } = await submitToIcbs(r.reportId, team);
+      const next: AstrometryResult = { ...r, team, icbs: { state: 'sent', at: new Date().toISOString(), id } };
+      await saveResult(next);
+      onChange(next);
+      setMsg({ text: `Relatório enviado ao ICBS${id ? ` (nº ${id})` : ''}. A coordenação recebeu o aviso.` });
+    } catch (e) {
+      const next: AstrometryResult = { ...r, team };
+      await saveResult(next);
+      onChange(next);
+      setMsg({ text: (e as Error).message, warn: true });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const canSend = !!r.reportId && !r.synthetic;
+
+  return (
+    <div className="astro-result">
+      <div className="astro-result-head">
+        <strong data-no-i18n>{r.target}</strong>
+        <span className="mono" data-no-i18n>
+          {r.reportId || r.night} · {r.filter} · {r.obsCode}
+        </span>
+        <span>
+          {r.measurements.length} {r.measurements.length === 1 ? 'medida' : 'medidas'}
+        </span>
+        {r.icbs?.state === 'sent' && <span className="astro-pill">Enviado ao ICBS</span>}
+      </div>
+      {r.synthetic && <p className="astro-status is-warn">Imagens de treino: este relatório não vale para a IASC nem para o ICBS.</p>}
+
+      <div className="astro-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={tab === 'full'} className={tab === 'full' ? 'is-on' : ''} onClick={() => setTab('full')}>
+          Relatório completo (Hadron)
+        </button>
+        <button type="button" role="tab" aria-selected={tab === 'iasc'} className={tab === 'iasc' ? 'is-on' : ''} onClick={() => setTab('iasc')}>
+          Relatório padrão (IASC)
+        </button>
+      </div>
+
+      {tab === 'full' ? (
+        r.fullHtml ? (
+          <div className="astro-actions">
+            <button type="button" className="astro-btn astro-btn-primary" onClick={() => setViewing(true)}>
+              <FileText className="w-3.5 h-3.5" /> Ver relatório completo
+            </button>
+            <button type="button" className="astro-btn" onClick={() => download(`${base}.html`, new Blob([r.fullHtml ?? ''], { type: 'text/html' }))}>
+              <Download className="w-3.5 h-3.5" /> HTML
+            </button>
+            {r.full && (
+              <button
+                type="button"
+                className="astro-btn"
+                onClick={() => download(`${base}.json`, new Blob([JSON.stringify(r.full, null, 2)], { type: 'application/json' }))}
+              >
+                <Download className="w-3.5 h-3.5" /> JSON
+              </button>
+            )}
+          </div>
+        ) : (
+          <p className="astro-muted">Este relatório veio de uma versão anterior do Astrometry e tem só o padrão IASC.</p>
+        )
+      ) : (
+        <>
+          <pre className="astro-mpc" data-no-i18n>{iasc || '—'}</pre>
+          <div className="astro-actions">
+            <button type="button" className="astro-btn" onClick={copy} disabled={!iasc}>
+              <Copy className="w-3.5 h-3.5" /> {copied ? 'Copiado' : 'Copiar relatório'}
+            </button>
+            <button type="button" className="astro-btn" onClick={() => download('MPCReport.txt', new Blob([iasc], { type: 'text/plain' }))} disabled={!iasc}>
+              <Download className="w-3.5 h-3.5" /> MPCReport.txt
+            </button>
+          </div>
+          <p className="astro-muted">Nas campanhas IASC / Caça Asteroides, este relatório vai somente pelo site da IASC, nunca direto ao MPC.</p>
+        </>
+      )}
+
+      <div className="astro-finalize">
+        <p className="astro-label">Finalizar relatório</p>
+        <TeamFields team={team} onChange={setTeam} />
+        <div className="astro-actions">
+          <button type="button" className="astro-btn astro-btn-primary" onClick={sendIcbs} disabled={sending || !canSend}>
+            {sending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}{' '}
+            {r.icbs?.state === 'sent' ? 'Enviar ao ICBS de novo' : 'Enviar ao ICBS'}
+          </button>
+          <button type="button" className="astro-btn astro-btn-ghost" onClick={onDelete} aria-label="Apagar relatório">
+            <Trash2 className="w-3.5 h-3.5" />
+          </button>
+        </div>
+        {!r.reportId && <p className="astro-muted">Este relatório veio de uma versão anterior do Astrometry e não pode ser enviado ao ICBS por aqui.</p>}
+        {canSend && !astrometryWindowOpen() && r.icbs?.state !== 'sent' && (
+          <p className="astro-muted">O envio é feito pela aba do Astrometry, que precisa continuar aberta desde a medição.</p>
+        )}
+        {r.icbs?.state === 'sent' && !msg && (
+          <p className="astro-muted">
+            Enviado em {new Date(r.icbs.at).toLocaleString()}
+            {r.icbs.id ? ` · nº ${r.icbs.id}` : ''}.
+          </p>
+        )}
+        {msg && <p className={`astro-status${msg.warn ? ' is-warn' : ''}`}>{msg.text}</p>}
+      </div>
+
+      {viewing && r.fullHtml && <ReportViewer html={r.fullHtml} title={`Relatório ${r.reportId || r.target}`} onClose={() => setViewing(false)} />}
+    </div>
+  );
+}
 
 export function AstrometryPanel({ raHours, decDeg, target, onClose }: AstrometryPanelProps) {
   const raDeg = raHours * 15;
@@ -55,9 +268,16 @@ export function AstrometryPanel({ raHours, decDeg, target, onClose }: Astrometry
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [link, setLink] = useState<{ state: LinkState; detail?: string }>({ state: 'idle' });
-  const [results, setResults] = useState<AstrometryResult[]>(() => loadResults());
-  const [copied, setCopied] = useState<string | null>(null);
+  const [results, setResults] = useState<AstrometryResult[]>([]);
+  const [team, setTeam] = useState<ReportTeam>(() => {
+    const t = loadTeam();
+    return t.department ? t : { ...t, department: myDepartment() };
+  });
   const searchedFor = useRef<string>('');
+
+  useEffect(() => {
+    void loadResults().then(setResults);
+  }, []);
 
   // A new pointing or field size invalidates what was found/built
   useEffect(() => {
@@ -71,7 +291,7 @@ export function AstrometryPanel({ raHours, decDeg, target, onClose }: Astrometry
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !document.querySelector('.astro-viewer')) onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -117,20 +337,15 @@ export function AstrometryPanel({ raHours, decDeg, target, onClose }: Astrometry
 
   const open = () => {
     if (!pack) return;
-    openInAstrometry(pack, {
-      onState: (state, detail) => setLink({ state, detail }),
-      onResult: () => setResults(loadResults()),
-    });
-  };
-
-  const copy = async (r: AstrometryResult) => {
-    try {
-      await navigator.clipboard.writeText(r.mpc80);
-      setCopied(r.id);
-      window.setTimeout(() => setCopied(null), 2000);
-    } catch {
-      /* clipboard blocked: the download button still works */
-    }
+    saveTeam(team);
+    openInAstrometry(
+      pack,
+      {
+        onState: (state, detail) => setLink({ state, detail }),
+        onResult: () => void loadResults().then(setResults),
+      },
+      team
+    );
   };
 
   const sizeMb = ((((fov * 60) / 0.25) ** 2 * 4 * 4) / 1e6).toFixed(0);
@@ -152,7 +367,7 @@ export function AstrometryPanel({ raHours, decDeg, target, onClose }: Astrometry
           <p className="astro-text">
             Monta um pacote com 4 imagens reais do <strong data-no-i18n>Pan-STARRS</strong> tiradas na mesma noite, do campo para onde o
             telescópio está apontando. O pacote abre no <strong data-no-i18n>Astrometry</strong> da LIASTRA ou no Astrometrica, para piscar,
-            medir e gerar o relatório MPC.
+            medir e gerar o relatório.
           </p>
 
           <div className="astro-field">
@@ -212,6 +427,8 @@ export function AstrometryPanel({ raHours, decDeg, target, onClose }: Astrometry
                 {pack.files.length} imagens FITS com coordenadas (WCS), data e hora de cada exposição e código do observatório
                 F51 (Pan-STARRS1).
               </p>
+              <p className="astro-label">Equipe (vai junto para o relatório do Astrometry)</p>
+              <TeamFields team={team} onChange={setTeam} compact />
               <div className="astro-actions">
                 <button type="button" className="astro-btn astro-btn-primary" onClick={open}>
                   <ExternalLink className="w-3.5 h-3.5" /> Abrir no Astrometry
@@ -229,9 +446,7 @@ export function AstrometryPanel({ raHours, decDeg, target, onClose }: Astrometry
             </p>
           )}
           {link.state !== 'idle' && (link.detail || LINK_TEXT[link.state]) && (
-            <p className={`astro-status${link.state === 'closed' ? ' is-warn' : ''}`}>
-              {link.detail || LINK_TEXT[link.state]}
-            </p>
+            <p className={`astro-status${link.state === 'closed' ? ' is-warn' : ''}`}>{link.detail || LINK_TEXT[link.state]}</p>
           )}
           {error && <p className="astro-status is-warn">{error}</p>}
 
@@ -247,36 +462,18 @@ export function AstrometryPanel({ raHours, decDeg, target, onClose }: Astrometry
               </p>
             ) : (
               results.map((r) => (
-                <div key={r.id} className="astro-result">
-                  <div className="astro-result-head">
-                    <strong data-no-i18n>{r.target}</strong>
-                    <span className="mono" data-no-i18n>
-                      {r.night} · {r.filter} · {r.obsCode}
-                    </span>
-                    <span>{r.measurements.length} {r.measurements.length === 1 ? "medida" : "medidas"}</span>
-                  </div>
-                  {r.synthetic && <p className="astro-status is-warn">Imagens de treino: não envie este relatório à IASC.</p>}
-                  <pre className="astro-mpc" data-no-i18n>{r.mpc80 || '—'}</pre>
-                  <div className="astro-actions">
-                    <button type="button" className="astro-btn" onClick={() => copy(r)} disabled={!r.mpc80}>
-                      <Copy className="w-3.5 h-3.5" /> {copied === r.id ? 'Copiado' : 'Copiar relatório MPC'}
-                    </button>
-                    <button
-                      type="button"
-                      className="astro-btn"
-                      onClick={() => download('MPCReport.txt', new Blob([r.mpc80], { type: 'text/plain' }))}
-                      disabled={!r.mpc80}
-                    >
-                      <Download className="w-3.5 h-3.5" /> MPCReport.txt
-                    </button>
-                    <button type="button" className="astro-btn astro-btn-ghost" onClick={() => setResults(deleteResult(r.id))} aria-label="Apagar relatório">
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
+                <ResultCard
+                  key={r.id}
+                  r={r}
+                  onChange={(next) => setResults((all) => all.map((x) => (x.id === next.id ? next : x)))}
+                  onDelete={async () => {
+                    if (!confirm('Apagar este relatório da Hadron? (o que já foi enviado ao ICBS continua lá)')) return;
+                    await deleteResult(r.id);
+                    setResults(await loadResults());
+                  }}
+                />
               ))
             )}
-            <p className="astro-muted">Nas campanhas IASC / Caça Asteroides, o relatório vai somente pelo site da IASC, nunca direto ao MPC.</p>
           </div>
         </div>
       </div>
