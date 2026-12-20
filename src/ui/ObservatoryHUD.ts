@@ -40,6 +40,7 @@ import { HadronLabScene } from '../scene/HadronLabScene.ts';
 import { renderScientificChart } from './scientificChart.ts';
 import { LOCALES, getLocale, onLocaleChange, setLocale, t } from '../i18n/i18n.ts';
 import { publicAsset } from '../data/runtime.ts';
+import { DEPARTMENTS, DeptId, SiteNav, renderDepartment, renderSiteHome } from './site.ts';
 import {
   FACEBOOK_ENABLED,
   addMember,
@@ -171,6 +172,10 @@ export class ObservatoryHUD {
   private closeNavMenus: (() => void) | null = null;
 
   private activeTab: SimulationModuleId = SimulationModuleId.LAB_DASHBOARD;
+  /** Public site page shown while activeTab is LAB_DASHBOARD: 'home', 'observatorio' (tools hub) or 'dep:<id>'. */
+  private sitePage = 'home';
+  private pendingScroll: string | null = null;
+  private siteMenuOpen = false;
   private rightSimTab: 'telemetry' | 'verification' = 'telemetry';
   private dataSubTab: 'exoplanets' | 'simbad' | 'arxiv' | 'fits' = 'exoplanets';
   private unitSystem: UnitSystem = UnitSystem.ASTRO;
@@ -245,19 +250,24 @@ export class ObservatoryHUD {
       this.updateDocumentTitle(this.activeTab);
     });
 
-    const moduleFromHash = (): SimulationModuleId => {
+    const applyHash = () => {
       const raw = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
       const ids = Object.values(SimulationModuleId) as string[];
-      return ids.includes(raw) ? (raw as SimulationModuleId) : SimulationModuleId.LAB_DASHBOARD;
+      if (ids.includes(raw) && raw !== SimulationModuleId.LAB_DASHBOARD) {
+        if (raw !== this.activeTab) this.goTo(raw as SimulationModuleId, true);
+        return;
+      }
+      const dept = raw.startsWith('departamento-') ? raw.slice(13) : '';
+      const page =
+        raw === 'observatorio' ? 'observatorio' : DEPARTMENTS.some((d) => d.id === dept) ? `dep:${dept}` : 'home';
+      const section = ['sobre', 'departamentos', 'fundadora', 'software', 'contato'].includes(raw) ? raw : null;
+      if (page === this.sitePage && this.activeTab === SimulationModuleId.LAB_DASHBOARD && !section) return;
+      this.goSite(page, section, true);
     };
-    window.addEventListener('popstate', () => this.goTo(moduleFromHash(), true));
-    window.addEventListener('hashchange', () => {
-      const id = moduleFromHash();
-      if (id !== this.activeTab) this.goTo(id, true);
-    });
-    const initial = moduleFromHash();
-    if (initial !== SimulationModuleId.LAB_DASHBOARD) this.goTo(initial, true);
-    else this.updateDocumentTitle(initial);
+    window.addEventListener('popstate', applyHash);
+    window.addEventListener('hashchange', applyHash);
+    if (location.hash) applyHash();
+    else this.updateDocumentTitle(SimulationModuleId.LAB_DASHBOARD);
 
     window.addEventListener('keydown', (e) => {
       const target = e.target as HTMLElement | null;
@@ -333,7 +343,122 @@ export class ObservatoryHUD {
   }
 
   private isLocked(id: SimulationModuleId = this.activeTab): boolean {
-    return id !== SimulationModuleId.LAB_DASHBOARD && gateEnabled() && !hasAccess();
+    const protectedPage = id !== SimulationModuleId.LAB_DASHBOARD || this.sitePage === 'observatorio';
+    return protectedPage && gateEnabled() && !hasAccess();
+  }
+
+  /** Public institutional pages (home, departments) use the site header instead of the tools nav. */
+  private isSiteMode(): boolean {
+    return this.activeTab === SimulationModuleId.LAB_DASHBOARD && this.sitePage !== 'observatorio';
+  }
+
+  private siteNav(): SiteNav {
+    return {
+      goHome: (section) => this.goSite('home', section ?? null),
+      goDept: (id: DeptId) => this.goSite(`dep:${id}`),
+      goObservatory: () => this.goSite('observatorio'),
+      goModule: (id) => this.goTo(id),
+    };
+  }
+
+  private goSite(page: string, section: string | null = null, fromHistory = false): void {
+    if (!fromHistory) {
+      const hash =
+        page === 'observatorio'
+          ? '#observatorio'
+          : page.startsWith('dep:')
+            ? `#departamento-${page.slice(4)}`
+            : section
+              ? `#${section}`
+              : '';
+      if (location.hash !== hash) history.pushState({ page }, '', hash || location.pathname + location.search);
+    }
+    const samePage = this.activeTab === SimulationModuleId.LAB_DASHBOARD && this.sitePage === page;
+    this.activeTab = SimulationModuleId.LAB_DASHBOARD;
+    this.sitePage = page;
+    this.siteMenuOpen = false;
+    this.pendingScroll = section;
+    this.updateDocumentTitle(SimulationModuleId.LAB_DASHBOARD);
+    if (samePage && section) {
+      this.renderTopbar();
+      this.scrollToSection();
+      return;
+    }
+    this.render();
+  }
+
+  private scrollToSection(): void {
+    const section = this.pendingScroll;
+    this.pendingScroll = null;
+    requestAnimationFrame(() => {
+      if (!section) {
+        this.bodyEl.scrollTo({ top: 0 });
+        return;
+      }
+      const target = this.bodyEl.querySelector<HTMLElement>(`#site-${section}`);
+      if (target) this.bodyEl.scrollTo({ top: target.offsetTop - 8, behavior: 'smooth' });
+    });
+  }
+
+  private renderSitePage(): void {
+    const nav = this.siteNav();
+    if (this.sitePage.startsWith('dep:')) renderDepartment(this.bodyEl, this.sitePage.slice(4) as DeptId, nav);
+    else renderSiteHome(this.bodyEl, nav, (c, w, h) => this.drawSkyChart(c, w, h));
+    this.scrollToSection();
+  }
+
+  /** Curved star-chart (equatorial grid + constellations) for the site hero, as in the brand deck. */
+  private drawSkyChart(canvas: HTMLCanvasElement, width: number, height: number): void {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = '#050505';
+    ctx.fillRect(0, 0, width, height);
+    const cx = width * 0.42;
+    const cy = -height * 0.55;
+    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+    ctx.lineWidth = 1;
+    for (let r = height * 0.75; r < height * 2.4; r += height * 0.2) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI);
+      ctx.stroke();
+    }
+    for (let a = -0.15; a <= Math.PI + 0.15; a += Math.PI / 14) {
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * height * 0.7, cy + Math.sin(a) * height * 0.7);
+      ctx.lineTo(cx + Math.cos(a) * height * 2.6, cy + Math.sin(a) * height * 2.6);
+      ctx.stroke();
+    }
+    let seed = 9001;
+    const rand = () => {
+      seed = (seed * 48271) % 2147483647;
+      return (seed - 1) / 2147483646;
+    };
+    const stars: Array<[number, number, number]> = [];
+    const count = Math.round((width * height) / 900);
+    for (let i = 0; i < count; i++) {
+      const r = rand() < 0.08 ? 1.8 + rand() * 1.6 : 0.5 + rand() * 1.2;
+      stars.push([rand() * width, rand() * height, r]);
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+    ctx.lineWidth = 0.9;
+    const bright = stars.filter((s) => s[2] > 1.7);
+    for (let i = 0; i + 3 < bright.length; i += 4) {
+      const chain = bright.slice(i, i + 4).sort((a, b) => a[0] - b[0]);
+      if (Math.abs(chain[0][0] - chain[3][0]) > width * 0.45) continue;
+      ctx.beginPath();
+      chain.forEach(([x, y], k) => (k ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.stroke();
+    }
+    for (const [x, y, r] of stars) {
+      ctx.fillStyle = `rgba(235,235,235,${r > 1.7 ? 0.95 : 0.6})`;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
   private render(): void {
@@ -342,7 +467,7 @@ export class ObservatoryHUD {
     if (this.isLocked()) {
       this.scene.setViewportSuppressed(true);
       this.unmountReactLab();
-      this.bodyEl.classList.remove('hud-body-bh', 'hud-hidden');
+      this.bodyEl.classList.remove('hud-body-bh', 'hud-hidden', 'hud-body-site');
       this.bodyEl.replaceChildren();
       this.renderGate();
       return;
@@ -351,7 +476,7 @@ export class ObservatoryHUD {
     if (this.isReactModule(this.activeTab)) {
       this.scene.setViewportSuppressed(true);
       this.hudVisible = true;
-      this.bodyEl.classList.remove('hud-hidden');
+      this.bodyEl.classList.remove('hud-hidden', 'hud-body-site');
       this.bodyEl.classList.add('hud-body-bh');
 
       if (
@@ -383,15 +508,17 @@ export class ObservatoryHUD {
     this.scene.setViewportSuppressed(!this.isPhysicsModule(this.activeTab));
     this.unmountReactLab();
     this.bodyEl.classList.remove('hud-body-bh');
+    this.bodyEl.classList.toggle('hud-body-site', this.isSiteMode());
     this.bodyEl.replaceChildren();
-    if (!this.hudVisible) {
+    if (!this.hudVisible && !this.isSiteMode()) {
       this.bodyEl.classList.add('hud-hidden');
       return;
     }
     this.bodyEl.classList.remove('hud-hidden');
 
     if (this.activeTab === SimulationModuleId.LAB_DASHBOARD) {
-      this.renderDashboard();
+      if (this.sitePage === 'observatorio') this.renderDashboard();
+      else this.renderSitePage();
     } else if (this.activeTab === SimulationModuleId.NUMERICAL) {
       this.renderNumericalWorkbench();
     } else if (this.activeTab === SimulationModuleId.DATA_REPO) {
@@ -406,6 +533,11 @@ export class ObservatoryHUD {
   private renderTopbar(): void {
     this.topbarEl.replaceChildren();
     this.closeNavMenus?.();
+    this.topbarEl.classList.toggle('is-site', this.isSiteMode());
+    if (this.isSiteMode()) {
+      this.renderSiteTopbar();
+      return;
+    }
 
     const row = el('div', 'hud-topbar-row');
 
@@ -413,7 +545,7 @@ export class ObservatoryHUD {
     brand.type = 'button';
     brand.setAttribute('aria-label', 'Hadron — voltar ao Observatório');
     brand.innerHTML = `<img class="hud-brand-logo" src="${publicAsset('brand/hadron-logo.png')}" alt="hadron" width="92" height="21" />`;
-    brand.addEventListener('click', () => this.goTo(SimulationModuleId.LAB_DASHBOARD));
+    brand.addEventListener('click', () => this.goSite('home'));
 
     const nav = el('nav', 'hud-nav');
     nav.setAttribute('aria-label', 'Módulos do observatório');
@@ -424,7 +556,9 @@ export class ObservatoryHUD {
       const btn = el('button', `hud-nav-btn${active ? ' active' : ''}`, TAB_LABELS[id]);
       btn.type = 'button';
       if (active) btn.setAttribute('aria-current', 'page');
-      btn.addEventListener('click', () => this.goTo(id));
+      btn.addEventListener('click', () =>
+        id === SimulationModuleId.LAB_DASHBOARD ? this.goSite('observatorio') : this.goTo(id)
+      );
       return btn;
     };
 
@@ -513,6 +647,82 @@ export class ObservatoryHUD {
     }
   }
 
+  private renderSiteTopbar(): void {
+    const row = el('div', 'site-topbar-row');
+    const brand = el('button', 'hud-brand');
+    brand.type = 'button';
+    brand.setAttribute('aria-label', 'hadron — início');
+    brand.innerHTML = `<img class="hud-brand-logo" src="${publicAsset('brand/hadron-logo.png')}" alt="hadron" width="110" height="25" />`;
+    brand.addEventListener('click', () => this.goSite('home'));
+
+    const links: Array<[string, () => void]> = [
+      ['Sobre nós', () => this.goSite('home', 'sobre')],
+      ['Departamentos', () => this.goSite('home', 'departamentos')],
+      ['Contato', () => this.goSite('home', 'contato')],
+    ];
+    const nav = el('nav', 'site-nav');
+    nav.setAttribute('aria-label', 'Hadron');
+    for (const [label, fn] of links) {
+      const b = el('button', 'site-nav-link', label);
+      b.type = 'button';
+      b.addEventListener('click', fn);
+      nav.appendChild(b);
+    }
+
+    const actions = el('div', 'site-actions');
+    actions.appendChild(this.buildLanguageSwitch());
+    if (gateEnabled()) actions.appendChild(this.buildAccountButton());
+    const menuBtn = el('button', `site-menu-btn${this.siteMenuOpen ? ' open' : ''}`);
+    menuBtn.type = 'button';
+    menuBtn.setAttribute('aria-expanded', String(this.siteMenuOpen));
+    menuBtn.innerHTML = `<span class="site-burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="site-menu-label">MENU</span>`;
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.siteMenuOpen = !this.siteMenuOpen;
+      this.renderTopbar();
+    });
+    actions.appendChild(menuBtn);
+    row.append(brand, nav, actions);
+    this.topbarEl.appendChild(row);
+
+    if (this.siteMenuOpen) {
+      const panel = el('div', 'site-menu-panel');
+      panel.addEventListener('click', (e) => e.stopPropagation());
+      const col = (title: string, items: Array<[string, () => void]>) => {
+        const c = el('div', 'site-menu-col');
+        c.appendChild(el('h4', '', title));
+        for (const [label, fn] of items) {
+          const b = el('button', 'site-menu-item', label);
+          b.type = 'button';
+          b.addEventListener('click', fn);
+          c.appendChild(b);
+        }
+        return c;
+      };
+      panel.append(
+        col('Hadron', [...links, ['Fundadora', () => this.goSite('home', 'fundadora')], ['Software', () => this.goSite('home', 'software')]]),
+        col('Departamentos', DEPARTMENTS.map((d) => [d.name, () => this.goSite(`dep:${d.id}`)] as [string, () => void])),
+        col('Observatório', [
+          ['Acessar o observatório', () => this.goSite('observatorio')],
+          [TAB_LABELS[SimulationModuleId.TELESCOPE], () => this.goTo(SimulationModuleId.TELESCOPE)],
+          [TAB_LABELS[SimulationModuleId.STELLAR], () => this.goTo(SimulationModuleId.STELLAR)],
+          [TAB_LABELS[SimulationModuleId.PLANETARY], () => this.goTo(SimulationModuleId.PLANETARY)],
+          [TAB_LABELS[SimulationModuleId.DATA_REPO], () => this.goTo(SimulationModuleId.DATA_REPO)],
+        ])
+      );
+      const langRow = el('div', 'site-menu-lang');
+      langRow.appendChild(this.buildLanguageSwitch());
+      panel.appendChild(langRow);
+      this.topbarEl.appendChild(panel);
+      const close = () => {
+        if (!this.siteMenuOpen) return;
+        this.siteMenuOpen = false;
+        this.renderTopbar();
+      };
+      document.addEventListener('click', close, { once: true });
+    }
+  }
+
   private buildLanguageSwitch(): HTMLElement {
     const wrap = el('div', 'hud-lang');
     wrap.setAttribute('role', 'group');
@@ -534,12 +744,14 @@ export class ObservatoryHUD {
   }
 
   private goTo(id: SimulationModuleId, fromHistory = false): void {
+    if (id === SimulationModuleId.LAB_DASHBOARD) {
+      this.goSite('observatorio', null, fromHistory);
+      return;
+    }
+    this.siteMenuOpen = false;
     if (!fromHistory) {
       // Every module has its own link (…/#telescope) and works with the browser's back button.
-      const hash = id === SimulationModuleId.LAB_DASHBOARD ? ' ' : `#${id}`;
-      if (location.hash !== hash.trim()) {
-        history.pushState({ module: id }, '', hash === ' ' ? location.pathname + location.search : hash);
-      }
+      if (location.hash !== `#${id}`) history.pushState({ module: id }, '', `#${id}`);
     }
     this.updateDocumentTitle(id);
     this.activeTab = id;
@@ -553,7 +765,9 @@ export class ObservatoryHUD {
   private updateDocumentTitle(id: SimulationModuleId): void {
     document.title =
       id === SimulationModuleId.LAB_DASHBOARD
-        ? 'hadron — Astrophysics Observatory'
+        ? this.sitePage === 'observatorio'
+          ? `${t('Observatório')} · hadron`
+          : 'hadron — Astrophysics Observatory'
         : `${t(TAB_LABELS[id])} · hadron`;
   }
 
@@ -647,7 +861,7 @@ export class ObservatoryHUD {
 
   /** Opening any tool while signed out lands on the gate for that tool. */
   private openSignIn(): void {
-    if (this.activeTab === SimulationModuleId.LAB_DASHBOARD) this.goTo(SimulationModuleId.TELESCOPE);
+    if (this.isSiteMode()) this.goSite('observatorio');
     else this.render();
   }
 
@@ -680,7 +894,7 @@ export class ObservatoryHUD {
       const row = el('div', 'hud-gate-actions');
       const back = el('button', 'hud-cta hud-cta-ghost', 'Voltar ao início');
       back.type = 'button';
-      back.addEventListener('click', () => this.goTo(SimulationModuleId.LAB_DASHBOARD));
+      back.addEventListener('click', () => this.goSite('home'));
       const out = el('button', 'hud-cta hud-cta-ghost', 'Usar outra conta');
       out.type = 'button';
       out.addEventListener('click', () => void signOut());
@@ -698,7 +912,7 @@ export class ObservatoryHUD {
       );
       const back = el('button', 'hud-gate-link', 'Voltar ao início');
       back.type = 'button';
-      back.addEventListener('click', () => this.goTo(SimulationModuleId.LAB_DASHBOARD));
+      back.addEventListener('click', () => this.goSite('home'));
       card.appendChild(back);
     }
     wrap.appendChild(card);
