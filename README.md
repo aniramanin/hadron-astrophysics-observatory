@@ -13,7 +13,7 @@
 
 ---
 
-**🌐 Acesse no navegador:** https://aniramanin.github.io/hadron-astrophysics-observatory/
+**🌐 Acesse no navegador:** https://hadronobservatory.com/
 
 **Idiomas:** English · Português · Español (seletor no canto superior direito)
 
