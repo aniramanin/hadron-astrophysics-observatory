@@ -46,7 +46,7 @@ const PLANET_ELEMENTS: OrbitalElements[] = [
     Md: 4.0923344368,
     absMag: -0.4,
     radiusKm: 2439.7,
-    color: '#cbd5e1',
+    color: '#d3d3d3',
     spectralOrType: 'Planeta Telúrico',
     notes: 'Planeta mais interno do Sistema Solar. Melhor observado próximo à elongação máxima no crepúsculo.',
   },

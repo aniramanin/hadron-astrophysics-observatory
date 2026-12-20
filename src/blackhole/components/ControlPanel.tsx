@@ -79,7 +79,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   ];
 
   return (
-    <aside className="bg-[#070B0A] border border-slate-800 rounded-lg p-5 flex flex-col gap-6">
+    <aside className="bg-[#0A0A0A] border border-slate-800 rounded-lg p-5 flex flex-col gap-6">
       <div>
         <div className="flex items-baseline justify-between mb-2.5">
           <h2 className="text-sm font-semibold text-slate-100">
@@ -101,7 +101,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                 className={`text-left px-3 py-2 rounded border transition-colors cursor-pointer ${
                   isActive
                     ? 'border-amber-500/60 bg-amber-500/10 text-amber-100'
-                    : 'border-slate-800 bg-[#0E131F] text-slate-300 hover:border-slate-700 hover:text-white'
+                    : 'border-slate-800 bg-[#131313] text-slate-300 hover:border-slate-700 hover:text-white'
                 }`}
               >
                 <div className="text-xs font-semibold truncate">{preset.name}</div>
@@ -130,7 +130,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-3 gap-1 p-1 bg-[#030605] border border-slate-800 rounded-md">
+        <div className="grid grid-cols-3 gap-1 p-1 bg-[#050505] border border-slate-800 rounded-md">
           <button
             type="button"
             onClick={() => onChangeMode('free_3d')}
@@ -204,7 +204,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           <span>+11 r_s</span>
         </div>
 
-        <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs font-mono tabular-nums bg-[#030605] border border-slate-800/90 rounded px-3 py-2">
+        <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs font-mono tabular-nums bg-[#050505] border border-slate-800/90 rounded px-3 py-2">
           <div>
             <div className="text-[11px] text-slate-500">Raio Físico</div>
             <div className="text-slate-200 mt-0.5">{formatDistancePt(telemetry.radiusMeters)}</div>
@@ -223,7 +223,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               key={target.label}
               type="button"
               onClick={() => onChangeRadiusRs(target.value)}
-              className="px-2 py-1 text-[11px] font-mono rounded border border-slate-800 bg-[#0E131F] text-slate-300 hover:border-amber-500/50 hover:text-amber-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="px-2 py-1 text-[11px] font-mono rounded border border-slate-800 bg-[#131313] text-slate-300 hover:border-amber-500/50 hover:text-amber-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {target.label}
             </button>
@@ -362,7 +362,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               className={`py-1.5 text-[11px] font-mono rounded border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 Math.abs(timeScale - item.value) < 1e-6
                   ? 'border-amber-500/60 bg-amber-500/15 text-amber-200'
-                  : 'border-slate-800 bg-[#0E131F] text-slate-400 hover:text-slate-200'
+                  : 'border-slate-800 bg-[#131313] text-slate-400 hover:text-slate-200'
               }`}
             >
               {item.label}

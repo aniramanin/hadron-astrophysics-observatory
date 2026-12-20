@@ -621,7 +621,7 @@ export class ObservatoryHUD {
 
     ctx.save();
     ctx.scale(dpr, dpr);
-    ctx.fillStyle = '#020403';
+    ctx.fillStyle = '#030303';
     ctx.fillRect(0, 0, width, height);
 
     // Subtle equatorial & azimuthal grid lines
@@ -657,7 +657,7 @@ export class ObservatoryHUD {
       const sx = rand() * width;
       const sy = rand() * height;
       const r = 0.6 + rand() * 1.4;
-      ctx.fillStyle = rand() > 0.85 ? 'rgba(17, 196, 160, 0.8)' : 'rgba(255, 255, 255, 0.65)';
+      ctx.fillStyle = rand() > 0.85 ? 'rgba(229, 229, 229, 0.8)' : 'rgba(255, 255, 255, 0.65)';
       ctx.beginPath();
       ctx.arc(sx, sy, r, 0, Math.PI * 2);
       ctx.fill();
@@ -713,7 +713,7 @@ export class ObservatoryHUD {
     }
 
     // Highlighted primary catalog node
-    ctx.fillStyle = '#11C4A0';
+    ctx.fillStyle = '#E5E5E5';
     ctx.beginPath();
     ctx.arc(412, 84, 4.2, 0, Math.PI * 2);
     ctx.fill();
@@ -1066,8 +1066,8 @@ export class ObservatoryHUD {
         title: `Keplerian Orbit (${this.numMethod}, e=${this.numEccentricity})`,
         xLabel: 'x / a',
         yLabel: 'y / a',
-        series: [{ id: 'traj', label: this.numMethod, color: '#11C4A0', points: bench.trajectory }],
-        marker: { x: 0, y: 0, label: 'Focus (M)', color: '#f8fafc' },
+        series: [{ id: 'traj', label: this.numMethod, color: '#E5E5E5', points: bench.trajectory }],
+        marker: { x: 0, y: 0, label: 'Focus (M)', color: '#fafafa' },
       },
       420,
       200
@@ -1181,7 +1181,7 @@ export class ObservatoryHUD {
           {
             id: 'u0',
             label: 'Initial t=0',
-            color: '#43514D',
+            color: '#4C4C4C',
             dashed: true,
             points: pdeX.map((xv, i) => ({ x: xv, y: pdeInit[i] })),
           },
@@ -1213,7 +1213,7 @@ export class ObservatoryHUD {
         title: 'Radix-2 FFT Power Spectrum (f₁=5, f₂=13 cycles)',
         xLabel: 'Frequency Bin k',
         yLabel: 'Power P(k)',
-        series: [{ id: 'fft', label: 'Power', color: '#11C4A0', points: fftPts }],
+        series: [{ id: 'fft', label: 'Power', color: '#E5E5E5', points: fftPts }],
       },
       420,
       175

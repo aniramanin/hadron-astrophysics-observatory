@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 /* =========================================================
-   HADRON DESIGN SYSTEM — Mission Control / Mint #11C4A0
+   HADRON DESIGN SYSTEM — black & grey, with discreet green details
    Tailwind palettes are remapped so every embedded lab shares
    one identity: amber → mint (primary accent), cyan/sky → ice
    mint (secondary data), slate → green-tinted graphite.
@@ -12,76 +12,78 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-amber-50: #ecfdf8;
-  --color-amber-100: #c9f8ea;
-  --color-amber-200: #96f0d6;
-  --color-amber-300: #5be3be;
-  --color-amber-400: #2cd3ac;
-  --color-amber-500: #11c4a0;
-  --color-amber-600: #0a9f83;
-  --color-amber-700: #0b7f6a;
-  --color-amber-800: #0d6555;
-  --color-amber-900: #0e5347;
-  --color-amber-950: #03302a;
+  --color-amber-50: #ffffff;
+  --color-amber-100: #fafafa;
+  --color-amber-200: #f5f5f5;
+  --color-amber-300: #e5e5e5;
+  --color-amber-400: #e5e5e5;
+  --color-amber-500: #f2f2f2;
+  --color-amber-600: #d4d4d4;
+  --color-amber-700: #a3a3a3;
+  --color-amber-800: #525252;
+  --color-amber-900: #262626;
+  --color-amber-950: #171717;
 
-  --color-cyan-50: #f2fdfa;
-  --color-cyan-100: #dcfaf1;
-  --color-cyan-200: #bdf3e4;
-  --color-cyan-300: #9de9d5;
-  --color-cyan-400: #7ddcc5;
-  --color-cyan-500: #5cc7af;
-  --color-cyan-600: #429f8b;
-  --color-cyan-700: #347e6f;
-  --color-cyan-800: #2a6459;
-  --color-cyan-900: #23524a;
-  --color-cyan-950: #10302b;
+  --color-cyan-50: #f7faf9;
+  --color-cyan-100: #eef3f1;
+  --color-cyan-200: #dfe6e3;
+  --color-cyan-300: #d2dcd8;
+  --color-cyan-400: #c4d0cb;
+  --color-cyan-500: #9aa8a3;
+  --color-cyan-600: #6f7a76;
+  --color-cyan-700: #4f5754;
+  --color-cyan-800: #333937;
+  --color-cyan-900: #1f2322;
+  --color-cyan-950: #111312;
 
-  --color-sky-50: #f2fdfa;
-  --color-sky-100: #dcfaf1;
-  --color-sky-200: #bdf3e4;
-  --color-sky-300: #9de9d5;
-  --color-sky-400: #7ddcc5;
-  --color-sky-500: #5cc7af;
-  --color-sky-600: #429f8b;
-  --color-sky-700: #347e6f;
-  --color-sky-800: #2a6459;
-  --color-sky-900: #23524a;
-  --color-sky-950: #10302b;
+  --color-sky-50: #f7faf9;
+  --color-sky-100: #eef3f1;
+  --color-sky-200: #dfe6e3;
+  --color-sky-300: #d2dcd8;
+  --color-sky-400: #c4d0cb;
+  --color-sky-500: #9aa8a3;
+  --color-sky-600: #6f7a76;
+  --color-sky-700: #4f5754;
+  --color-sky-800: #333937;
+  --color-sky-900: #1f2322;
+  --color-sky-950: #111312;
 
-  --color-slate-50: #f3f6f5;
-  --color-slate-100: #e4eae8;
-  --color-slate-200: #c9d3d0;
-  --color-slate-300: #a6b3af;
-  --color-slate-400: #7d8c88;
-  --color-slate-500: #5c6b67;
-  --color-slate-600: #43514d;
-  --color-slate-700: #2d3936;
-  --color-slate-800: #1b2523;
-  --color-slate-900: #101715;
-  --color-slate-950: #060a09;
+  --color-slate-50: #fafafa;
+  --color-slate-100: #f5f5f5;
+  --color-slate-200: #e5e5e5;
+  --color-slate-300: #d4d4d4;
+  --color-slate-400: #a3a3a3;
+  --color-slate-500: #737373;
+  --color-slate-600: #525252;
+  --color-slate-700: #404040;
+  --color-slate-800: #262626;
+  --color-slate-900: #171717;
+  --color-slate-950: #0a0a0a;
 }
 
 :root {
-  --mint: #11c4a0;
-  --mint-hi: #3ee0bd;
-  --mint-lo: #0a9f83;
-  --mint-ink: #01140f;
-  --mint-08: rgba(17, 196, 160, 0.08);
-  --mint-14: rgba(17, 196, 160, 0.14);
-  --mint-24: rgba(17, 196, 160, 0.24);
-  --mint-40: rgba(17, 196, 160, 0.4);
+  --mint: #ededed;
+  --green: #11c4a0;
+  --green-soft: rgba(17, 196, 160, 0.35);
+  --mint-hi: #ffffff;
+  --mint-lo: #bdbdbd;
+  --mint-ink: #0a0a0a;
+  --mint-08: rgba(255, 255, 255, 0.06);
+  --mint-14: rgba(255, 255, 255, 0.1);
+  --mint-24: rgba(255, 255, 255, 0.18);
+  --mint-40: rgba(255, 255, 255, 0.3);
   --ink-0: #000000;
-  --ink-1: #040706;
-  --ink-2: #080d0c;
-  --ink-3: #0d1412;
-  --ink-4: #131c1a;
-  --line: rgba(190, 255, 235, 0.09);
-  --line-2: rgba(190, 255, 235, 0.16);
-  --line-3: rgba(190, 255, 235, 0.26);
-  --txt-0: #f4f8f7;
-  --txt-1: #c7d2cf;
-  --txt-2: #8a9894;
-  --txt-3: #5f6c69;
+  --ink-1: #060606;
+  --ink-2: #0b0b0b;
+  --ink-3: #121212;
+  --ink-4: #191919;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-2: rgba(255, 255, 255, 0.16);
+  --line-3: rgba(255, 255, 255, 0.26);
+  --txt-0: #f7f7f7;
+  --txt-1: #cecece;
+  --txt-2: #939393;
+  --txt-3: #686868;
   --radius-sm: 9px;
   --radius: 13px;
   --radius-lg: 18px;
@@ -114,7 +116,7 @@
   }
 
   a {
-    color: #11c4a0;
+    color: #f2f2f2;
     text-decoration: none;
   }
 
@@ -138,7 +140,7 @@
   input[type="range"].precision-slider::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 2px;
-    background: #1b2523;
+    background: #222222;
   }
 
   input[type="range"].precision-slider::-webkit-slider-thumb {
@@ -148,8 +150,8 @@
     height: 14px;
     margin-top: -5px;
     border-radius: 3px;
-    background: #11c4a0;
-    border: 1px solid #c9f8ea;
+    background: #f2f2f2;
+    border: 1px solid #e8e8e8;
     transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms;
   }
 
@@ -169,15 +171,15 @@
   input[type="range"].precision-slider::-moz-range-track {
     height: 4px;
     border-radius: 2px;
-    background: #1b2523;
+    background: #222222;
   }
 
   input[type="range"].precision-slider::-moz-range-thumb {
     width: 14px;
     height: 14px;
     border-radius: 3px;
-    background: #11c4a0;
-    border: 1px solid #c9f8ea;
+    background: #f2f2f2;
+    border: 1px solid #e8e8e8;
   }
 
   .stellar-lab-root h1,
@@ -207,10 +209,10 @@
     width: 16px;
     height: 16px;
     border-radius: 9999px;
-    background: #11c4a0;
+    background: #f2f2f2;
     border: 2px solid #000000;
     margin-top: -6px;
-    box-shadow: 0 0 0 1px rgba(17, 196, 160, 0.5);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
     transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
@@ -237,7 +239,7 @@
   input[type="range"].obs-slider::-webkit-slider-runnable-track {
     height: 4px;
     border-radius: 2px;
-    background: #1b2523;
+    background: #222222;
   }
 
   input[type="range"].obs-slider::-webkit-slider-thumb {
@@ -247,8 +249,8 @@
     height: 14px;
     margin-top: -5px;
     border-radius: 2px;
-    background: #11c4a0;
-    border: 1px solid #c9f8ea;
+    background: #f2f2f2;
+    border: 1px solid #e8e8e8;
     transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms;
   }
 
@@ -268,15 +270,15 @@
   input[type="range"].obs-slider::-moz-range-track {
     height: 4px;
     border-radius: 2px;
-    background: #1b2523;
+    background: #222222;
   }
 
   input[type="range"].obs-slider::-moz-range-thumb {
     width: 14px;
     height: 14px;
     border-radius: 2px;
-    background: #11c4a0;
-    border: 1px solid #c9f8ea;
+    background: #f2f2f2;
+    border: 1px solid #e8e8e8;
   }
 
   .obs-scroll::-webkit-scrollbar {
@@ -285,16 +287,16 @@
   }
 
   .obs-scroll::-webkit-scrollbar-track {
-    background: #060a09;
+    background: #090909;
   }
 
   .obs-scroll::-webkit-scrollbar-thumb {
-    background: #1b2523;
+    background: #222222;
     border-radius: 3px;
   }
 
   .obs-scroll::-webkit-scrollbar-thumb:hover {
-    background: #2d3936;
+    background: #353535;
   }
 
   .planetary-lab-root .font-mono {
@@ -327,7 +329,7 @@
     height: 14px;
     margin-top: -5px;
     border-radius: 9999px;
-    background: #11c4a0;
+    background: #f2f2f2;
     border: 2px solid #000000;
     transition: transform 0.15s ease;
   }
@@ -380,8 +382,8 @@
 }
 
 .XRButton {
-  background: #11c4a0;
-  color: #021410;
+  background: #f2f2f2;
+  color: #0e0e0e;
   border: none;
   cursor: pointer;
   text-transform: none;
@@ -398,7 +400,7 @@
   transition:
     transform 0.2s ease,
     background-color 0.2s ease;
-  box-shadow: 0 8px 32px rgba(17, 196, 160, 0.22);
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.11);
 }
 
 .XRButton::after {
@@ -428,7 +430,7 @@
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2d3936 transparent;
+  scrollbar-color: #353535 transparent;
 }
 
 *::-webkit-scrollbar {
@@ -441,7 +443,7 @@
 }
 
 *::-webkit-scrollbar-thumb {
-  background: #23302d;
+  background: #2c2c2c;
   border-radius: 8px;
   border: 2px solid transparent;
   background-clip: padding-box;
@@ -458,8 +460,8 @@
 }
 
 @keyframes hud-pulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(17, 196, 160, 0.55); }
-  50% { opacity: 0.75; box-shadow: 0 0 0 5px rgba(17, 196, 160, 0); }
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.28); }
+  50% { opacity: 0.75; box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.00); }
 }
 
 @keyframes hud-rise {
@@ -912,7 +914,7 @@
   border: 1px solid var(--line);
   border-radius: 20px;
   overflow: hidden;
-  background: #010302;
+  background: #020202;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1053,7 +1055,7 @@
   border: 1px solid var(--line-2);
   border-radius: var(--radius);
   overflow: hidden;
-  background: #010302;
+  background: #020202;
   height: 270px;
 }
 
@@ -1209,7 +1211,7 @@
 .hud-slider::-webkit-slider-runnable-track {
   height: 3px;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--mint-40), #1b2523);
+  background: linear-gradient(90deg, var(--mint-40), #222222);
 }
 
 .hud-slider::-webkit-slider-thumb {
@@ -1221,7 +1223,7 @@
   border-radius: 50%;
   background: #ffffff;
   border: 3px solid var(--mint);
-  box-shadow: 0 0 0 4px rgba(17, 196, 160, 0.15), 0 0 12px rgba(17, 196, 160, 0.5);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.07), 0 0 12px rgba(255, 255, 255, 0.25);
   transition: transform 0.15s var(--ease);
 }
 
@@ -1232,7 +1234,7 @@
 .hud-slider::-moz-range-track {
   height: 3px;
   border-radius: 3px;
-  background: #1b2523;
+  background: #222222;
 }
 
 .hud-slider::-moz-range-progress {
@@ -1315,7 +1317,7 @@ textarea.hud-text-input {
 .hud-primary-btn:hover {
   background: var(--mint-hi);
   border-color: var(--mint-hi);
-  box-shadow: 0 6px 20px rgba(17, 196, 160, 0.3);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.15);
 }
 
 .hud-secondary-btn {
@@ -1450,7 +1452,7 @@ textarea.hud-text-input {
 }
 
 .badge-observational {
-  color: #f4f8f7;
+  color: #f7f7f7;
   border-color: rgba(255, 255, 255, 0.5);
   background: rgba(255, 255, 255, 0.1);
 }
@@ -1648,7 +1650,7 @@ textarea.hud-text-input {
   background: rgba(255, 77, 94, 0.08);
   border: 1px solid rgba(255, 77, 94, 0.35);
   border-left: 2px solid #ff4d5e;
-  color: #ffd1d6;
+  color: #dfdfdf;
   border-radius: var(--radius-sm);
   padding: 8px 12px;
   font-size: 11.5px;
@@ -2200,13 +2202,13 @@ textarea.hud-text-input {
 }
 
 /* Softer panel surfaces */
-:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell) :is(.bg-\[\#070B0A\], .bg-\[\#070b0a\]) {
+:is(.telescope-lab-root, .stellar-lab-root, .bh-lab-shell) :is(.bg-\[\#0A0A0A\], .bg-\[\#0a0a0a\]) {
   background-color: rgba(10, 15, 14, 0.92);
 }
 
 /* Telescope: sidebar list rows and panels breathe a little more */
 .telescope-lab-root aside {
-  background: #040706;
+  background: #060606;
 }
 
 .telescope-lab-root aside button[class~='border'] {
@@ -2249,4 +2251,29 @@ textarea.hud-text-input {
   .hud-two-col {
     grid-template-columns: minmax(0, 1fr) !important;
   }
+}
+
+/* ---------- Discreet green details ---------- */
+.hud-nav-btn.active::before {
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green-soft);
+}
+
+.hud-nav-item.active::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.tele-tool-btn.is-on,
+.hud-icon-btn.active {
+  color: var(--green);
+  border-color: rgba(17, 196, 160, 0.35);
+  background: rgba(17, 196, 160, 0.06);
+}
+
+.hud-dash-title em {
+  color: var(--txt-2);
 }

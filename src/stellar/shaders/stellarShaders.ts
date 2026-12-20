@@ -82,7 +82,7 @@ export function createPhotosphereMaterial(): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
-      uCoreColor: { value: new THREE.Color('#FFFBEB') },
+      uCoreColor: { value: new THREE.Color('#FAFAFA') },
       uMidColor: { value: new THREE.Color('#F59E0B') },
       uEdgeColor: { value: new THREE.Color('#EA580C') },
       uGranuleScale: { value: 4.5 },

@@ -220,7 +220,7 @@ export function SolarSystemViewport({
     const maxAnisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#04060a');
+    scene.background = new THREE.Color('#060606');
 
     const camera = new THREE.PerspectiveCamera(48, width / height, 0.05, 16000);
     camera.position.set(0, 72, 138);
@@ -245,7 +245,7 @@ export function SolarSystemViewport({
     };
     controls.addEventListener('start', handleControlsStart);
 
-    const sunLight = new THREE.PointLight('#fff4de', 3.4, 0, 0);
+    const sunLight = new THREE.PointLight('#f5f5f5', 3.4, 0, 0);
     sunLight.position.set(0, 0, 0);
     if (!isSoftwareGl) {
       sunLight.castShadow = true;
@@ -256,7 +256,7 @@ export function SolarSystemViewport({
 
     const hemiFill = new THREE.HemisphereLight(
       '#93c5fd',
-      '#090d16',
+      '#0d0d0d',
       settingsRef.current.ambientBoost ? 0.58 : 0.16
     );
     scene.add(hemiFill);
@@ -272,8 +272,8 @@ export function SolarSystemViewport({
     const spectralPalette = [
       new THREE.Color('#9bb8ff'),
       new THREE.Color('#cad8ff'),
-      new THREE.Color('#f8f7ff'),
-      new THREE.Color('#fff2d6'),
+      new THREE.Color('#f8f8f8'),
+      new THREE.Color('#f3f3f3'),
       new THREE.Color('#ffd2a1'),
       new THREE.Color('#ffcc6f'),
     ];
@@ -987,7 +987,7 @@ export function SolarSystemViewport({
   }, []);
 
   return (
-    <div className="relative w-full h-full overflow-hidden bg-[#05070B]">
+    <div className="relative w-full h-full overflow-hidden bg-[#070707]">
       <div ref={containerRef} className="w-full h-full" />
 
       <div
@@ -1007,8 +1007,8 @@ export function SolarSystemViewport({
               onClick={() => onSelectBody(body.id)}
               className={`absolute top-0 left-0 px-2 py-0.5 text-[11px] font-medium tracking-wide whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400 ${
                 isSelected
-                  ? 'text-amber-300 bg-[#070B0A]/95 border border-amber-400/50 rounded'
-                  : 'text-slate-300/90 hover:text-white bg-[#05070B]/75 border border-white/10 rounded'
+                  ? 'text-amber-300 bg-[#0A0A0A]/95 border border-amber-400/50 rounded'
+                  : 'text-slate-300/90 hover:text-white bg-[#070707]/75 border border-white/10 rounded'
               }`}
             >
               {body.name}
@@ -1019,7 +1019,7 @@ export function SolarSystemViewport({
 
       {hoveredBody && (
         <div
-          className="pointer-events-none absolute z-30 px-2.5 py-1.5 rounded bg-[#070B0A]/95 border border-slate-700/80 text-xs shadow-lg"
+          className="pointer-events-none absolute z-30 px-2.5 py-1.5 rounded bg-[#0A0A0A]/95 border border-slate-700/80 text-xs shadow-lg"
           style={{
             left: hoveredBody.x + 14,
             top: hoveredBody.y - 10,
@@ -1031,8 +1031,8 @@ export function SolarSystemViewport({
       )}
 
       {contextLost && (
-        <div className="absolute inset-0 z-40 flex items-center justify-center bg-[#05070B] text-slate-200">
-          <div className="max-w-sm border border-slate-800 bg-[#070B0A] p-6 rounded-lg text-center">
+        <div className="absolute inset-0 z-40 flex items-center justify-center bg-[#070707] text-slate-200">
+          <div className="max-w-sm border border-slate-800 bg-[#0A0A0A] p-6 rounded-lg text-center">
             <h2 className="font-display text-lg font-semibold mb-2">
               Contexto 3D interrompido
             </h2>

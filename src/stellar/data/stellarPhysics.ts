@@ -666,7 +666,7 @@ function formatDurationYears(years: number): string {
 export function tempToColorHex(tempK: number): string {
   if (tempK >= 25000) return '#60A5FA'; // O-type blue
   if (tempK >= 10000) return '#93C5FD'; // B/A blue-white
-  if (tempK >= 7200) return '#E0F2FE';  // F/A crisp white
+  if (tempK >= 7200) return '#EEEEEE';  // F/A crisp white
   if (tempK >= 5500) return '#FDE68A';  // G solar warm white-yellow
   if (tempK >= 4200) return '#FBBF24';  // K orange-gold
   if (tempK >= 3200) return '#F97316';  // M/Giant orange-red
@@ -749,7 +749,7 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
           {
             name: 'Halo Difuso da Nuvem',
             radiusFraction: 1.0,
-            color: '#1E293B',
+            color: '#282828',
             temperatureLabel: '~10 K',
             composition: 'Gás molecular e filamentos escuros',
             description: 'Fronteira externa ligada à nuvem molecular gigante original.',
@@ -851,7 +851,7 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
               {
                 name: 'Núcleo Convectivo (Ciclo CNO)',
                 radiusFraction: 0.34,
-                color: '#E0F2FE',
+                color: '#EEEEEE',
                 temperatureLabel: `${coreMK} MK`,
                 composition: '¹H → ⁴He catalisado por C, N, O',
                 description: 'Geração de energia tão concentrada que força o núcleo a ferver em convecção.',
@@ -1060,7 +1060,7 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
           {
             name: 'Núcleo de Carbono e Oxigênio',
             radiusFraction: 0.12,
-            color: '#E2E8F0',
+            color: '#E7E7E7',
             temperatureLabel: '160 MK',
             composition: '¹²C e ¹⁶O degenerados',
             description: 'Cinzas finais da fusão de Hélio; não esquentará o suficiente para fundir Carbono.',
@@ -1112,7 +1112,7 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
           {
             name: 'Núcleo Central Exposto (Pré-Anã Branca)',
             radiusFraction: 0.14,
-            color: '#E0F2FE',
+            color: '#EEEEEE',
             temperatureLabel: `${pnTemp.toLocaleString(localeTag())} K`,
             composition: '¹²C e ¹⁶O + fina película de He',
             description: 'Emite fótons ultravioleta extremos que ionizam o gás ao redor.',
@@ -1161,7 +1161,7 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
           stateLabel: 'Equilíbrio Quântico (Pauli)',
         },
         hrCoords: { tempK: wdTemp, luminositySolar: wdLum },
-        visualColorHex: '#E0F2FE',
+        visualColorHex: '#EEEEEE',
         coronaColorHex: '#7DD3FC',
         layers: [
           {
@@ -1175,7 +1175,7 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
           {
             name: 'Crosta Não-Degenerada',
             radiusFraction: 0.94,
-            color: '#E0F2FE',
+            color: '#EEEEEE',
             temperatureLabel: '1 MK → 30.000 K',
             composition: 'Plasma fino de Hélio',
             description: 'Camada isolante de ~50 km que retarda a perda de calor do núcleo.',
@@ -1214,12 +1214,12 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
         },
         hrCoords: { tempK: 2600, luminositySolar: 0.00015 },
         visualColorHex: '#334155',
-        coronaColorHex: '#1E293B',
+        coronaColorHex: '#282828',
         layers: [
           {
             name: 'Rede Cristalina Sólida de C/O',
             radiusFraction: 0.92,
-            color: '#1E293B',
+            color: '#282828',
             temperatureLabel: '~3 K',
             composition: 'Cristal denso de Carbono-Oxigênio',
             description: 'Todo calor residual foi irradiado; elétrons degenerados mantêm a estrutura intacta.',
@@ -1227,7 +1227,7 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
           {
             name: 'Superfície Escura Fria',
             radiusFraction: 1.0,
-            color: '#0F172A',
+            color: '#171717',
             temperatureLabel: '~2,7 K',
             composition: 'Gás superficial congelado',
             description: 'Invisível no espectro óptico; detectável apenas pela sua gravidade.',
@@ -1265,7 +1265,7 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
           {
             name: 'Núcleo Inerte de Ferro (⁵⁶Fe)',
             radiusFraction: 0.11,
-            color: '#94A3B8',
+            color: '#A1A1A1',
             temperatureLabel: '3,5 – 5,0 GK',
             composition: 'Ferro-56 e Níquel (sem ganho energético)',
             description: 'Acumula massa até atingir ~1,44 M☉; não gera energia ao fundir.',
@@ -1390,7 +1390,7 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
           {
             name: 'Crosta Sólida de Ferro (~1 km)',
             radiusFraction: 1.0,
-            color: '#E0F2FE',
+            color: '#EEEEEE',
             temperatureLabel: '650.000 K (raios X)',
             composition: 'Rede cristalina rígida de núcleos de ferro',
             description: 'Esfera de apenas ~12 km de raio girando dezenas de vezes por segundo.',
@@ -1420,7 +1420,7 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
           stateLabel: 'Colapso Gravitacional Total',
         },
         hrCoords: { tempK: 45000, luminositySolar: 0.0004 },
-        visualColorHex: '#020617',
+        visualColorHex: '#070707',
         coronaColorHex: '#F59E0B',
         layers: [
           {
@@ -1434,7 +1434,7 @@ export function computePhaseMetrics(phaseId: PhaseId, initialMass: number): Phas
           {
             name: 'Interior do Horizonte de Eventos',
             radiusFraction: 0.65,
-            color: '#020617',
+            color: '#070707',
             temperatureLabel: 'Espaço e Tempo Invertidos',
             composition: 'Vácuo curvo sem saída causal',
             description: `Raio de Schwarzschild de ~${rsKm} km: velocidade de escape supera a da luz.`,

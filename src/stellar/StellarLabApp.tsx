@@ -86,9 +86,9 @@ export default function StellarLabApp() {
   };
 
   return (
-    <div className="stellar-lab-root min-h-full bg-[#040706] text-slate-100 flex flex-col selection:bg-amber-500/30 selection:text-amber-100">
+    <div className="stellar-lab-root min-h-full bg-[#060606] text-slate-100 flex flex-col selection:bg-amber-500/30 selection:text-amber-100">
       {/* Sub-navigation bar inside the scrollable Stellar host */}
-      <header className="sticky top-0 z-20 border-b border-slate-800/80 bg-[#040706]/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-20 border-b border-slate-800/80 bg-[#060606]/95 backdrop-blur-sm">
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-8">
           <button
             type="button"

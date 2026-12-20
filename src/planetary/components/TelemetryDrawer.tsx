@@ -39,7 +39,7 @@ export function TelemetryDrawer({
   return (
     <aside
       aria-label={`Dados astronômicos de ${body.name}`}
-      className={`absolute top-14 right-4 z-20 w-[340px] max-w-[calc(100%-2rem)] max-h-[calc(100%-10.5rem)] overflow-y-auto rounded-xl bg-[#070B0A]/95 border border-slate-800 text-slate-100 shadow-2xl transition-all duration-200 ease-out ${
+      className={`absolute top-14 right-4 z-20 w-[340px] max-w-[calc(100%-2rem)] max-h-[calc(100%-10.5rem)] overflow-y-auto rounded-xl bg-[#0A0A0A]/95 border border-slate-800 text-slate-100 shadow-2xl transition-all duration-200 ease-out ${
         isOpen
           ? 'opacity-100 translate-x-0 pointer-events-auto'
           : 'opacity-0 translate-x-6 pointer-events-none'
@@ -90,7 +90,7 @@ export function TelemetryDrawer({
       </div>
 
       {body.semiMajorAxisAU > 0 && (
-        <div className="grid grid-cols-2 gap-4 px-5 py-3.5 border-b border-slate-800/80 bg-[#050908]">
+        <div className="grid grid-cols-2 gap-4 px-5 py-3.5 border-b border-slate-800/80 bg-[#080808]">
           <div>
             <div className="text-[11px] text-slate-400">Distância Heliocêntrica</div>
             <div className="mt-0.5 font-mono tabular-nums text-base font-semibold text-amber-300">

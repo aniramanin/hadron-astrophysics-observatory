@@ -25,8 +25,8 @@ export const CaptureGalleryView: React.FC<CaptureGalleryViewProps> = ({
 
   if (frames.length === 0) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center p-12 text-center bg-[#030605]">
-        <div className="w-12 h-12 border border-slate-800 bg-[#070B0A] flex items-center justify-center mb-4 text-slate-500">
+      <div className="flex-1 flex flex-col items-center justify-center p-12 text-center bg-[#050505]">
+        <div className="w-12 h-12 border border-slate-800 bg-[#0A0A0A] flex items-center justify-center mb-4 text-slate-500">
           <Telescope className="w-5 h-5" />
         </div>
         <h2 className="text-base font-semibold text-slate-200 mb-1.5">
@@ -41,7 +41,7 @@ export const CaptureGalleryView: React.FC<CaptureGalleryViewProps> = ({
   }
 
   return (
-    <div className="flex-1 overflow-y-auto obs-scroll p-6 bg-[#030605]">
+    <div className="flex-1 overflow-y-auto obs-scroll p-6 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto">
         <div className="flex items-baseline justify-between border-b border-slate-800 pb-4 mb-6">
           <div>
@@ -68,9 +68,9 @@ export const CaptureGalleryView: React.FC<CaptureGalleryViewProps> = ({
             return (
               <article
                 key={frame.id}
-                className="bg-[#070B0A] border border-slate-800 flex flex-col"
+                className="bg-[#0A0A0A] border border-slate-800 flex flex-col"
               >
-                <div className="aspect-[16/10] bg-[#04060A] border-b border-slate-800 overflow-hidden">
+                <div className="aspect-[16/10] bg-[#060606] border-b border-slate-800 overflow-hidden">
                   <img
                     src={frame.imageDataUrl}
                     alt={`Captura de ${frame.objectName}`}

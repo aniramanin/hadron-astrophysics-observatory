@@ -45,7 +45,7 @@ export function BottomControlDock({
         <button
           type="button"
           onClick={onToggleCollapse}
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border bg-[#070B0A]/95 border-slate-700 text-slate-200 hover:text-white shadow-xl transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400"
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap border bg-[#0A0A0A]/95 border-slate-700 text-slate-200 hover:text-white shadow-xl transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400"
         >
           <ChevronUp className="w-3.5 h-3.5" />
           <span>Mostrar controles (H)</span>
@@ -63,14 +63,14 @@ export function BottomControlDock({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-medium whitespace-nowrap border bg-[#070B0A]/95 border-slate-800 text-slate-400 hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400"
+            className="flex items-center gap-1.5 px-3 py-1 rounded-md text-[11px] font-medium whitespace-nowrap border bg-[#0A0A0A]/95 border-slate-800 text-slate-400 hover:text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400"
           >
             <ChevronDown className="w-3.5 h-3.5" />
             <span>Ocultar controles (H)</span>
           </button>
         </div>
 
-        <div className="rounded-xl bg-[#070B0A]/95 border border-slate-800 shadow-2xl p-2.5 space-y-2">
+        <div className="rounded-xl bg-[#0A0A0A]/95 border border-slate-800 shadow-2xl p-2.5 space-y-2">
           <div
             className="flex items-center gap-1 overflow-x-auto pb-0.5"
             role="tablist"
@@ -128,12 +128,12 @@ export function BottomControlDock({
                   onUpdateSettings({ direction: settings.direction === 1 ? -1 : 1 })
                 }
                 title="Inverter direção do tempo"
-                className="px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium whitespace-nowrap shrink-0 border border-slate-800 bg-[#050908] text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
+                className="px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium whitespace-nowrap shrink-0 border border-slate-800 bg-[#080808] text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
               >
                 {settings.direction === 1 ? '+ Avanço' : '− Reverso'}
               </button>
 
-              <div className="flex items-center gap-0.5 p-0.5 rounded-lg bg-[#050908] border border-slate-800/90">
+              <div className="flex items-center gap-0.5 p-0.5 rounded-lg bg-[#080808] border border-slate-800/90">
                 {SPEED_PRESETS.map((preset) => {
                   const isSelected =
                     Math.abs(settings.daysPerSecond - preset.daysPerSecond) < 1e-7;
@@ -162,7 +162,7 @@ export function BottomControlDock({
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 border transition-colors ${
                   settings.showOrbits
                     ? 'border-sky-500/40 bg-sky-500/10 text-sky-300'
-                    : 'border-slate-800 bg-[#050908] text-slate-400 hover:text-slate-200'
+                    : 'border-slate-800 bg-[#080808] text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Orbit className="w-3.5 h-3.5" />
@@ -175,7 +175,7 @@ export function BottomControlDock({
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 border transition-colors ${
                   settings.showLabels
                     ? 'border-sky-500/40 bg-sky-500/10 text-sky-300'
-                    : 'border-slate-800 bg-[#050908] text-slate-400 hover:text-slate-200'
+                    : 'border-slate-800 bg-[#080808] text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Tag className="w-3.5 h-3.5" />
@@ -188,7 +188,7 @@ export function BottomControlDock({
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 border transition-colors ${
                   settings.showBelts
                     ? 'border-sky-500/40 bg-sky-500/10 text-sky-300'
-                    : 'border-slate-800 bg-[#050908] text-slate-400 hover:text-slate-200'
+                    : 'border-slate-800 bg-[#080808] text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5" />
@@ -209,7 +209,7 @@ export function BottomControlDock({
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 border transition-colors ${
                   settings.scaleMode === 'realistic'
                     ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
-                    : 'border-slate-800 bg-[#050908] text-slate-400 hover:text-slate-200'
+                    : 'border-slate-800 bg-[#080808] text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Ruler className="w-3.5 h-3.5" />
@@ -225,7 +225,7 @@ export function BottomControlDock({
                 className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 border transition-colors ${
                   settings.ambientBoost
                     ? 'border-amber-500/40 bg-amber-500/10 text-amber-300'
-                    : 'border-slate-800 bg-[#050908] text-slate-400 hover:text-slate-200'
+                    : 'border-slate-800 bg-[#080808] text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Sun className="w-3.5 h-3.5" />
@@ -236,7 +236,7 @@ export function BottomControlDock({
                 type="button"
                 onClick={onRecenterCamera}
                 title="Reenquadrar astro selecionado (F)"
-                className="p-1.5 rounded-lg border border-slate-800 bg-[#050908] text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
+                className="p-1.5 rounded-lg border border-slate-800 bg-[#080808] text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
               >
                 <Crosshair className="w-3.5 h-3.5" />
               </button>
@@ -245,7 +245,7 @@ export function BottomControlDock({
                 type="button"
                 onClick={onResetEpoch}
                 title="Redefinir data para hoje"
-                className="p-1.5 rounded-lg border border-slate-800 bg-[#050908] text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
+                className="p-1.5 rounded-lg border border-slate-800 bg-[#080808] text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>

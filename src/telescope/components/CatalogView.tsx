@@ -53,7 +53,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
   }, [objects, site.lat, lstHours, category, onlyVisible, query]);
 
   return (
-    <div className="flex-1 overflow-y-auto obs-scroll p-6 bg-[#030605]">
+    <div className="flex-1 overflow-y-auto obs-scroll p-6 bg-[#050505]">
       <div className="max-w-[1280px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-800 pb-4 mb-5">
           <div>
@@ -73,7 +73,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar Messier, NGC, planeta..."
-                className="bg-[#070B0A] border border-slate-800 pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 w-60"
+                className="bg-[#0A0A0A] border border-slate-800 pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 w-60"
               />
             </div>
 
@@ -89,7 +89,7 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 p-1 bg-[#070B0A] border border-slate-800 w-fit mb-5">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-[#0A0A0A] border border-slate-800 w-fit mb-5">
           {(Object.keys(CATEGORY_LABELS) as Array<'all' | ObjectCategory>).map((cat) => (
             <button
               key={cat}
@@ -106,10 +106,10 @@ export const CatalogView: React.FC<CatalogViewProps> = ({
           ))}
         </div>
 
-        <div className="border border-slate-800 bg-[#070B0A] overflow-x-auto">
+        <div className="border border-slate-800 bg-[#0A0A0A] overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-slate-800 text-slate-400 font-medium bg-[#0E131D]">
+              <tr className="border-b border-slate-800 text-slate-400 font-medium bg-[#131313]">
                 <th className="py-2.5 px-4">Objeto</th>
                 <th className="py-2.5 px-3">Tipo</th>
                 <th className="py-2.5 px-3 font-mono">Asc. Reta / Declinação</th>

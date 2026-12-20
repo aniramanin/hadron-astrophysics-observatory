@@ -86,7 +86,7 @@ export function renderFitsHistogram(canvas: HTMLCanvasElement, histogram: number
   ctx.save();
   ctx.scale(dpr, dpr);
 
-  ctx.fillStyle = '#040807';
+  ctx.fillStyle = '#070707';
   ctx.fillRect(0, 0, width, height);
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
   ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
@@ -94,13 +94,13 @@ export function renderFitsHistogram(canvas: HTMLCanvasElement, histogram: number
   const maxLog = Math.max(1, ...histogram.map((c) => Math.log10(c + 1)));
   const barW = (width - 16) / Math.max(1, histogram.length);
 
-  ctx.fillStyle = '#11C4A0';
+  ctx.fillStyle = '#E5E5E5';
   histogram.forEach((count, idx) => {
     const h = (Math.log10(count + 1) / maxLog) * (height - 20);
     ctx.fillRect(8 + idx * barW, height - 10 - h, Math.max(2, barW - 2), h);
   });
 
-  ctx.fillStyle = '#94a3b8';
+  ctx.fillStyle = '#a1a1a1';
   ctx.font = '9px ui-monospace, monospace';
   ctx.fillText('Log10 Pixel Intensity Histogram (32 bins)', 8, 12);
   ctx.restore();

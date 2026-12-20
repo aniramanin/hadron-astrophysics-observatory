@@ -35,7 +35,7 @@ export function createSpacetimeWell(maxRadiusScene = 13.5): SpacetimeWellRig {
   const lineSegments = new THREE.LineSegments(geometry, material);
   group.add(lineSegments);
 
-  const cOuter = new THREE.Color('#1e293b');
+  const cOuter = new THREE.Color('#282828');
   const cMid = new THREE.Color('#0284c7');
   const cInner = new THREE.Color('#f59e0b');
   const tmpColor = new THREE.Color();

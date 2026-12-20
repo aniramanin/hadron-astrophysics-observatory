@@ -53,7 +53,7 @@ export const TimeConverterSection: React.FC<TimeConverterSectionProps> = ({
       id="bh-comparador"
       className="grid grid-cols-1 lg:grid-cols-12 gap-5"
     >
-      <div className="lg:col-span-5 bg-[#070B0A] border border-slate-800 rounded-lg p-5 flex flex-col justify-between gap-4">
+      <div className="lg:col-span-5 bg-[#0A0A0A] border border-slate-800 rounded-lg p-5 flex flex-col justify-between gap-4">
         <div>
           <h2 className="text-base font-semibold text-slate-100">
             Calculadora de Tempo Decorrente
@@ -74,13 +74,13 @@ export const TimeConverterSection: React.FC<TimeConverterSectionProps> = ({
                 value={probeDuration}
                 onChange={(e) => setProbeDuration(e.target.value)}
                 aria-label="Duração na sonda"
-                className="w-32 px-3 py-2 bg-[#030605] border border-slate-700 rounded text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-amber-500"
+                className="w-32 px-3 py-2 bg-[#050505] border border-slate-700 rounded text-sm font-mono tabular-nums text-slate-100 focus:outline-none focus:border-amber-500"
               />
               <select
                 value={unit}
                 onChange={(e) => setUnit(e.target.value as DurationUnit)}
                 aria-label="Unidade de tempo"
-                className="flex-1 px-3 py-2 bg-[#030605] border border-slate-700 rounded text-sm text-slate-100 focus:outline-none focus:border-amber-500 cursor-pointer"
+                className="flex-1 px-3 py-2 bg-[#050505] border border-slate-700 rounded text-sm text-slate-100 focus:outline-none focus:border-amber-500 cursor-pointer"
               >
                 {Object.entries(UNIT_MULTIPLIERS).map(([key, item]) => (
                   <option key={key} value={key}>
@@ -92,7 +92,7 @@ export const TimeConverterSection: React.FC<TimeConverterSectionProps> = ({
           </div>
         </div>
 
-        <div className="bg-[#030605] border border-slate-800 rounded p-4 flex flex-col gap-2">
+        <div className="bg-[#050505] border border-slate-800 rounded p-4 flex flex-col gap-2">
           <div className="text-xs text-slate-400">
             Tempo transcorrido na Terra (t)
           </div>
@@ -113,7 +113,7 @@ export const TimeConverterSection: React.FC<TimeConverterSectionProps> = ({
         </div>
       </div>
 
-      <div className="lg:col-span-7 bg-[#070B0A] border border-slate-800 rounded-lg p-5 flex flex-col gap-4">
+      <div className="lg:col-span-7 bg-[#0A0A0A] border border-slate-800 rounded-lg p-5 flex flex-col gap-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-base font-semibold text-slate-100">
             Parâmetros Físicos e Comparativo de Objetos
@@ -123,7 +123,7 @@ export const TimeConverterSection: React.FC<TimeConverterSectionProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono tabular-nums bg-[#030605] border border-slate-800 rounded p-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono tabular-nums bg-[#050505] border border-slate-800 rounded p-3">
           <div>
             <div className="text-slate-500">Vel. de Escape</div>
             <div className="text-slate-100 text-sm font-semibold mt-0.5">

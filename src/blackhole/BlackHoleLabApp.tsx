@@ -185,8 +185,8 @@ export default function BlackHoleLabApp() {
   const activePreset = BLACK_HOLE_PRESETS.find((p) => p.id === activePresetId);
 
   return (
-    <div className="bh-lab-shell min-h-full bg-[#030605] text-slate-100 flex flex-col">
-      <div className="sticky top-0 z-20 bg-[#030605]/95 backdrop-blur border-b border-slate-800/90">
+    <div className="bh-lab-shell min-h-full bg-[#050505] text-slate-100 flex flex-col">
+      <div className="sticky top-0 z-20 bg-[#050505]/95 backdrop-blur border-b border-slate-800/90">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-6">
           <button
             type="button"

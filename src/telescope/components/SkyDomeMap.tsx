@@ -97,7 +97,7 @@ export const SkyDomeMap: React.FC<SkyDomeMapProps> = ({
     const cy = s / 2;
     const radius = s * 0.43;
 
-    ctx.fillStyle = '#030605';
+    ctx.fillStyle = '#050505';
     ctx.fillRect(0, 0, s, s);
 
     const sunEq = getSunEquatorial(simDate);
@@ -115,9 +115,9 @@ export const SkyDomeMap: React.FC<SkyDomeMapProps> = ({
       domeGrad.addColorStop(0, `rgb(${Math.round(14 + daylight * 28)}, ${Math.round(30 + daylight * 65)}, ${Math.round(62 + daylight * 120)})`);
       domeGrad.addColorStop(1, `rgb(${Math.round(28 + daylight * 50)}, ${Math.round(52 + daylight * 85)}, ${Math.round(92 + daylight * 110)})`);
     } else {
-      domeGrad.addColorStop(0, '#09101D');
-      domeGrad.addColorStop(0.72, '#070B14');
-      domeGrad.addColorStop(1, '#0F1829');
+      domeGrad.addColorStop(0, '#0F0F0F');
+      domeGrad.addColorStop(0.72, '#0B0B0B');
+      domeGrad.addColorStop(1, '#171717');
     }
 
     ctx.save();
@@ -171,7 +171,7 @@ export const SkyDomeMap: React.FC<SkyDomeMapProps> = ({
 
     if (showEcliptic) {
       const eclRad = (23.439 * Math.PI) / 180;
-      ctx.strokeStyle = 'rgba(17, 196, 160, 0.38)';
+      ctx.strokeStyle = 'rgba(229, 229, 229, 0.38)';
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -272,7 +272,7 @@ export const SkyDomeMap: React.FC<SkyDomeMapProps> = ({
       hitList.push({ obj, x: pt.x, y: pt.y, r: 12 });
 
       if (obj.category === 'planet' || obj.category === 'moon') {
-        ctx.fillStyle = obj.category === 'moon' ? '#F8FAFC' : obj.planetColor || '#FCD34D';
+        ctx.fillStyle = obj.category === 'moon' ? '#FAFAFA' : obj.planetColor || '#FCD34D';
         ctx.beginPath();
         ctx.arc(pt.x, pt.y, obj.category === 'moon' ? 4.5 : 3.5, 0, Math.PI * 2);
         ctx.fill();
@@ -314,7 +314,7 @@ export const SkyDomeMap: React.FC<SkyDomeMapProps> = ({
 
     ctx.restore();
 
-    ctx.strokeStyle = '#2D3936';
+    ctx.strokeStyle = '#353535';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
@@ -337,7 +337,7 @@ export const SkyDomeMap: React.FC<SkyDomeMapProps> = ({
       const azRad = (c.az * Math.PI) / 180;
       const lx = cx - (radius + 14) * Math.sin(azRad);
       const ly = cy - (radius + 14) * Math.cos(azRad);
-      ctx.fillStyle = c.az % 90 === 0 ? '#11C4A0' : '#5c6b67';
+      ctx.fillStyle = c.az % 90 === 0 ? '#E5E5E5' : '#666666';
       ctx.fillText(c.label, lx, ly);
     }
 
@@ -413,7 +413,7 @@ export const SkyDomeMap: React.FC<SkyDomeMapProps> = ({
   };
 
   return (
-    <div className="bg-[#070B0A] border border-slate-800 p-4 flex flex-col">
+    <div className="bg-[#0A0A0A] border border-slate-800 p-4 flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
         <div>
           <h2 className="text-sm font-semibold text-slate-100">{title}</h2>

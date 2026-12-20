@@ -109,7 +109,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
   return (
     <section
       id="bh-curva-temporal"
-      className="bg-[#070B0A] border border-slate-800 rounded-lg p-5 flex flex-col gap-4"
+      className="bg-[#0A0A0A] border border-slate-800 rounded-lg p-5 flex flex-col gap-4"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
@@ -151,7 +151,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                   y1={y}
                   x2={width - pad.right}
                   y2={y}
-                  stroke="#1b2523"
+                  stroke="#222222"
                   strokeWidth={1}
                 />
                 <text
@@ -176,7 +176,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                   y1={pad.top}
                   x2={x}
                   y2={height - pad.bottom}
-                  stroke="#1b2523"
+                  stroke="#222222"
                   strokeWidth={1}
                 />
                 <text
@@ -211,7 +211,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
 
           {[
             { r: telemetry.rPlusRs, label: 'r₊', color: '#F43F5E' },
-            { r: telemetry.rPhotonRs, label: 'r_ph', color: '#11C4A0' },
+            { r: telemetry.rPhotonRs, label: 'r_ph', color: '#E5E5E5' },
             { r: telemetry.rIscoRs, label: 'ISCO', color: '#9DE9D5' },
           ].map((marker) => {
             if (marker.r < rMin || marker.r > rMax) return null;
@@ -243,7 +243,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
           <path
             d={stationaryPath}
             fill="none"
-            stroke="#11C4A0"
+            stroke="#E5E5E5"
             strokeWidth={2}
             strokeLinejoin="round"
           />
@@ -263,7 +263,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                 y1={pad.top}
                 x2={probeX}
                 y2={height - pad.bottom}
-                stroke="#F8FAFC"
+                stroke="#FAFAFA"
                 strokeOpacity={0.25}
                 strokeWidth={1}
               />
@@ -271,8 +271,8 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                 cx={probeX}
                 cy={probeY}
                 r={5}
-                fill={mode === 'circular_orbit' ? '#9DE9D5' : '#11C4A0'}
-                stroke="#030605"
+                fill={mode === 'circular_orbit' ? '#9DE9D5' : '#E5E5E5'}
+                stroke="#050505"
                 strokeWidth={2}
               />
             </g>
@@ -285,7 +285,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                 y1={pad.top}
                 x2={xToPx(hoverRadius)}
                 y2={height - pad.bottom}
-                stroke="#7D8C88"
+                stroke="#878787"
                 strokeWidth={1}
                 strokeOpacity={0.5}
               />
@@ -294,7 +294,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                   cx={xToPx(hoverRadius)}
                   cy={yToPx(hoverStat.timeDilationFactor)}
                   r={3.5}
-                  fill="#11C4A0"
+                  fill="#E5E5E5"
                 />
               )}
               {hoverOrb.isValid && (
@@ -309,7 +309,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
           )}
         </svg>
 
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#030605] border border-slate-800/90 rounded text-xs font-mono tabular-nums text-slate-300">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#050505] border border-slate-800/90 rounded text-xs font-mono tabular-nums text-slate-300">
           {hoverRadius !== null && hoverStat && hoverOrb ? (
             <>
               <span>

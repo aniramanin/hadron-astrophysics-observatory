@@ -35,7 +35,7 @@ function getBlackbodyPalette(tempK: number, phaseId: PhaseId): PalettePreset {
     return { core: '#FFFFFF', mid: '#BAE6FD', edge: '#38BDF8', corona: '#818CF8' };
   }
   if (phaseId === 'white_dwarf') {
-    return { core: '#FFFFFF', mid: '#E0F2FE', edge: '#7DD3FC', corona: '#38BDF8' };
+    return { core: '#FFFFFF', mid: '#EEEEEE', edge: '#7DD3FC', corona: '#38BDF8' };
   }
   if (phaseId === 'protostar') {
     return { core: '#FEF08A', mid: '#FB923C', edge: '#C2410C', corona: '#F97316' };
@@ -44,13 +44,13 @@ function getBlackbodyPalette(tempK: number, phaseId: PhaseId): PalettePreset {
     return { core: '#FFFFFF', mid: '#93C5FD', edge: '#3B82F6', corona: '#60A5FA' };
   }
   if (tempK >= 9500) {
-    return { core: '#FFFFFF', mid: '#DBEAFE', edge: '#60A5FA', corona: '#93C5FD' };
+    return { core: '#FFFFFF', mid: '#E8E8E8', edge: '#60A5FA', corona: '#93C5FD' };
   }
   if (tempK >= 6800) {
-    return { core: '#FFFFFF', mid: '#FEF9C3', edge: '#BAE6FD', corona: '#E0F2FE' };
+    return { core: '#FFFFFF', mid: '#FEF9C3', edge: '#BAE6FD', corona: '#EEEEEE' };
   }
   if (tempK >= 5200) {
-    return { core: '#FFFBEB', mid: '#FCD34D', edge: '#EA580C', corona: '#F59E0B' };
+    return { core: '#FAFAFA', mid: '#FCD34D', edge: '#EA580C', corona: '#F59E0B' };
   }
   if (tempK >= 3900) {
     return { core: '#FEF3C7', mid: '#FB923C', edge: '#C2410C', corona: '#F97316' };
@@ -179,7 +179,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
     })();
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#050811');
+    scene.background = new THREE.Color('#080808');
 
     const camera = new THREE.PerspectiveCamera(
       42,
@@ -228,9 +228,9 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
     renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
 
     // Subtle studio lights for cutaway interior meshes
-    const hemiLight = new THREE.HemisphereLight('#BAE6FD', '#0C1210', 1.1);
+    const hemiLight = new THREE.HemisphereLight('#BAE6FD', '#101010', 1.1);
     scene.add(hemiLight);
-    const keyLight = new THREE.DirectionalLight('#FFFBEB', 1.6);
+    const keyLight = new THREE.DirectionalLight('#FAFAFA', 1.6);
     keyLight.position.set(4, 5, 6);
     scene.add(keyLight);
 
@@ -247,7 +247,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
     };
     const starTintA = new THREE.Color('#BAE6FD');
     const starTintB = new THREE.Color('#FDE68A');
-    const starTintC = new THREE.Color('#F8FAFC');
+    const starTintC = new THREE.Color('#FAFAFA');
     for (let i = 0; i < starCount; i++) {
       const u = rand();
       const v = rand();
@@ -856,9 +856,9 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
   const activeLayer = hoveredLayer ?? metrics.layers[selectedLayerIndex] ?? metrics.layers[0];
 
   return (
-    <div className="flex flex-col border border-slate-800/90 bg-[#070B0A] rounded-xl overflow-hidden">
+    <div className="flex flex-col border border-slate-800/90 bg-[#0A0A0A] rounded-xl overflow-hidden">
       {/* Stage Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800/80 bg-[#0A100E]">
+      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800/80 bg-[#0E0E0E]">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-xs text-slate-400">
             <span>Estágio {phase.orderIndex}</span>
@@ -871,7 +871,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
         </div>
 
         {/* View Mode Switch (External vs 3D Cutaway) */}
-        <div className="flex items-center gap-1 p-1 bg-[#040706] border border-slate-800 rounded-lg shrink-0">
+        <div className="flex items-center gap-1 p-1 bg-[#060606] border border-slate-800 rounded-lg shrink-0">
           <button
             type="button"
             onClick={() => onViewModeChange('external')}
@@ -900,20 +900,20 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
       </div>
 
       {/* Main Interactive 3D WebGL Viewport */}
-      <div className="relative w-full h-[400px] sm:h-[460px] lg:h-[500px] bg-[#050811]">
+      <div className="relative w-full h-[400px] sm:h-[460px] lg:h-[500px] bg-[#080808]">
         <div
           ref={mountRef}
           className={`w-full h-full ${viewMode === 'cutaway' ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing'}`}
         />
 
         {webglLost && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#040706]/90 text-sm text-slate-300">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#060606]/90 text-sm text-slate-300">
             Contexto gráfico WebGL suspenso temporariamente.
           </div>
         )}
 
         {/* Top-Left Scientific HUD Readout */}
-        <div className="pointer-events-none absolute top-4 left-4 flex flex-col gap-1 text-xs font-mono tabular-nums bg-[#040706]/90 border border-slate-800/90 px-3 py-2 rounded-lg">
+        <div className="pointer-events-none absolute top-4 left-4 flex flex-col gap-1 text-xs font-mono tabular-nums bg-[#060606]/90 border border-slate-800/90 px-3 py-2 rounded-lg">
           <div className="text-slate-400">
             T<sub className="text-[10px]">sup</sub>:{' '}
             <span className="text-slate-100 font-medium">
@@ -936,7 +936,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
 
         {/* Top-Right Controls & Camera Reset */}
         <div className="absolute top-4 right-4 flex flex-col items-end gap-2">
-          <div className="pointer-events-none text-right text-xs font-mono tabular-nums bg-[#040706]/90 border border-slate-800/90 px-3 py-2 rounded-lg">
+          <div className="pointer-events-none text-right text-xs font-mono tabular-nums bg-[#060606]/90 border border-slate-800/90 px-3 py-2 rounded-lg">
             {viewMode === 'cutaway' ? (
               <>
                 <div className="text-amber-400 font-medium">Corte Esférico 3D</div>
@@ -953,7 +953,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
           <button
             type="button"
             onClick={() => resetCameraFnRef.current?.()}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium bg-[#040706]/90 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-slate-100 rounded-md transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium bg-[#060606]/90 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-slate-100 rounded-md transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
             <span>Centralizar Câmera</span>
@@ -962,7 +962,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
 
         {/* Bottom-Left Active Layer Inspector (when in Cutaway mode) */}
         {viewMode === 'cutaway' && activeLayer && (
-          <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md bg-[#070B0A]/95 border border-slate-700/90 px-4 py-3 rounded-lg">
+          <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md bg-[#0A0A0A]/95 border border-slate-700/90 px-4 py-3 rounded-lg">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <span
@@ -984,7 +984,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
       </div>
 
       {/* Cutaway Interactive Layer Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-slate-800/80 bg-[#0A100E]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-slate-800/80 bg-[#0E0E0E]">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs text-slate-400 mr-1">Camadas internas:</span>
           {metrics.layers.map((layer, index) => {
@@ -1001,7 +1001,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
                 className={`flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-slate-800 border-amber-500/70 text-slate-100'
-                    : 'bg-[#040706] border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                    : 'bg-[#060606] border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
                 }`}
               >
                 <span

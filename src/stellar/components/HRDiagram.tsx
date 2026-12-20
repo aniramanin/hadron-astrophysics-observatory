@@ -100,9 +100,9 @@ export const HRDiagram: React.FC<HRDiagramProps> = ({
   return (
     <section
       id="stellar-diagrama-hr"
-      className="border border-slate-800/90 bg-[#070B0A] rounded-xl overflow-hidden"
+      className="border border-slate-800/90 bg-[#0A0A0A] rounded-xl overflow-hidden"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800/80 bg-[#0A100E]">
+      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800/80 bg-[#0E0E0E]">
         <div>
           <h3 className="text-base font-semibold text-slate-100">
             Diagrama Hertzsprung–Russell (Trajetória Evolutiva)
@@ -257,7 +257,7 @@ export const HRDiagram: React.FC<HRDiagramProps> = ({
             <path
               d={pathD}
               fill="none"
-              stroke="#11C4A0"
+              stroke="#E5E5E5"
               strokeWidth="2"
               strokeDasharray="4 3"
               opacity="0.8"
@@ -281,8 +281,8 @@ export const HRDiagram: React.FC<HRDiagramProps> = ({
                     cx={pt.x}
                     cy={pt.y}
                     r="11"
-                    fill="rgba(17, 196, 160, 0.18)"
-                    stroke="#11C4A0"
+                    fill="rgba(229, 229, 229, 0.18)"
+                    stroke="#E5E5E5"
                     strokeWidth="1.5"
                   />
                 )}
@@ -290,8 +290,8 @@ export const HRDiagram: React.FC<HRDiagramProps> = ({
                   cx={pt.x}
                   cy={pt.y}
                   r={isActive ? 5.5 : isHovered ? 5.5 : 4}
-                  fill={isActive ? '#11C4A0' : pt.color}
-                  stroke="#040706"
+                  fill={isActive ? '#E5E5E5' : pt.color}
+                  stroke="#060606"
                   strokeWidth="1.5"
                 />
                 <text

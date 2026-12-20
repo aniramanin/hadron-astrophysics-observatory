@@ -748,7 +748,7 @@ export class HadronLabScene extends xb.Script {
 
     // 5. Composite Irregular Impactor + Dust Coma + Ion Tail
     const neoGrp = new THREE.Group();
-    const regTex = createProceduralRegolithTexture('#64748b', '#94a3b8');
+    const regTex = createProceduralRegolithTexture('#64748b', '#a1a1a1');
     const rockGeo = new THREE.IcosahedronGeometry(0.026, 2);
     const posAttr = rockGeo.attributes.position;
     for (let i = 0; i < posAttr.count; i++) {

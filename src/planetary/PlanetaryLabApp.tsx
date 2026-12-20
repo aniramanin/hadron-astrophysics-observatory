@@ -89,7 +89,7 @@ export default function PlanetaryLabApp() {
   }, []);
 
   return (
-    <div className="planetary-lab-root relative w-full h-full min-h-[600px] overflow-hidden bg-[#05070B] text-slate-100 select-none">
+    <div className="planetary-lab-root relative w-full h-full min-h-[600px] overflow-hidden bg-[#070707] text-slate-100 select-none">
       <SolarSystemViewport
         selectedBodyId={selectedBodyId}
         onSelectBody={handleSelectBody}
@@ -99,7 +99,7 @@ export default function PlanetaryLabApp() {
         onTelemetryUpdate={setTelemetry}
       />
 
-      <header className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between gap-4 px-5 h-12 bg-[#070B0A]/90 border-b border-slate-800/80">
+      <header className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between gap-4 px-5 h-12 bg-[#0A0A0A]/90 border-b border-slate-800/80">
         <div className="flex items-center gap-3 min-w-0">
           <h1 className="font-display text-sm sm:text-base font-semibold tracking-tight text-white whitespace-nowrap shrink-0">
             Sistema Solar
@@ -126,7 +126,7 @@ export default function PlanetaryLabApp() {
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 border transition-colors ${
               isDrawerOpen
                 ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
-                : 'border-slate-800 bg-[#050908] text-slate-200 hover:border-slate-700'
+                : 'border-slate-800 bg-[#080808] text-slate-200 hover:border-slate-700'
             }`}
           >
             <Info className="w-3.5 h-3.5" />
@@ -138,7 +138,7 @@ export default function PlanetaryLabApp() {
             type="button"
             onClick={() => setShowHelp((prev) => !prev)}
             aria-label="Ajuda e atalhos de teclado"
-            className="p-1.5 rounded-lg border border-slate-800 bg-[#050908] text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
+            className="p-1.5 rounded-lg border border-slate-800 bg-[#080808] text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
           >
             <HelpCircle className="w-4 h-4" />
           </button>
@@ -154,7 +154,7 @@ export default function PlanetaryLabApp() {
       />
 
       {showHelp && (
-        <div className="absolute top-14 right-4 z-30 w-72 rounded-xl bg-[#070B0A] border border-slate-800 shadow-2xl p-4 text-xs text-slate-300 space-y-2.5">
+        <div className="absolute top-14 right-4 z-30 w-72 rounded-xl bg-[#0A0A0A] border border-slate-800 shadow-2xl p-4 text-xs text-slate-300 space-y-2.5">
           <div className="flex items-center justify-between border-b border-slate-800 pb-2">
             <span className="font-display font-semibold text-sm text-white">
               Navegação e Atalhos

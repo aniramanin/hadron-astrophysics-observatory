@@ -355,7 +355,7 @@ export const TelescopeViewport = React.forwardRef<
         };
       };
 
-      ctx.fillStyle = '#04060A';
+      ctx.fillStyle = '#060606';
       ctx.fillRect(0, 0, w, h);
 
       ctx.save();
@@ -386,7 +386,7 @@ export const TelescopeViewport = React.forwardRef<
       const defocusPx = Math.abs(focusMm) * (effectiveFovDeg < 1.5 ? 2.6 : 1.7);
       const seeingBlur = seeingArcsec * 0.25;
 
-      ctx.fillStyle = '#05070C';
+      ctx.fillStyle = '#070707';
       ctx.fillRect(0, 0, w, h);
 
       const drawSkyTile = (tile: LoadedSkyTile, alphaOverride?: number) => {
@@ -418,9 +418,9 @@ export const TelescopeViewport = React.forwardRef<
         }
 
         const brightnessPct = Math.round(
-          Math.min(185, 82 + exposureGain * 14 - bortleNorm * 10)
+          Math.min(150, 72 + exposureGain * 10 - bortleNorm * 10)
         );
-        const contrastPct = Math.round(Math.min(165, 102 + exposureGain * 6));
+        const contrastPct = Math.round(Math.min(140, 100 + exposureGain * 4));
         const blurPx = defocusPx > 0.25 ? defocusPx * 0.8 : 0;
 
         let filterStr = `brightness(${brightnessPct}%) contrast(${contrastPct}%)`;
@@ -948,7 +948,7 @@ export const TelescopeViewport = React.forwardRef<
         ctx.arc(cx, cy, eyepieceRadius * 1.04, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = '#1B2523';
+        ctx.strokeStyle = '#222222';
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(cx, cy, eyepieceRadius, 0, Math.PI * 2);
@@ -965,7 +965,7 @@ export const TelescopeViewport = React.forwardRef<
         ctx.fillText('O', cx + eyepieceRadius + 10, cy + 4);
         ctx.textAlign = 'left';
       } else {
-        ctx.strokeStyle = '#2D3936';
+        ctx.strokeStyle = '#353535';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(cx - sensorW / 2, cy - sensorH / 2, sensorW, sensorH);
 
@@ -1104,7 +1104,7 @@ export const TelescopeViewport = React.forwardRef<
   return (
     <div
       ref={containerRef}
-      className="relative flex-1 h-full min-h-[380px] bg-[#04060A] overflow-hidden select-none"
+      className="relative flex-1 h-full min-h-[380px] bg-[#060606] overflow-hidden select-none"
     >
       <canvas
         ref={canvasRef}
@@ -1120,14 +1120,14 @@ export const TelescopeViewport = React.forwardRef<
       />
 
       <div className="pointer-events-none absolute top-3 left-3 flex flex-col gap-1 text-xs font-mono">
-        <div className="bg-[#070B0A]/85 border border-slate-800 px-2.5 py-1.5 text-slate-300">
+        <div className="bg-[#0A0A0A]/85 border border-slate-800 px-2.5 py-1.5 text-slate-300">
           <span>{preset.name}</span>
           <span className="text-slate-600 mx-1.5">·</span>
           <span className="text-cyan-400">FOV {effectiveFovDeg.toFixed(2)}°</span>
           <span className="text-slate-600 mx-1.5">·</span>
           <span>FWHM {fwhmArcsec.toFixed(2)}&Prime;</span>
         </div>
-        <div className="bg-[#070B0A]/85 border border-slate-800 px-2.5 py-1 text-[11px] text-slate-400">
+        <div className="bg-[#0A0A0A]/85 border border-slate-800 px-2.5 py-1 text-[11px] text-slate-400">
           {skyLoading ? (
             <span className="text-amber-300">▲ Carregando placa real ({getSurveyLabel(targetHips)})...</span>
           ) : surveyOffline ? (
@@ -1137,23 +1137,23 @@ export const TelescopeViewport = React.forwardRef<
           )}
         </div>
         {isSlewing && (
-          <div className="bg-[#070B0A]/90 border border-amber-500/40 px-2.5 py-1 text-amber-400">
+          <div className="bg-[#0A0A0A]/90 border border-amber-500/40 px-2.5 py-1 text-amber-400">
             ▲ Montagem em movimento (GoTo)...
           </div>
         )}
         {centerHor.altDeg < 0 && (
-          <div className="bg-[#070B0A]/90 border border-rose-500/40 px-2.5 py-1 text-rose-400">
+          <div className="bg-[#0A0A0A]/90 border border-rose-500/40 px-2.5 py-1 text-rose-400">
             ✖ Alvo abaixo do horizonte ({centerHor.altDeg.toFixed(1)}°)
           </div>
         )}
         {!ignoreDaylight && sunAltDeg > -6 && (
-          <div className="bg-[#070B0A]/90 border border-amber-500/40 px-2.5 py-1 text-amber-300">
+          <div className="bg-[#0A0A0A]/90 border border-amber-500/40 px-2.5 py-1 text-amber-300">
             ▲ Luz solar ativa (Sol a {sunAltDeg.toFixed(1)}°) · Ative Céu Escuro nas opções
           </div>
         )}
       </div>
 
-      <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#070B0A]/90 border border-slate-800 p-1">
+      <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#0A0A0A]/90 border border-slate-800 p-1">
         <button
           type="button"
           onClick={() => onZoomChange(Math.max(0.4, Number((zoomFactor / 1.3).toFixed(2))))}
@@ -1183,7 +1183,7 @@ export const TelescopeViewport = React.forwardRef<
       </div>
 
       {hoverSky && (
-        <div className="pointer-events-none absolute bottom-3 left-3 bg-[#070B0A]/85 border border-slate-800 px-2.5 py-1.5 text-[11px] font-mono text-slate-300">
+        <div className="pointer-events-none absolute bottom-3 left-3 bg-[#0A0A0A]/85 border border-slate-800 px-2.5 py-1.5 text-[11px] font-mono text-slate-300">
           <span>RA {formatRA(hoverSky.raHours)}</span>
           <span className="text-slate-600 mx-2">/</span>
           <span>DEC {formatDec(hoverSky.decDeg)}</span>
