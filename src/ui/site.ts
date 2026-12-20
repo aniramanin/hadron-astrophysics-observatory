@@ -187,8 +187,8 @@ function footer(nav: SiteNav): HTMLElement {
       '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>'
     ),
     link(
-      'mailto:hadron@gmail.com',
-      'hadron@gmail.com',
+      'mailto:hadronobservatory@gmail.com',
+      'hadronobservatory@gmail.com',
       '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     )
   );
