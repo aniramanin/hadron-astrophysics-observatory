@@ -1,0 +1,8 @@
+{
+  "name": "Remix Hadron Astrophysics Simulation Lab",
+  "description": "Scientific computing, numerical modeling, and WebXR astrophysical research laboratory with real equations, ODE/N-body solvers, and astronomical archive integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

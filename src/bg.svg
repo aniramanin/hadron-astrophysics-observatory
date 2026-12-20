@@ -1,0 +1,44 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1920" height="1080" fill="#000000" />
+  <g stroke="#142320" stroke-width="1">
+    <line x1="0" y1="180" x2="1920" y2="180" />
+    <line x1="0" y1="360" x2="1920" y2="360" />
+    <line x1="0" y1="540" x2="1920" y2="540" />
+    <line x1="0" y1="720" x2="1920" y2="720" />
+    <line x1="0" y1="900" x2="1920" y2="900" />
+    <line x1="320" y1="0" x2="320" y2="1080" />
+    <line x1="640" y1="0" x2="640" y2="1080" />
+    <line x1="960" y1="0" x2="960" y2="1080" />
+    <line x1="1280" y1="0" x2="1280" y2="1080" />
+    <line x1="1600" y1="0" x2="1600" y2="1080" />
+    <circle cx="960" cy="540" r="340" fill="none" />
+    <circle cx="960" cy="540" r="620" fill="none" />
+  </g>
+  <g stroke="#29403a" stroke-width="1.2">
+    <polyline points="220,210 340,260 470,190 560,290 420,380 340,260" fill="none" />
+    <polyline points="1280,180 1390,290 1540,240 1650,360 1510,450 1390,290" fill="none" />
+    <polyline points="1160,640 1290,710 1440,660 1590,780 1430,890 1290,710" fill="none" />
+    <polyline points="260,720 390,810 540,760 640,880" fill="none" />
+  </g>
+  <g fill="#d1dbd8">
+    <circle cx="220" cy="210" r="2.5" />
+    <circle cx="340" cy="260" r="3.5" fill="#11C4A0" />
+    <circle cx="470" cy="190" r="2.5" />
+    <circle cx="560" cy="290" r="2" />
+    <circle cx="420" cy="380" r="3" />
+    <circle cx="1280" cy="180" r="3" />
+    <circle cx="1390" cy="290" r="4" fill="#11C4A0" />
+    <circle cx="1540" cy="240" r="2.5" />
+    <circle cx="1650" cy="360" r="3" />
+    <circle cx="1510" cy="450" r="2.5" />
+    <circle cx="1160" cy="640" r="2.5" />
+    <circle cx="1290" cy="710" r="3.5" fill="#11C4A0" />
+    <circle cx="1440" cy="660" r="2.5" />
+    <circle cx="1590" cy="780" r="3" />
+    <circle cx="1430" cy="890" r="2" />
+    <circle cx="260" cy="720" r="2.5" />
+    <circle cx="390" cy="810" r="3" />
+    <circle cx="540" cy="760" r="2" />
+    <circle cx="640" cy="880" r="3" />
+  </g>
+</svg>
