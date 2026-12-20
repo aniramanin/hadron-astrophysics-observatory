@@ -317,8 +317,7 @@ export function renderSiteHome(host: HTMLElement, nav: SiteNav, drawSky: (c: HTM
   for (const d of DEPARTMENTS) {
     const card = el('button', 'site-dept-card');
     card.type = 'button';
-    const capsule = el('div', `site-dept-capsule${d.image ? '' : ' is-empty'}`);
-    if (d.image) capsule.appendChild(img(d.image, 'site-dept-img'));
+    const capsule = el('div', 'site-dept-capsule is-empty');
     capsule.appendChild(el('span', 'site-dept-name', d.name));
     card.append(capsule, el('span', 'site-dept-code', d.code));
     card.addEventListener('click', () => nav.goDept(d.id));

@@ -2975,3 +2975,7 @@ textarea.hud-text-input {
 }
 .site-contact-link svg { width: 18px; height: 18px; flex: none; }
 .site-contact-link:hover { color: #fff; }
+/* Department capsules: all black with a thin outline (Luiza, 20/12) */
+.site-dept-capsule { border: 1px solid rgba(255, 255, 255, 0.22); background: #000; }
+.site-dept-card:hover .site-dept-capsule { border-color: rgba(17, 196, 160, 0.6); }
+.site-dept-capsule.is-empty .site-dept-name { left: 22px; right: 22px; text-shadow: none; }

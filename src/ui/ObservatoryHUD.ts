@@ -343,7 +343,8 @@ export class ObservatoryHUD {
   }
 
   private isLocked(id: SimulationModuleId = this.activeTab): boolean {
-    const protectedPage = id !== SimulationModuleId.LAB_DASHBOARD || this.sitePage === 'observatorio';
+    const protectedPage =
+      id !== SimulationModuleId.LAB_DASHBOARD || this.sitePage === 'observatorio' || this.sitePage.startsWith('dep:');
     return protectedPage && gateEnabled() && !hasAccess();
   }
 
@@ -906,7 +907,11 @@ export class ObservatoryHUD {
         el(
           'p',
           'hud-gate-text',
-          `${t(TAB_LABELS[this.activeTab] ?? '')} e as demais ferramentas do Hadron são exclusivas para alunos e membros. Entre com sua conta para continuar.`
+          this.sitePage.startsWith('dep:')
+            ? 'Os departamentos, o observatório e as ferramentas da Hadron são exclusivos para alunos e membros. Entre com sua conta para continuar.'
+            : this.sitePage === 'observatorio' && this.activeTab === SimulationModuleId.LAB_DASHBOARD
+              ? 'O observatório e as ferramentas da Hadron são exclusivos para alunos e membros. Entre com sua conta para continuar.'
+              : `${t(TAB_LABELS[this.activeTab] ?? '')} e as demais ferramentas da Hadron são exclusivas para alunos e membros. Entre com sua conta para continuar.`
         ),
         this.signInButtons()
       );
