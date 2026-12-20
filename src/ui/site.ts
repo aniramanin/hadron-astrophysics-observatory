@@ -15,6 +15,9 @@ export interface SiteNav {
   goDept(id: DeptId): void;
   goObservatory(): void;
   goModule(id: SimulationModuleId): void;
+  /** Whether the signed-in person may work inside a department. */
+  deptAccess(id: DeptId): 'ok' | 'loading' | 'signed-out' | 'pending' | 'other';
+  signIn(): void;
 }
 
 interface Department {
@@ -116,6 +119,24 @@ export const DEPARTMENTS: Department[] = [
   },
 ];
 
+interface Director {
+  name: string;
+  role: string;
+  dept: DeptId;
+  photo: string;
+  bio: string;
+}
+
+export const DIRECTORS: Director[] = [
+  {
+    name: 'Raylla',
+    role: 'Diretora',
+    dept: 'tad',
+    photo: 'img/raylla.jpg',
+    bio: 'Bacharel em Física e Engenharia de Computação, possui interesses interdisciplinares nas áreas de Astronomia, Astrofísica, Cosmologia, Gravitação, Matemática e Tecnologia. Desenvolve atividades de pesquisa científica, com especial interesse em Astrofísica Teórica e Física dos Buracos Negros.',
+  },
+];
+
 export const TOOL_LABELS: Partial<Record<SimulationModuleId, string>> = {
   [SimulationModuleId.TELESCOPE]: 'Telescópio',
   [SimulationModuleId.STELLAR]: 'Evolução Estelar',
@@ -204,6 +225,7 @@ function footer(nav: SiteNav): HTMLElement {
     col('Hadron', [
       ['Sobre nós', () => nav.goHome('sobre')],
       ['Fundadora', () => nav.goHome('fundadora')],
+      ['Direção', () => nav.goHome('direcao')],
       ['Software', () => nav.goHome('software')],
     ]),
     col('Departamentos', DEPARTMENTS.map((d) => [d.code, () => nav.goDept(d.id)] as [string, () => void])),
@@ -224,15 +246,17 @@ function footer(nav: SiteNav): HTMLElement {
 export function renderSiteHome(host: HTMLElement, nav: SiteNav, drawSky: (c: HTMLCanvasElement, w: number, h: number) => void): void {
   const page = el('div', 'site-page');
 
-  // Hero — "discover our observatory"
+  // Hero — presents the whole Hadron first; the observatory comes further down
   const hero = el('section', 'site-hero');
   const copy = el('div', 'site-hero-copy');
-  copy.append(el('p', 'site-hero-kicker', 'conheça nosso'), el('h1', 'site-hero-title', 'observatório'));
+  const heroTitle = el('h1', 'site-hero-title', 'hadron');
+  heroTitle.setAttribute('data-no-i18n', '');
+  copy.append(el('p', 'site-hero-kicker', 'conheça a'), heroTitle);
   copy.appendChild(
     el(
       'p',
       'site-hero-text',
-      'A Hadron é um observatório astronômico independente e instituto de ciências espaciais dedicado a ampliar o conhecimento científico por meio da astronomia teórica e observacional, da astrofísica computacional, da inovação científica e da educação.'
+      'A Hadron é um instituto de ciências espaciais e observatório astronômico independente, dedicado a ampliar o conhecimento científico por meio da astronomia teórica e observacional, da astrofísica computacional, da inovação científica e da educação.'
     )
   );
   copy.appendChild(
@@ -244,15 +268,15 @@ export function renderSiteHome(host: HTMLElement, nav: SiteNav, drawSky: (c: HTM
   );
   const pills = el('div', 'site-pills');
   pills.append(
-    button('site-pill', 'Telescópio', () => nav.goModule(SimulationModuleId.TELESCOPE)),
     button('site-pill', 'Departamentos', () => nav.goHome('departamentos')),
-    button('site-pill', 'Análise', () => nav.goModule(SimulationModuleId.DATA_REPO))
+    button('site-pill', 'Direção', () => nav.goHome('direcao')),
+    button('site-pill', 'Observatório', () => nav.goHome('conheca-observatorio'))
   );
   copy.appendChild(pills);
   const sky = el('div', 'site-sky');
   const canvas = el('canvas', 'site-sky-canvas');
   drawSky(canvas, 640, 620);
-  sky.append(canvas, button('site-sky-btn', 'clique para observar', () => nav.goModule(SimulationModuleId.TELESCOPE)));
+  sky.appendChild(canvas);
   hero.append(copy, sky);
   page.appendChild(hero);
 
@@ -292,27 +316,17 @@ export function renderSiteHome(host: HTMLElement, nav: SiteNav, drawSky: (c: HTM
   about.append(aboutLeft, aboutImg);
   page.appendChild(about);
 
-  // Research like a scientist (black, moon)
-  const sci = el('section', 'site-band site-scientist');
-  const sciCopy = el('div', 'site-scientist-copy');
-  const sciTitle = el('h2', 'site-display');
-  sciTitle.append(document.createTextNode('Pesquise'), el('br'), document.createTextNode('como um'), el('br'), el('em', '', 'cientista'));
-  sciCopy.append(
-    sciTitle,
-    el(
-      'p',
-      'site-lead site-lead-dark',
-      'Telescópio virtual com imagens reais do céu, simulações com física de verdade e arquivos astronômicos ao vivo — reunidos em um só observatório.'
-    ),
-    button('site-cta', 'Acessar o observatório', () => nav.goObservatory())
-  );
-  sci.append(sciCopy, img('img/moon.jpg', 'site-moon', ''));
-  page.appendChild(sci);
-
-  // Departments
+  // Departments — what each one does, open to everyone; the work inside needs an approved account
   const deps = el('section', 'site-band site-departments');
   deps.id = 'site-departamentos';
   deps.appendChild(el('h2', 'site-section-title', 'departamentos'));
+  deps.appendChild(
+    el(
+      'p',
+      'site-lead site-lead-dark site-dept-intro',
+      'A pesquisa da Hadron é organizada em quatro departamentos. Conheça o que cada um estuda; para trabalhar dentro de um departamento, entre com sua conta e aguarde a aprovação da coordenação.'
+    )
+  );
   const grid = el('div', 'site-dept-grid');
   for (const d of DEPARTMENTS) {
     const card = el('button', 'site-dept-card');
@@ -324,6 +338,20 @@ export function renderSiteHome(host: HTMLElement, nav: SiteNav, drawSky: (c: HTM
     grid.appendChild(card);
   }
   deps.appendChild(grid);
+  const explain = el('div', 'site-dept-explain');
+  for (const d of DEPARTMENTS) {
+    const item = el('article', 'site-dept-explain-item');
+    const head = el('div', 'site-dept-explain-head');
+    head.append(el('span', 'site-dept-explain-code', d.code), el('h3', '', d.name));
+    const tag = el('p', 'site-dept-explain-tag');
+    tag.append(el('b', '', 'Objetivo'), document.createTextNode(' · '), el('span', '', d.tagline));
+    item.append(head, tag, el('p', 'site-dept-explain-text', d.overview[0]));
+    const chips = el('ul', 'site-dept-explain-areas');
+    d.areas.forEach(([title]) => chips.appendChild(el('li', '', title)));
+    item.append(chips, button('site-dept-explain-more', 'Conhecer o departamento →', () => nav.goDept(d.id)));
+    explain.appendChild(item);
+  }
+  deps.appendChild(explain);
   page.appendChild(deps);
 
   // Founder (white)
@@ -342,6 +370,58 @@ export function renderSiteHome(host: HTMLElement, nav: SiteNav, drawSky: (c: HTM
   fImg.appendChild(img('img/founder.jpg', '', 'Luiza Arievilo'));
   founder.append(fCopy, fImg);
   page.appendChild(founder);
+
+  // Direction — department directors
+  const direction = el('section', 'site-band site-direction');
+  direction.id = 'site-direcao';
+  direction.append(
+    el('h2', 'site-section-title', 'direção'),
+    el('p', 'site-lead site-lead-dark site-dept-intro', 'Quem coordena a pesquisa em cada departamento da Hadron.')
+  );
+  const dirGrid = el('div', 'site-direction-grid');
+  for (const p of DIRECTORS) {
+    const dept = DEPARTMENTS.find((d) => d.id === p.dept);
+    const card = el('article', 'site-director');
+    const photo = el('div', 'site-director-photo');
+    photo.appendChild(img(p.photo, '', p.name));
+    const body = el('div', 'site-director-body');
+    const nm = el('h3', 'site-director-name', p.name);
+    nm.setAttribute('data-no-i18n', '');
+    body.append(
+      nm,
+      (() => {
+        const role = el('p', 'site-director-role');
+        const code = el('span', '', dept?.code ?? '');
+        code.setAttribute('data-no-i18n', '');
+        role.append(el('span', '', p.role), document.createTextNode(' · '), code);
+        return role;
+      })(),
+      el('p', 'site-director-dept', dept?.name ?? ''),
+      el('p', 'site-director-bio', p.bio)
+    );
+    card.append(photo, body);
+    dirGrid.appendChild(card);
+  }
+  direction.appendChild(dirGrid);
+  page.appendChild(direction);
+
+  // Research like a scientist (black, moon)
+  const sci = el('section', 'site-band site-scientist');
+  sci.id = 'site-conheca-observatorio';
+  const sciCopy = el('div', 'site-scientist-copy');
+  const sciTitle = el('h2', 'site-display');
+  sciTitle.append(document.createTextNode('Pesquise'), el('br'), document.createTextNode('como um'), el('br'), el('em', '', 'cientista'));
+  sciCopy.append(
+    sciTitle,
+    el(
+      'p',
+      'site-lead site-lead-dark',
+      'Telescópio virtual com imagens reais do céu, simulações com física de verdade e arquivos astronômicos ao vivo — reunidos em um só observatório.'
+    ),
+    button('site-cta', 'Acessar o observatório', () => nav.goObservatory())
+  );
+  sci.append(sciCopy, img('img/moon.jpg', 'site-moon', ''));
+  page.appendChild(sci);
 
   // Software
   const soft = el('section', 'site-band site-software');
@@ -387,6 +467,13 @@ export function renderDepartment(host: HTMLElement, id: DeptId, nav: SiteNav): v
     el('h1', 'site-dept-hero-name', d.name),
     el('p', 'site-dept-hero-tag', d.tagline)
   );
+  for (const dir of DIRECTORS.filter((x) => x.dept === d.id)) {
+    const line = el('p', 'site-dept-hero-dir');
+    const nm = el('strong', '', dir.name);
+    nm.setAttribute('data-no-i18n', '');
+    line.append(el('span', '', dir.role), document.createTextNode(': '), nm);
+    copy.appendChild(line);
+  }
   hero.appendChild(copy);
   const visual = el('div', `site-circle-img site-circle-right${d.image ? '' : ' is-empty'}`);
   if (d.image) visual.appendChild(img(d.image, '', ''));
@@ -418,11 +505,34 @@ export function renderDepartment(host: HTMLElement, id: DeptId, nav: SiteNav): v
   tCopy.append(
     el('p', 'site-dept-hero-code', d.code),
     el('h2', 'site-section-title site-section-title-sm', 'ferramentas do departamento'),
-    el('p', 'site-lead site-lead-dark', 'Simulações e instrumentos do observatório usados nas pesquisas deste departamento. Acesso para membros.')
+    el(
+      'p',
+      'site-lead site-lead-dark',
+      'Simulações e instrumentos do observatório usados nas pesquisas deste departamento. O trabalho dentro do departamento é exclusivo para membros aprovados.'
+    )
   );
+  const access = nav.deptAccess(d.id);
   const pills = el('div', 'site-tool-pills');
-  d.tools.forEach((t) => pills.appendChild(button('site-pill', TOOL_LABELS[t] ?? t, () => nav.goModule(t))));
-  tools.append(tCopy, pills);
+  d.tools.forEach((t) => {
+    const b = button('site-pill', TOOL_LABELS[t] ?? t, () => nav.goModule(t));
+    if (access !== 'ok') b.disabled = true;
+    pills.appendChild(b);
+  });
+  const side = el('div', 'site-dept-access');
+  side.appendChild(pills);
+  if (access !== 'ok') {
+    const lock = el('div', 'site-dept-lock');
+    const msg: Record<string, string> = {
+      loading: 'Verificando seu acesso…',
+      'signed-out': 'Entre com sua conta para pedir acesso a este departamento.',
+      pending: 'Seu pedido de acesso está em análise. Assim que a coordenação aprovar, as ferramentas abrem aqui.',
+      other: 'Sua conta está ligada a outro departamento. Se você também faz parte deste, peça à coordenação da Hadron.',
+    };
+    lock.appendChild(el('p', '', msg[access]));
+    if (access === 'signed-out') lock.appendChild(button('site-cta', 'Entrar com Google', () => nav.signIn()));
+    side.appendChild(lock);
+  }
+  tools.append(tCopy, side);
   page.appendChild(tools);
 
   page.appendChild(footer(nav));

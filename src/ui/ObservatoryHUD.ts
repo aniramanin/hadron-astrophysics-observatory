@@ -262,7 +262,7 @@ export class ObservatoryHUD {
       const dept = raw.startsWith('departamento-') ? raw.slice(13) : '';
       const page =
         raw === 'observatorio' ? 'observatorio' : DEPARTMENTS.some((d) => d.id === dept) ? `dep:${dept}` : 'home';
-      const section = ['sobre', 'departamentos', 'fundadora', 'software', 'contato'].includes(raw) ? raw : null;
+      const section = ['sobre', 'departamentos', 'fundadora', 'direcao', 'conheca-observatorio', 'software', 'contato'].includes(raw) ? raw : null;
       if (page === this.sitePage && this.activeTab === SimulationModuleId.LAB_DASHBOARD && !section) return;
       this.goSite(page, section, true);
     };
@@ -345,11 +345,9 @@ export class ObservatoryHUD {
   }
 
   private isLocked(id: SimulationModuleId = this.activeTab): boolean {
-    const protectedPage =
-      id !== SimulationModuleId.LAB_DASHBOARD || this.sitePage === 'observatorio' || this.sitePage.startsWith('dep:');
-    if (!protectedPage || !gateEnabled()) return false;
-    if (!hasAccess()) return true;
-    return id === SimulationModuleId.LAB_DASHBOARD && this.sitePage.startsWith('dep:') && !hasDeptAccess(this.sitePage.slice(4));
+    // Department pages are public (what each one studies); their tools are gated on the page itself.
+    const protectedPage = id !== SimulationModuleId.LAB_DASHBOARD || this.sitePage === 'observatorio';
+    return protectedPage && gateEnabled() && !hasAccess();
   }
 
   /** Public institutional pages (home, departments) use the site header instead of the tools nav. */
@@ -363,6 +361,15 @@ export class ObservatoryHUD {
       goDept: (id: DeptId) => this.goSite(`dep:${id}`),
       goObservatory: () => this.goSite('observatorio'),
       goModule: (id) => this.goTo(id),
+      deptAccess: (id: DeptId) => {
+        if (!gateEnabled()) return 'ok';
+        const st = getAuthState();
+        if (st.status === 'loading') return 'loading';
+        if (st.status === 'signed-out') return 'signed-out';
+        if (st.status === 'pending') return 'pending';
+        return hasDeptAccess(id) ? 'ok' : 'other';
+      },
+      signIn: () => void signIn('google'),
     };
   }
 
@@ -663,6 +670,8 @@ export class ObservatoryHUD {
     const links: Array<[string, () => void]> = [
       ['Sobre nós', () => this.goSite('home', 'sobre')],
       ['Departamentos', () => this.goSite('home', 'departamentos')],
+      ['Direção', () => this.goSite('home', 'direcao')],
+      ['Observatório', () => this.goSite('home', 'conheca-observatorio')],
       ['Contato', () => this.goSite('home', 'contato')],
     ];
     const nav = el('nav', 'site-nav');
