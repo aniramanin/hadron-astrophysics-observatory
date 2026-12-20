@@ -2,7 +2,7 @@
 
 <img src="public/brand/hadron-logo.png" alt="hadron" width="280" />
 
-### Astrophysics Observatory
+### Hadron Observatório
 
 **Laboratório de astrofísica computacional com física real, simulações 3D e dados científicos ao vivo.**
 

@@ -1,5 +1,5 @@
 {
-  "name": "Remix Hadron Astrophysics Simulation Lab",
+  "name": "Hadron Observatório",
   "description": "Scientific computing, numerical modeling, and WebXR astrophysical research laboratory with real equations, ODE/N-body solvers, and astronomical archive integration.",
   "requestFramePermissions": [],
   "majorCapabilities": [

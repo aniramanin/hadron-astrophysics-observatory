@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   hud = new ObservatoryHUD(labScene);
 
   const options = new xb.Options();
-  options.setAppTitle('Hadron Astrophysics Simulation Lab');
+  options.setAppTitle('Hadron Observatório');
   options.setAppDescription(
     'Scientific computational astrophysics, general relativity, and cosmology simulation environment.'
   );

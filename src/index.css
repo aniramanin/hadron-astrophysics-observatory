@@ -2958,3 +2958,20 @@ textarea.hud-text-input {
 .site-topbar-row .hud-brand { order: 0; }
 .site-menu-lang { display: none; }
 @media (max-width: 640px) { .site-menu-lang { display: block; } .site-menu-lang .hud-lang { display: inline-flex; } }
+.site-contact { margin-top: 28px; }
+.site-contact h4 { margin: 0 0 12px; color: #fff; font-size: 14px; font-weight: 700; }
+.site-contact h4::after { content: ''; display: inline-block; width: 5px; height: 5px; margin-left: 8px; border-radius: 99px; background: var(--green); vertical-align: middle; }
+.site-contact-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 6px 0;
+  color: #cfcfcf;
+  font-family: var(--site-font);
+  font-size: 15px;
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+.site-contact-link svg { width: 18px; height: 18px; flex: none; }
+.site-contact-link:hover { color: #fff; }

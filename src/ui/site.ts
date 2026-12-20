@@ -166,6 +166,33 @@ function footer(nav: SiteNav): HTMLElement {
   const brand = el('div', 'site-footer-brand');
   brand.appendChild(img('brand/hadron-logo.png', 'site-footer-logo', 'hadron'));
   brand.appendChild(el('p', 'site-footer-tag', 'Hub de Astronomia, Pesquisa do Espaço Profundo & Observação da Natureza'));
+  const contact = el('div', 'site-contact');
+  contact.appendChild(el('h4', '', 'Contato'));
+  const link = (href: string, label: string, icon: string) => {
+    const a = el('a', 'site-contact-link');
+    a.href = href;
+    if (href.startsWith('http')) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    a.setAttribute('data-no-i18n', '');
+    a.innerHTML = `${icon}<span></span>`;
+    a.querySelector('span')!.textContent = label;
+    return a;
+  };
+  contact.append(
+    link(
+      'https://instagram.com/hadron.br',
+      '@hadron.br',
+      '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>'
+    ),
+    link(
+      'mailto:hadron@gmail.com',
+      'hadron@gmail.com',
+      '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    )
+  );
+  brand.appendChild(contact);
   const cols = el('div', 'site-footer-cols');
   const col = (title: string, links: Array<[string, () => void]>) => {
     const c = el('div', 'site-footer-col');

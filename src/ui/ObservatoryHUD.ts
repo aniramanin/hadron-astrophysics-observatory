@@ -767,7 +767,7 @@ export class ObservatoryHUD {
       id === SimulationModuleId.LAB_DASHBOARD
         ? this.sitePage === 'observatorio'
           ? `${t('Observatório')} · hadron`
-          : 'hadron — Astrophysics Observatory'
+          : 'Hadron Observatório'
         : `${t(TAB_LABELS[id])} · hadron`;
   }
 

@@ -115,7 +115,7 @@ export function exportSimulationJson(
 ): string {
   return JSON.stringify(
     {
-      platform: 'Hadron Astrophysics Simulation Lab',
+      platform: 'Hadron Observatório',
       exportedAt: new Date().toISOString(),
       unitSystem,
       moduleId: output.moduleId,

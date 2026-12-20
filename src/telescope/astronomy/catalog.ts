@@ -101,7 +101,7 @@ export const OPTICAL_FILTERS: OpticalFilter[] = [
 export const OBSERVATORY_SITES: ObservatorySite[] = [
   {
     id: 'hadron_main',
-    name: 'hadron Astrophysics Observatory',
+    name: 'Hadron Observatório',
     region: 'Pico dos Dias · Brazópolis, MG',
     lat: -22.5344,
     lon: -45.5825,

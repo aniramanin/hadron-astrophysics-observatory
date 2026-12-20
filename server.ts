@@ -591,7 +591,7 @@ async function startServer(): Promise<void> {
   }
 
   app.listen(PORT, HOST, () => {
-    console.log(`Hadron Astrophysics Simulation Lab listening on http://${HOST}:${PORT}`);
+    console.log(`Hadron Observatório listening on http://${HOST}:${PORT}`);
   });
 }
 
