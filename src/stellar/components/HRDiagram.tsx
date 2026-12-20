@@ -99,9 +99,9 @@ export const HRDiagram: React.FC<HRDiagramProps> = ({
   return (
     <section
       id="stellar-diagrama-hr"
-      className="border border-slate-800/90 bg-[#0B0F1A] rounded-xl overflow-hidden"
+      className="border border-slate-800/90 bg-[#070B0A] rounded-xl overflow-hidden"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800/80 bg-[#0E1320]">
+      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800/80 bg-[#0A100E]">
         <div>
           <h3 className="text-base font-semibold text-slate-100">
             Diagrama Hertzsprung–Russell (Trajetória Evolutiva)
@@ -196,7 +196,7 @@ export const HRDiagram: React.FC<HRDiagramProps> = ({
           <path
             d={mainSeqD}
             fill="none"
-            stroke="rgba(56, 189, 248, 0.22)"
+            stroke="rgba(157, 233, 213, 0.22)"
             strokeWidth="16"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -256,7 +256,7 @@ export const HRDiagram: React.FC<HRDiagramProps> = ({
             <path
               d={pathD}
               fill="none"
-              stroke="#F59E0B"
+              stroke="#11C4A0"
               strokeWidth="2"
               strokeDasharray="4 3"
               opacity="0.8"
@@ -280,8 +280,8 @@ export const HRDiagram: React.FC<HRDiagramProps> = ({
                     cx={pt.x}
                     cy={pt.y}
                     r="11"
-                    fill="rgba(245, 158, 11, 0.18)"
-                    stroke="#F59E0B"
+                    fill="rgba(17, 196, 160, 0.18)"
+                    stroke="#11C4A0"
                     strokeWidth="1.5"
                   />
                 )}
@@ -289,8 +289,8 @@ export const HRDiagram: React.FC<HRDiagramProps> = ({
                   cx={pt.x}
                   cy={pt.y}
                   r={isActive ? 5.5 : isHovered ? 5.5 : 4}
-                  fill={isActive ? '#F59E0B' : pt.color}
-                  stroke="#070A12"
+                  fill={isActive ? '#11C4A0' : pt.color}
+                  stroke="#040706"
                   strokeWidth="1.5"
                 />
                 <text

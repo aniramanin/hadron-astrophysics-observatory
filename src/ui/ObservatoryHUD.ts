@@ -51,6 +51,76 @@ import {
   renderFitsImage,
 } from './fitsCanvas.ts';
 
+const ICONS = {
+  logo: `<svg class="hud-brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="currentColor"/><ellipse cx="16" cy="16" rx="14" ry="5.6" stroke="currentColor" stroke-width="1.4" transform="rotate(-28 16 16)"/><ellipse cx="16" cy="16" rx="14" ry="5.6" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.1" transform="rotate(32 16 16)"/><circle cx="27.4" cy="10.2" r="1.6" fill="#ffffff"/></svg>`,
+  arrow: `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  target: `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><path d="M8 0.5v3M8 12.5v3M0.5 8h3M12.5 8h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`,
+  ruler: `<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 11.5 11.5 2 14 4.5 4.5 14z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 9.5l1.2 1.2M7 7.5l1.6 1.6M9 5.5l1.2 1.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+};
+
+const TAB_LABELS: Record<string, string> = {
+  [SimulationModuleId.LAB_DASHBOARD]: 'Observatório',
+  [SimulationModuleId.TELESCOPE]: 'Telescópio',
+  [SimulationModuleId.STELLAR]: 'Estelar',
+  [SimulationModuleId.BLACK_HOLE]: 'Buracos Negros',
+  [SimulationModuleId.PLANETARY]: 'Sistema Solar',
+  [SimulationModuleId.COSMOLOGY]: 'Cosmologia',
+  [SimulationModuleId.GALACTIC]: 'Galáctico',
+  [SimulationModuleId.ISM]: 'Nebulosas / ISM',
+  [SimulationModuleId.NEO]: 'Asteroides & NEOs',
+  [SimulationModuleId.NUMERICAL]: 'Lab Numérico',
+  [SimulationModuleId.DATA_REPO]: 'Arquivos & FITS',
+  [SimulationModuleId.WORKSPACE]: 'Workspace & IA',
+};
+
+const NAV_GROUPS: SimulationModuleId[][] = [
+  [SimulationModuleId.LAB_DASHBOARD],
+  [SimulationModuleId.TELESCOPE, SimulationModuleId.STELLAR, SimulationModuleId.BLACK_HOLE, SimulationModuleId.PLANETARY],
+  [SimulationModuleId.COSMOLOGY, SimulationModuleId.GALACTIC, SimulationModuleId.ISM, SimulationModuleId.NEO],
+  [SimulationModuleId.NUMERICAL, SimulationModuleId.DATA_REPO, SimulationModuleId.WORKSPACE],
+];
+
+const TELESCOPE_COPY =
+  'Aponte um telescópio virtual para qualquer alvo do céu com imagens reais do survey DSS2, montagem equatorial, óptica configurável e calendário astronômico.';
+
+const MODULE_COPY: Record<string, { title: string; desc: string; tag: string }> = {
+  [SimulationModuleId.STELLAR]: {
+    tag: 'Estelar',
+    title: 'Evolução Estelar & Diagrama H-R',
+    desc: 'Acompanhe uma estrela da nebulosa ao remanescente final: fusão, equilíbrio hidrostático e pressão de degenerescência em 3D.',
+  },
+  [SimulationModuleId.BLACK_HOLE]: {
+    tag: 'Relatividade',
+    title: 'Horizonte Relativístico',
+    desc: 'Dilatação temporal nas métricas de Schwarzschild e Kerr, sondas em órbita e curvas de tempo próprio perto do horizonte.',
+  },
+  [SimulationModuleId.COSMOLOGY]: {
+    tag: 'Cosmologia',
+    title: 'Cosmologia FLRW & Expansão',
+    desc: 'Equações de Friedmann, fator de escala, redshift e distâncias cosmológicas para diferentes conteúdos de matéria e energia escura.',
+  },
+  [SimulationModuleId.GALACTIC]: {
+    tag: 'Galáctico',
+    title: 'Curvas de Rotação & Matéria Escura',
+    desc: 'Modele discos, bojos e halos NFW e compare a curva de rotação prevista com a observada.',
+  },
+  [SimulationModuleId.PLANETARY]: {
+    tag: 'Planetário',
+    title: 'Sistema Solar Kepleriano 3D',
+    desc: 'Órbitas reais a partir de elementos J2000, propagação temporal e telemetria de cada planeta em uma cena 3D interativa.',
+  },
+  [SimulationModuleId.ISM]: {
+    tag: 'Meio Interestelar',
+    title: 'Nebulosas & Ionização de Strömgren',
+    desc: 'Esferas de Strömgren, regiões HII e estabilidade de nuvens moleculares pelo critério de Jeans.',
+  },
+  [SimulationModuleId.NEO]: {
+    tag: 'Defesa Planetária',
+    title: 'Asteroides, NEOs & Impactos',
+    desc: 'Perturbações orbitais de objetos próximos da Terra, energia de impacto e dimensionamento de crateras.',
+  },
+};
+
 const STORAGE_EXPERIMENTS_KEY = 'hadron_lab_experiments_v1';
 const STORAGE_DOCS_KEY = 'hadron_lab_workspace_docs_v1';
 
@@ -127,6 +197,7 @@ export class ObservatoryHUD {
 
     this.buildShell();
     this.render();
+    this.startClock();
 
     window.addEventListener('keydown', (e) => {
       const target = e.target as HTMLElement | null;
@@ -261,154 +332,284 @@ export class ObservatoryHUD {
   private renderTopbar(): void {
     this.topbarEl.replaceChildren();
 
-    const brand = el('div', 'hud-brand');
-    const title = el('span', 'hud-brand-title', 'hadron');
-    const sub = el('span', 'hud-brand-sub', 'ASTROPHYSICS OBSERVATORY');
-    brand.append(title, sub);
+    const row = el('div', 'hud-topbar-row');
 
-    const nav = el('nav', 'hud-nav');
-    const navItems: Array<{ id: SimulationModuleId; label: string }> = [
-      { id: SimulationModuleId.LAB_DASHBOARD, label: 'Observatory' },
-      { id: SimulationModuleId.TELESCOPE, label: 'Telescope' },
-      { id: SimulationModuleId.STELLAR, label: 'Stellar' },
-      { id: SimulationModuleId.BLACK_HOLE, label: 'Black Holes' },
-      { id: SimulationModuleId.COSMOLOGY, label: 'Cosmology' },
-      { id: SimulationModuleId.GALACTIC, label: 'Galactic' },
-      { id: SimulationModuleId.PLANETARY, label: 'Planetary' },
-      { id: SimulationModuleId.ISM, label: 'ISM / Nebulae' },
-      { id: SimulationModuleId.NEO, label: 'NEOs' },
-      { id: SimulationModuleId.NUMERICAL, label: 'Numerical Lab' },
-      { id: SimulationModuleId.DATA_REPO, label: 'Archives & FITS' },
-      { id: SimulationModuleId.WORKSPACE, label: 'Workspace & AI' },
-    ];
+    const brand = el('button', 'hud-brand');
+    brand.type = 'button';
+    brand.setAttribute('aria-label', 'Hadron — voltar ao Observatório');
+    brand.innerHTML = `${ICONS.logo}<span class="hud-brand-text"><span class="hud-brand-title">Hadron</span><span class="hud-brand-sub">Astrophysics Observatory</span></span>`;
+    brand.addEventListener('click', () => this.goTo(SimulationModuleId.LAB_DASHBOARD));
 
-    for (const item of navItems) {
-      const btn = el('button', `hud-nav-btn${this.activeTab === item.id ? ' active' : ''}`, item.label);
-      btn.type = 'button';
-      btn.addEventListener('click', () => {
-        this.activeTab = item.id;
-        if (this.isPhysicsModule(item.id)) {
-          this.scene.setActiveModule(item.id);
-        } else {
-          this.render();
-        }
-      });
-      nav.appendChild(btn);
-    }
+    const telemetry = el('div', 'hud-telemetry');
+    const telItem = (k: string, v: string, valueClass = '') => {
+      const item = el('div', 'hud-tel-item');
+      item.append(el('span', 'hud-tel-k', k), el('span', `hud-tel-v ${valueClass}`.trim(), v));
+      return item;
+    };
+    const status = el('div', 'hud-tel-item');
+    const statusVal = el('span', 'hud-tel-v hud-status');
+    statusVal.append(el('span', 'hud-status-dot'), document.createTextNode('Nominal'));
+    status.append(el('span', 'hud-tel-k', 'Sistemas'), statusVal);
+    const now = new Date();
+    telemetry.append(
+      status,
+      telItem('UTC', this.formatUtc(now), 'hud-clock-utc'),
+      telItem('Data Juliana', this.formatJulian(now), 'hud-clock-jd'),
+      telItem('Módulo', this.tabLabel(this.activeTab))
+    );
 
     const actions = el('div', 'hud-top-actions');
     if (!this.isReactModule(this.activeTab)) {
-      const unitBtn = el(
-        'button',
-        'hud-chip-btn',
-        `Units: ${this.unitSystem === UnitSystem.SI ? 'SI' : 'Astro / SI'}`
-      );
+      const unitBtn = el('button', 'hud-chip-btn');
       unitBtn.type = 'button';
+      unitBtn.title = 'Alternar sistema de unidades';
+      unitBtn.innerHTML = `${ICONS.ruler}<span class="hud-chip-label">${this.unitSystem === UnitSystem.SI ? 'SI' : 'Astro / SI'}</span>`;
       unitBtn.addEventListener('click', () => {
         this.unitSystem = this.unitSystem === UnitSystem.SI ? UnitSystem.ASTRO : UnitSystem.SI;
         this.render();
       });
 
-      const toggleBtn = el(
-        'button',
-        'hud-chip-contrast',
-        this.hudVisible ? '3D Viewport [H]' : 'Show HUD [H]'
-      );
+      const toggleBtn = el('button', 'hud-chip-contrast');
       toggleBtn.type = 'button';
+      toggleBtn.title = 'Mostrar/ocultar painéis (tecla H)';
+      toggleBtn.innerHTML = `<span class="hud-chip-label">${this.hudVisible ? 'Viewport 3D' : 'Mostrar Painéis'}</span><span class="hud-kbd">H</span>`;
       toggleBtn.addEventListener('click', () => this.toggleHud());
 
       actions.append(unitBtn, toggleBtn);
     }
-    this.topbarEl.append(brand, nav, actions);
+    row.append(brand, telemetry, actions);
+
+    const nav = el('nav', 'hud-nav');
+    nav.setAttribute('aria-label', 'Módulos do observatório');
+    let index = 0;
+    NAV_GROUPS.forEach((group, gi) => {
+      if (gi > 0) nav.appendChild(el('span', 'hud-nav-sep'));
+      const groupEl = el('div', 'hud-nav-group');
+      for (const id of group) {
+        index += 1;
+        const active = this.activeTab === id;
+        const btn = el('button', `hud-nav-btn${active ? ' active' : ''}`);
+        btn.type = 'button';
+        if (active) btn.setAttribute('aria-current', 'page');
+        btn.append(el('span', 'hud-nav-idx', String(index).padStart(2, '0')), document.createTextNode(TAB_LABELS[id]));
+        btn.addEventListener('click', () => this.goTo(id));
+        groupEl.appendChild(btn);
+      }
+      nav.appendChild(groupEl);
+    });
+
+    this.topbarEl.append(row, nav);
+    const activeBtn = nav.querySelector<HTMLElement>('.hud-nav-btn.active');
+    if (activeBtn) {
+      requestAnimationFrame(() => activeBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' }));
+    }
+  }
+
+  private goTo(id: SimulationModuleId): void {
+    this.activeTab = id;
+    if (this.isPhysicsModule(id)) {
+      this.scene.setActiveModule(id);
+    } else {
+      this.render();
+    }
+  }
+
+  private tabLabel(id: SimulationModuleId): string {
+    return TAB_LABELS[id] ?? 'Observatório';
+  }
+
+  private formatUtc(d: Date): string {
+    return d.toISOString().slice(11, 19);
+  }
+
+  private formatJulian(d: Date): string {
+    return (d.getTime() / 86400000 + 2440587.5).toFixed(4);
+  }
+
+  private startClock(): void {
+    window.setInterval(() => {
+      const now = new Date();
+      this.root.querySelectorAll('.hud-clock-utc').forEach((n) => (n.textContent = this.formatUtc(now)));
+      this.root.querySelectorAll('.hud-clock-jd').forEach((n) => (n.textContent = this.formatJulian(now)));
+    }, 1000);
   }
 
   private renderDashboard(): void {
-    const panel = el('section', 'hud-full-card');
+    const panel = el('section', 'hud-full-card hud-dash');
 
-    // Signature Hadron Asymmetric Hero + Celestial Constellation Card
-    const hero = el('div', 'hud-hero-grid');
-    const copyCol = el('div', 'hud-hero-copy');
-    copyCol.append(
-      el('div', 'hud-hero-kicker', 'discover our'),
-      el('h1', 'hud-hero-title', 'observatory'),
+    // ---------- Hero ----------
+    const hero = el('div', 'hud-dash-hero');
+    const copy = el('div', 'hud-dash-copy');
+    const title = el('h1', 'hud-dash-title');
+    title.innerHTML = 'Explore o Universo<br/>pela <em>física real</em>.';
+    copy.append(
+      el('span', 'hud-eyebrow', 'Mission Control · Astrofísica Computacional'),
+      title,
       el(
         'p',
-        'hud-hero-desc',
-        'Hadron is a computational astrophysics and space sciences laboratory dedicated to advancing quantitative modeling through established physical equations, relativistic metrics, N-body/ODE numerical solvers, and live NASA, CDS SIMBAD, and arXiv observational archives.'
+        'hud-dash-desc',
+        'Laboratório de astrofísica e ciências espaciais com equações físicas consolidadas, métricas relativísticas, solvers numéricos N-body/ODE e integração ao vivo com os arquivos da NASA, CDS SIMBAD e arXiv.'
       )
     );
 
-    const pillsRow = el('div', 'hud-hero-pills');
-    const makeHeroPill = (label: string, target: SimulationModuleId, isSim: boolean) => {
-      const p = el('button', 'hud-pine-pill', label);
-      p.type = 'button';
-      p.addEventListener('click', () => {
-        this.activeTab = target;
-        if (isSim) this.scene.setActiveModule(target);
-        else this.render();
-      });
-      return p;
+    const ctaRow = el('div', 'hud-cta-row');
+    const primary = el('button', 'hud-cta hud-cta-primary');
+    primary.type = 'button';
+    primary.innerHTML = `Abrir Telescópio ${ICONS.arrow}`;
+    primary.addEventListener('click', () => this.goTo(SimulationModuleId.TELESCOPE));
+    const ghost = el('button', 'hud-cta hud-cta-ghost');
+    ghost.type = 'button';
+    ghost.innerHTML = `Simular uma Estrela ${ICONS.arrow}`;
+    ghost.addEventListener('click', () => this.goTo(SimulationModuleId.STELLAR));
+    ctaRow.append(primary, ghost);
+
+    const quick = el('div', 'hud-quick-links');
+    const quickLink = (label: string, target: SimulationModuleId) => {
+      const b = el('button', 'hud-quick-link', label);
+      b.type = 'button';
+      b.addEventListener('click', () => this.goTo(target));
+      return b;
     };
-    pillsRow.append(
-      makeHeroPill('Telescope / Stellar', SimulationModuleId.STELLAR, true),
-      makeHeroPill('Departments', SimulationModuleId.BLACK_HOLE, true),
-      makeHeroPill('Numerical Analysis', SimulationModuleId.NUMERICAL, false),
-      makeHeroPill('Archives & FITS', SimulationModuleId.DATA_REPO, false)
+    quick.append(
+      quickLink('Buracos Negros', SimulationModuleId.BLACK_HOLE),
+      quickLink('Sistema Solar', SimulationModuleId.PLANETARY),
+      quickLink('Lab Numérico', SimulationModuleId.NUMERICAL),
+      quickLink('Arquivos & FITS', SimulationModuleId.DATA_REPO)
     );
-    copyCol.appendChild(pillsRow);
+    copy.append(ctaRow, quick);
 
-    const starFrame = el('div', 'hud-star-frame');
+    const viewer = el('div', 'hud-viewer');
     const starCanvas = el('canvas', 'hud-star-canvas');
-    this.drawConstellationChart(starCanvas, 580, 270);
-    const observateBtn = el('button', 'hud-observate-btn', 'click to observate');
+    this.drawConstellationChart(starCanvas, 600, 340);
+    const corners = ['tl', 'tr', 'bl', 'br'].map((c) => el('span', `hud-corner ${c}`));
+    const lblTL = el('div', 'hud-viewer-label tl');
+    lblTL.innerHTML = '<span class="hud-live">Live Sky Feed</span>';
+    const lblTR = el('div', 'hud-viewer-label tr');
+    lblTR.innerHTML = 'Survey <b>DSS2 Color</b>';
+    const lblBL = el('div', 'hud-viewer-label bl');
+    lblBL.innerHTML = 'RA <b>05h 35m 17s</b> · DEC <b>−05° 23′ 28″</b>';
+    const lblBR = el('div', 'hud-viewer-label br');
+    lblBR.innerHTML = 'FOV <b>1.15°</b>';
+    const observateBtn = el('button', 'hud-observate-btn');
     observateBtn.type = 'button';
-    observateBtn.addEventListener('click', () => {
-      this.activeTab = SimulationModuleId.TELESCOPE;
-      this.render();
-    });
-    starFrame.append(starCanvas, observateBtn);
+    observateBtn.innerHTML = `${ICONS.target} Iniciar Observação`;
+    observateBtn.addEventListener('click', () => this.goTo(SimulationModuleId.TELESCOPE));
+    viewer.append(starCanvas, el('div', 'hud-viewer-sweep'), ...corners, lblTL, lblTR, lblBL, lblBR, observateBtn);
 
-    hero.append(copyCol, starFrame);
+    hero.append(copy, viewer);
     panel.appendChild(hero);
 
-    const grid = el('div', 'hud-overview-grid');
-    for (const mod of Object.values(SIMULATION_MODULES)) {
-      const card = el('div', 'hud-module-card');
-      card.append(
-        el('div', 'hud-module-title', mod.fullTitle),
-        el('div', 'hud-module-desc', `${mod.params.length} interactive physical parameters · ${mod.presets.length} canonical presets`)
-      );
-      const launch = el('button', 'hud-primary-btn', `Open ${mod.shortLabel}`);
-      launch.type = 'button';
-      launch.addEventListener('click', () => {
-        this.activeTab = mod.id;
-        this.scene.setActiveModule(mod.id);
-      });
-      card.appendChild(launch);
-      grid.appendChild(card);
-    }
-
-    const utilGrid = el('div', 'hud-overview-utilities');
-    const makeUtil = (title: string, desc: string, target: SimulationModuleId, btnLabel: string) => {
-      const box = el('div', 'hud-module-card');
-      box.append(el('div', 'hud-module-title', title), el('div', 'hud-module-desc', desc));
-      const b = el('button', 'hud-secondary-btn', btnLabel);
-      b.type = 'button';
-      b.addEventListener('click', () => {
-        this.activeTab = target;
-        this.render();
-      });
-      box.appendChild(b);
+    // ---------- Mission stats ----------
+    const modules = Object.values(SIMULATION_MODULES);
+    const stats = el('div', 'hud-dash-stats');
+    const stat = (value: string, unit: string, label: string) => {
+      const box = el('div', 'hud-stat');
+      const v = el('div', 'hud-stat-v', value);
+      if (unit) v.appendChild(el('small', undefined, unit));
+      box.append(v, el('div', 'hud-stat-k', label));
       return box;
     };
-    utilGrid.append(
-      makeUtil('Numerical Solvers Lab', 'Benchmark Euler, RK4, adaptive RKF45, and Symplectic Velocity Verlet energy conservation; inspect Kerr metric tensors, 1D diffusion PDEs, FFT spectra, and Monte Carlo CI.', SimulationModuleId.NUMERICAL, 'Open Numerical Lab'),
-      makeUtil('Astronomical Archives & FITS', 'Query live NASA Exoplanet Archive, CDS SIMBAD, and arXiv astro-ph APIs, or inspect binary FITS images and CSV/JSON catalogs.', SimulationModuleId.DATA_REPO, 'Open Data Repository'),
-      makeUtil('Research Workspace & Gemini AI', 'Save simulation runs, compare parameter sweeps, analyze uploaded papers, and query Google Search–grounded astrophysics literature.', SimulationModuleId.WORKSPACE, 'Open Workspace')
+    stats.append(
+      stat(String(modules.length + 1), '', 'Laboratórios de simulação'),
+      stat(String(modules.reduce((n, m) => n + m.params.length, 0)), '', 'Parâmetros físicos'),
+      stat('4', '', 'Integradores numéricos'),
+      stat('3', 'APIs', 'Arquivos científicos ao vivo')
     );
+    panel.appendChild(stats);
 
-    panel.append(grid, utilGrid);
+    // ---------- Modules ----------
+    const arrow = ICONS.arrow;
+    const modSection = el('div', 'hud-dash-section');
+    modSection.appendChild(this.dashSectionHead('01', 'Laboratórios de Simulação', `${modules.length + 1} módulos`));
+    const grid = el('div', 'hud-overview-grid');
+    const makeCard = (
+      idx: number,
+      tag: string,
+      titleText: string,
+      desc: string,
+      foot: string,
+      onClick: () => void
+    ) => {
+      const card = el('button', 'hud-module-card');
+      card.type = 'button';
+      card.style.animationDelay = `${0.04 * idx}s`;
+      const top = el('div', 'hud-module-top');
+      top.append(el('span', 'hud-module-idx', String(idx).padStart(2, '0')), el('span', 'hud-module-tag', tag));
+      const footEl = el('div', 'hud-module-foot');
+      const go = el('span', 'hud-module-go');
+      go.innerHTML = `Abrir ${arrow}`;
+      footEl.append(el('span', undefined, foot), go);
+      card.append(top, el('div', 'hud-module-title', titleText), el('div', 'hud-module-desc', desc), footEl);
+      card.addEventListener('click', onClick);
+      return card;
+    };
+
+    let i = 0;
+    grid.appendChild(
+      makeCard(++i, 'Observação', 'Telescópio & Céu Real', TELESCOPE_COPY, 'Survey DSS2 · Efemérides', () =>
+        this.goTo(SimulationModuleId.TELESCOPE)
+      )
+    );
+    for (const mod of modules) {
+      const meta = MODULE_COPY[mod.id] ?? { title: mod.fullTitle, desc: '', tag: 'Simulação' };
+      grid.appendChild(
+        makeCard(
+          ++i,
+          meta.tag,
+          meta.title,
+          meta.desc,
+          `${mod.params.length} parâmetros · ${mod.presets.length} presets`,
+          () => this.goTo(mod.id)
+        )
+      );
+    }
+    modSection.appendChild(grid);
+
+    // ---------- Infrastructure ----------
+    const infraSection = el('div', 'hud-dash-section');
+    infraSection.appendChild(this.dashSectionHead('02', 'Infraestrutura de Pesquisa', 'Dados · Numérico · IA'));
+    const utilGrid = el('div', 'hud-overview-utilities');
+    utilGrid.append(
+      makeCard(
+        ++i,
+        'Numérico',
+        'Laboratório de Solvers Numéricos',
+        'Compare Euler, RK4, RKF45 adaptativo e Velocity Verlet simplético na conservação de energia; inspecione tensores da métrica de Kerr, PDEs de difusão, espectros FFT e Monte Carlo.',
+        'ODE · PDE · FFT',
+        () => this.goTo(SimulationModuleId.NUMERICAL)
+      ),
+      makeCard(
+        ++i,
+        'Arquivos',
+        'Arquivos Astronômicos & FITS',
+        'Consulte ao vivo o NASA Exoplanet Archive, CDS SIMBAD e arXiv astro-ph, ou inspecione imagens FITS binárias e catálogos CSV/JSON.',
+        'NASA · SIMBAD · arXiv',
+        () => this.goTo(SimulationModuleId.DATA_REPO)
+      ),
+      makeCard(
+        ++i,
+        'IA',
+        'Workspace de Pesquisa & Gemini',
+        'Salve execuções, compare varreduras de parâmetros, analise artigos enviados e consulte literatura astrofísica com busca fundamentada no Google.',
+        'Experimentos · Docs',
+        () => this.goTo(SimulationModuleId.WORKSPACE)
+      )
+    );
+    infraSection.appendChild(utilGrid);
+
+    panel.append(modSection, infraSection);
     this.bodyEl.appendChild(panel);
+  }
+
+  private dashSectionHead(idx: string, titleText: string, meta: string): HTMLElement {
+    const head = el('div', 'hud-sec-head');
+    head.append(
+      el('span', 'hud-sec-idx', idx),
+      el('h2', 'hud-sec-title', titleText),
+      el('span', 'hud-sec-line'),
+      el('span', 'hud-sec-meta', meta)
+    );
+    return head;
   }
 
   private drawConstellationChart(canvas: HTMLCanvasElement, width: number, height: number): void {
@@ -970,7 +1171,7 @@ export class ObservatoryHUD {
           {
             id: 'u0',
             label: 'Initial t=0',
-            color: '#475569',
+            color: '#43514D',
             dashed: true,
             points: pdeX.map((xv, i) => ({ x: xv, y: pdeInit[i] })),
           },

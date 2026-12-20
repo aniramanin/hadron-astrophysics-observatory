@@ -43,7 +43,7 @@ export const EquationsSection: React.FC = () => {
   return (
     <section
       id="bh-equacoes"
-      className="bg-[#0B0F18] border border-slate-800 rounded-lg p-5 flex flex-col gap-4"
+      className="bg-[#070B0A] border border-slate-800 rounded-lg p-5 flex flex-col gap-4"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-base font-semibold text-slate-100">
@@ -58,10 +58,10 @@ export const EquationsSection: React.FC = () => {
         {formulas.map((item) => (
           <div
             key={item.title}
-            className="bg-[#07090E] border border-slate-800/90 rounded p-4 flex flex-col justify-between gap-2"
+            className="bg-[#030605] border border-slate-800/90 rounded p-4 flex flex-col justify-between gap-2"
           >
             <div className="text-xs font-semibold text-slate-200">{item.title}</div>
-            <div className="font-mono text-sm text-amber-300 bg-[#0B0F18] border border-slate-800 rounded px-3 py-2">
+            <div className="font-mono text-sm text-amber-300 bg-[#070B0A] border border-slate-800 rounded px-3 py-2">
               {item.equation}
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">{item.detail}</p>

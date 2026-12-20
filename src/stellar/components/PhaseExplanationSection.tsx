@@ -68,9 +68,9 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
       {/* 1. Deep Scientific Breakdown of the Currently Simulated Phase */}
       <section
         aria-labelledby="explicacao-fase-atual"
-        className="border border-slate-800/90 bg-[#0B0F1A] rounded-xl overflow-hidden"
+        className="border border-slate-800/90 bg-[#070B0A] rounded-xl overflow-hidden"
       >
-        <div className="px-6 py-5 border-b border-slate-800/80 bg-[#0E1320]">
+        <div className="px-6 py-5 border-b border-slate-800/80 bg-[#0A100E]">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
             <span>Explicação Científica Completa</span>
             <span aria-hidden="true">·</span>
@@ -122,7 +122,7 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
                 {activeMetrics.layers.map((layer) => (
                   <div
                     key={layer.name}
-                    className="bg-[#070A12] border border-slate-800/80 rounded-lg p-3.5"
+                    className="bg-[#040706] border border-slate-800/80 rounded-lg p-3.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
@@ -149,7 +149,7 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
 
           {/* Right 5 Cols: Nuclear Equations, Key Facts, Real Examples */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="bg-[#070A12] border border-slate-800/80 rounded-xl p-5">
+            <div className="bg-[#040706] border border-slate-800/80 rounded-xl p-5">
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-100 mb-3">
                 <Atom className="w-4 h-4 text-amber-400" />
                 <h3>Reações Nucleares e Física</h3>
@@ -158,7 +158,7 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
                 {activePhase.nuclearEquations.map((eq) => (
                   <div key={eq.name} className="pb-3 border-b border-slate-800/70 last:border-b-0 last:pb-0">
                     <div className="text-xs font-medium text-sky-400">{eq.name}</div>
-                    <div className="font-mono text-sm text-slate-100 bg-[#0E1320] border border-slate-800 rounded-md px-3 py-2 mt-1.5 overflow-x-auto">
+                    <div className="font-mono text-sm text-slate-100 bg-[#0A100E] border border-slate-800 rounded-md px-3 py-2 mt-1.5 overflow-x-auto">
                       {eq.equation}
                     </div>
                     <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">{eq.energyNote}</p>
@@ -167,7 +167,7 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
               </div>
             </div>
 
-            <div className="bg-[#070A12] border border-slate-800/80 rounded-xl p-5">
+            <div className="bg-[#040706] border border-slate-800/80 rounded-xl p-5">
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-100 mb-3">
                 <Flame className="w-4 h-4 text-amber-400" />
                 <h3>Pontos Essenciais da Fase</h3>
@@ -182,7 +182,7 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
               </ul>
             </div>
 
-            <div className="bg-[#070A12] border border-slate-800/80 rounded-xl p-5">
+            <div className="bg-[#040706] border border-slate-800/80 rounded-xl p-5">
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-100 mb-3">
                 <Compass className="w-4 h-4 text-sky-400" />
                 <h3>Exemplos Reais Observados</h3>
@@ -203,9 +203,9 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
       {/* 2. Complete Encyclopedia of ALL 13 Stellar Phases */}
       <section
         id="stellar-todas-as-fases"
-        className="border border-slate-800/90 bg-[#0B0F1A] rounded-xl overflow-hidden"
+        className="border border-slate-800/90 bg-[#070B0A] rounded-xl overflow-hidden"
       >
-        <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-slate-800/80 bg-[#0E1320]">
+        <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-slate-800/80 bg-[#0A100E]">
           <div>
             <h2 className="text-xl font-semibold text-slate-100">
               Atlas Completo: Todas as 13 Fases Estelares
@@ -215,7 +215,7 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#070A12] border border-slate-800 rounded-lg">
+          <div className="flex flex-wrap items-center gap-1 p-1 bg-[#040706] border border-slate-800 rounded-lg">
             {(
               [
                 { id: 'all', label: 'Todas (13)' },
@@ -254,7 +254,7 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
                   className={`w-full text-left px-4 py-3 rounded-lg border transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-slate-800/90 border-amber-500/70'
-                      : 'bg-[#070A12] border-slate-800/80 hover:border-slate-700'
+                      : 'bg-[#040706] border-slate-800/80 hover:border-slate-700'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -280,7 +280,7 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
             })}
           </div>
 
-          <div className="lg:col-span-7 bg-[#070A12] border border-slate-800/80 rounded-xl p-6 flex flex-col justify-between gap-5">
+          <div className="lg:col-span-7 bg-[#040706] border border-slate-800/80 rounded-xl p-6 flex flex-col justify-between gap-5">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800/80">
                 <div>
@@ -323,7 +323,7 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
                   </div>
                   {inspectedPhase.nuclearEquations.map((eq) => (
                     <div key={eq.name} className="mb-2 last:mb-0">
-                      <div className="font-mono text-xs text-amber-300 bg-[#0E1320] border border-slate-800 rounded px-2.5 py-1.5">
+                      <div className="font-mono text-xs text-amber-300 bg-[#0A100E] border border-slate-800 rounded px-2.5 py-1.5">
                         {eq.equation}
                       </div>
                       <div className="text-[11px] text-slate-400 mt-1">{eq.energyNote}</div>
@@ -353,9 +353,9 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
       {/* 3. Comparative Scientific Table by Mass Regime */}
       <section
         id="stellar-comparativo"
-        className="border border-slate-800/90 bg-[#0B0F1A] rounded-xl overflow-hidden"
+        className="border border-slate-800/90 bg-[#070B0A] rounded-xl overflow-hidden"
       >
-        <div className="px-6 py-4 border-b border-slate-800/80 bg-[#0E1320]">
+        <div className="px-6 py-4 border-b border-slate-800/80 bg-[#0A100E]">
           <h2 className="text-xl font-semibold text-slate-100">
             Comparativo Evolutivo por Massa Inicial
           </h2>
@@ -367,7 +367,7 @@ export const PhaseExplanationSection: React.FC<PhaseExplanationSectionProps> = (
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-slate-800/80 text-xs text-slate-400 bg-[#070A12]">
+              <tr className="border-b border-slate-800/80 text-xs text-slate-400 bg-[#040706]">
                 <th className="py-3.5 px-5 font-medium">Regime de Massa</th>
                 <th className="py-3.5 px-5 font-medium">Vida na Seq. Principal</th>
                 <th className="py-3.5 px-5 font-medium">Elemento Limite Fundido</th>

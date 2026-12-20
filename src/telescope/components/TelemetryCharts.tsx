@@ -107,7 +107,7 @@ export const TelemetryCharts: React.FC<TelemetryChartsProps> = ({
         ? '#2dd4bf'
         : filter === 'night_vision'
           ? '#ef4444'
-          : '#06b6d4';
+          : '#9DE9D5';
 
   const lstNow = getLSTHours(new Date(simTimeMs), site.lon);
   const transitDeltaH = normalizeHours(targetRa - lstNow);
@@ -115,7 +115,7 @@ export const TelemetryCharts: React.FC<TelemetryChartsProps> = ({
     transitDeltaH > 12 ? transitDeltaH - 24 : transitDeltaH;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 border-t border-slate-800 bg-[#0B0F17]">
+    <div className="grid grid-cols-1 lg:grid-cols-2 border-t border-slate-800 bg-[#070B0A]">
       <div className="p-3 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col justify-between">
         <div className="flex items-center justify-between gap-4 mb-1.5">
           <div className="min-w-0">
@@ -140,7 +140,7 @@ export const TelemetryCharts: React.FC<TelemetryChartsProps> = ({
                   y1={y}
                   x2={w1 - padR}
                   y2={y}
-                  stroke={deg === 0 ? '#f59e0b' : '#1e293b'}
+                  stroke={deg === 0 ? '#11C4A0' : '#1b2523'}
                   strokeWidth={deg === 0 ? 1 : 0.75}
                   strokeDasharray={deg === 0 ? '4 3' : undefined}
                   opacity={deg === 0 ? 0.65 : 1}
@@ -170,7 +170,7 @@ export const TelemetryCharts: React.FC<TelemetryChartsProps> = ({
             y1={padT}
             x2={nowX}
             y2={h1 - padB}
-            stroke="#06b6d4"
+            stroke="#9DE9D5"
             strokeWidth={1}
             strokeDasharray="2 2"
           />
@@ -178,7 +178,7 @@ export const TelemetryCharts: React.FC<TelemetryChartsProps> = ({
           <path
             d={altPathD}
             fill="none"
-            stroke="#f59e0b"
+            stroke="#11C4A0"
             strokeWidth={1.75}
           />
 
@@ -186,8 +186,8 @@ export const TelemetryCharts: React.FC<TelemetryChartsProps> = ({
             cx={nowX}
             cy={altToY(currentAlt)}
             r={3.2}
-            fill="#06b6d4"
-            stroke="#0b0f17"
+            fill="#9DE9D5"
+            stroke="#070B0A"
             strokeWidth={1}
           />
 
@@ -222,13 +222,13 @@ export const TelemetryCharts: React.FC<TelemetryChartsProps> = ({
         </div>
 
         <svg viewBox={`0 0 ${w2} ${h2}`} className="w-full h-[108px] overflow-visible">
-          <line x1={28} y1={10 + plotH2} x2={w2 - 16} y2={10 + plotH2} stroke="#1e293b" strokeWidth={1} />
+          <line x1={28} y1={10 + plotH2} x2={w2 - 16} y2={10 + plotH2} stroke="#1b2523" strokeWidth={1} />
           <line
             x1={28}
             y1={10 + plotH2 * 0.5}
             x2={w2 - 16}
             y2={10 + plotH2 * 0.5}
-            stroke="#334155"
+            stroke="#2D3936"
             strokeWidth={0.75}
             strokeDasharray="3 3"
           />
@@ -244,7 +244,7 @@ export const TelemetryCharts: React.FC<TelemetryChartsProps> = ({
             y1={10}
             x2={28 + plotW2 * 0.5}
             y2={10 + plotH2}
-            stroke="#1e293b"
+            stroke="#1b2523"
             strokeWidth={1}
           />
 

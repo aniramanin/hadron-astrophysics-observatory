@@ -853,7 +853,7 @@ export const TelescopeViewport = React.forwardRef<
             if (p) horizonPts.push({ x: p.x, y: p.y });
           }
 
-          ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+          ctx.strokeStyle = 'rgba(17, 196, 160, 0.55)';
           ctx.lineWidth = 1.5;
           ctx.setLineDash([6, 4]);
           if (horizonPts.length > 1) {
@@ -947,7 +947,7 @@ export const TelescopeViewport = React.forwardRef<
         ctx.arc(cx, cy, eyepieceRadius * 1.04, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = '#1E293B';
+        ctx.strokeStyle = '#1B2523';
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(cx, cy, eyepieceRadius, 0, Math.PI * 2);
@@ -964,7 +964,7 @@ export const TelescopeViewport = React.forwardRef<
         ctx.fillText('O', cx + eyepieceRadius + 10, cy + 4);
         ctx.textAlign = 'left';
       } else {
-        ctx.strokeStyle = '#334155';
+        ctx.strokeStyle = '#2D3936';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(cx - sensorW / 2, cy - sensorH / 2, sensorW, sensorH);
 
@@ -1119,14 +1119,14 @@ export const TelescopeViewport = React.forwardRef<
       />
 
       <div className="pointer-events-none absolute top-3 left-3 flex flex-col gap-1 text-xs font-mono">
-        <div className="bg-[#0B0F17]/85 border border-slate-800 px-2.5 py-1.5 text-slate-300">
+        <div className="bg-[#070B0A]/85 border border-slate-800 px-2.5 py-1.5 text-slate-300">
           <span>{preset.name}</span>
           <span className="text-slate-600 mx-1.5">·</span>
           <span className="text-cyan-400">FOV {effectiveFovDeg.toFixed(2)}°</span>
           <span className="text-slate-600 mx-1.5">·</span>
           <span>FWHM {fwhmArcsec.toFixed(2)}&Prime;</span>
         </div>
-        <div className="bg-[#0B0F17]/85 border border-slate-800 px-2.5 py-1 text-[11px] text-slate-400">
+        <div className="bg-[#070B0A]/85 border border-slate-800 px-2.5 py-1 text-[11px] text-slate-400">
           {skyLoading ? (
             <span className="text-amber-300">▲ Carregando placa real ({getSurveyLabel(targetHips)})...</span>
           ) : surveyOffline ? (
@@ -1136,23 +1136,23 @@ export const TelescopeViewport = React.forwardRef<
           )}
         </div>
         {isSlewing && (
-          <div className="bg-[#0B0F17]/90 border border-amber-500/40 px-2.5 py-1 text-amber-400">
+          <div className="bg-[#070B0A]/90 border border-amber-500/40 px-2.5 py-1 text-amber-400">
             ▲ Montagem em movimento (GoTo)...
           </div>
         )}
         {centerHor.altDeg < 0 && (
-          <div className="bg-[#0B0F17]/90 border border-rose-500/40 px-2.5 py-1 text-rose-400">
+          <div className="bg-[#070B0A]/90 border border-rose-500/40 px-2.5 py-1 text-rose-400">
             ✖ Alvo abaixo do horizonte ({centerHor.altDeg.toFixed(1)}°)
           </div>
         )}
         {!ignoreDaylight && sunAltDeg > -6 && (
-          <div className="bg-[#0B0F17]/90 border border-amber-500/40 px-2.5 py-1 text-amber-300">
+          <div className="bg-[#070B0A]/90 border border-amber-500/40 px-2.5 py-1 text-amber-300">
             ▲ Luz solar ativa (Sol a {sunAltDeg.toFixed(1)}°) · Ative Céu Escuro nas opções
           </div>
         )}
       </div>
 
-      <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#0B0F17]/90 border border-slate-800 p-1">
+      <div className="absolute top-3 right-3 flex items-center gap-1 bg-[#070B0A]/90 border border-slate-800 p-1">
         <button
           type="button"
           onClick={() => onZoomChange(Math.max(0.4, Number((zoomFactor / 1.3).toFixed(2))))}
@@ -1182,7 +1182,7 @@ export const TelescopeViewport = React.forwardRef<
       </div>
 
       {hoverSky && (
-        <div className="pointer-events-none absolute bottom-3 left-3 bg-[#0B0F17]/85 border border-slate-800 px-2.5 py-1.5 text-[11px] font-mono text-slate-300">
+        <div className="pointer-events-none absolute bottom-3 left-3 bg-[#070B0A]/85 border border-slate-800 px-2.5 py-1.5 text-[11px] font-mono text-slate-300">
           <span>RA {formatRA(hoverSky.raHours)}</span>
           <span className="text-slate-600 mx-2">/</span>
           <span>DEC {formatDec(hoverSky.decDeg)}</span>

@@ -73,7 +73,7 @@ export const TelemetryStrip: React.FC<TelemetryStripProps> = ({
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-        <div className="bg-[#0B0F18] border border-slate-800 rounded-lg p-4 flex flex-col justify-between">
+        <div className="bg-[#070B0A] border border-slate-800 rounded-lg p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Tempo Próprio na Sonda (τ)</span>
             <span className="font-mono text-cyan-400">Local</span>
@@ -89,7 +89,7 @@ export const TelemetryStrip: React.FC<TelemetryStripProps> = ({
           </div>
         </div>
 
-        <div className="bg-[#0B0F18] border border-slate-800 rounded-lg p-4 flex flex-col justify-between">
+        <div className="bg-[#070B0A] border border-slate-800 rounded-lg p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Tempo na Terra / Infinito (t)</span>
             <span className="font-mono text-amber-400">Coordenado</span>
@@ -107,7 +107,7 @@ export const TelemetryStrip: React.FC<TelemetryStripProps> = ({
           </div>
         </div>
 
-        <div className="bg-[#0B0F18] border border-slate-800 rounded-lg p-4 flex flex-col justify-between">
+        <div className="bg-[#070B0A] border border-slate-800 rounded-lg p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Fator de Dilatação (dτ / dt)</span>
             <span className="font-mono text-slate-400">Taxa Relativa</span>
@@ -137,7 +137,7 @@ export const TelemetryStrip: React.FC<TelemetryStripProps> = ({
           </div>
         </div>
 
-        <div className="bg-[#0B0F18] border border-slate-800 rounded-lg p-4 flex flex-col justify-between">
+        <div className="bg-[#070B0A] border border-slate-800 rounded-lg p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between text-xs text-slate-400">
             <span>Desvio Espectral (z) · Maré (2 m)</span>
             <span className="font-mono text-slate-400">532 nm →</span>

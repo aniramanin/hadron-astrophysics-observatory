@@ -227,7 +227,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
     renderer.domElement.addEventListener('webglcontextrestored', handleContextRestored);
 
     // Subtle studio lights for cutaway interior meshes
-    const hemiLight = new THREE.HemisphereLight('#BAE6FD', '#0F172A', 1.1);
+    const hemiLight = new THREE.HemisphereLight('#BAE6FD', '#0C1210', 1.1);
     scene.add(hemiLight);
     const keyLight = new THREE.DirectionalLight('#FFFBEB', 1.6);
     keyLight.position.set(4, 5, 6);
@@ -855,9 +855,9 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
   const activeLayer = hoveredLayer ?? metrics.layers[selectedLayerIndex] ?? metrics.layers[0];
 
   return (
-    <div className="flex flex-col border border-slate-800/90 bg-[#0B0F1A] rounded-xl overflow-hidden">
+    <div className="flex flex-col border border-slate-800/90 bg-[#070B0A] rounded-xl overflow-hidden">
       {/* Stage Top Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800/80 bg-[#0E1320]">
+      <div className="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-800/80 bg-[#0A100E]">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-xs text-slate-400">
             <span>Estágio {phase.orderIndex}</span>
@@ -870,7 +870,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
         </div>
 
         {/* View Mode Switch (External vs 3D Cutaway) */}
-        <div className="flex items-center gap-1 p-1 bg-[#070A12] border border-slate-800 rounded-lg shrink-0">
+        <div className="flex items-center gap-1 p-1 bg-[#040706] border border-slate-800 rounded-lg shrink-0">
           <button
             type="button"
             onClick={() => onViewModeChange('external')}
@@ -906,13 +906,13 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
         />
 
         {webglLost && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#070A12]/90 text-sm text-slate-300">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#040706]/90 text-sm text-slate-300">
             Contexto gráfico WebGL suspenso temporariamente.
           </div>
         )}
 
         {/* Top-Left Scientific HUD Readout */}
-        <div className="pointer-events-none absolute top-4 left-4 flex flex-col gap-1 text-xs font-mono tabular-nums bg-[#070A12]/90 border border-slate-800/90 px-3 py-2 rounded-lg">
+        <div className="pointer-events-none absolute top-4 left-4 flex flex-col gap-1 text-xs font-mono tabular-nums bg-[#040706]/90 border border-slate-800/90 px-3 py-2 rounded-lg">
           <div className="text-slate-400">
             T<sub className="text-[10px]">sup</sub>:{' '}
             <span className="text-slate-100 font-medium">
@@ -935,7 +935,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
 
         {/* Top-Right Controls & Camera Reset */}
         <div className="absolute top-4 right-4 flex flex-col items-end gap-2">
-          <div className="pointer-events-none text-right text-xs font-mono tabular-nums bg-[#070A12]/90 border border-slate-800/90 px-3 py-2 rounded-lg">
+          <div className="pointer-events-none text-right text-xs font-mono tabular-nums bg-[#040706]/90 border border-slate-800/90 px-3 py-2 rounded-lg">
             {viewMode === 'cutaway' ? (
               <>
                 <div className="text-amber-400 font-medium">Corte Esférico 3D</div>
@@ -952,7 +952,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
           <button
             type="button"
             onClick={() => resetCameraFnRef.current?.()}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium bg-[#070A12]/90 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-slate-100 rounded-md transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium bg-[#040706]/90 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-slate-100 rounded-md transition-colors cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
             <span>Centralizar Câmera</span>
@@ -961,7 +961,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
 
         {/* Bottom-Left Active Layer Inspector (when in Cutaway mode) */}
         {viewMode === 'cutaway' && activeLayer && (
-          <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md bg-[#0B0F1A]/95 border border-slate-700/90 px-4 py-3 rounded-lg">
+          <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:max-w-md bg-[#070B0A]/95 border border-slate-700/90 px-4 py-3 rounded-lg">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <span
@@ -983,7 +983,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
       </div>
 
       {/* Cutaway Interactive Layer Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-slate-800/80 bg-[#0E1320]">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-slate-800/80 bg-[#0A100E]">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs text-slate-400 mr-1">Camadas internas:</span>
           {metrics.layers.map((layer, index) => {
@@ -1000,7 +1000,7 @@ export const StarCanvasStage: React.FC<StarCanvasStageProps> = ({
                 className={`flex items-center gap-1.5 px-2.5 py-1 text-xs rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-slate-800 border-amber-500/70 text-slate-100'
-                    : 'bg-[#070A12] border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
+                    : 'bg-[#040706] border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-700'
                 }`}
               >
                 <span

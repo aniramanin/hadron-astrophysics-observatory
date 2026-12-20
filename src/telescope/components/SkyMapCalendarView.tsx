@@ -63,8 +63,8 @@ function MoonPhaseSvg({
 
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true">
-      <circle cx={cx} cy={cy} r={r} fill="#0F172A" stroke="#334155" strokeWidth="1" />
-      {d && <path d={d} fill="#E2E8F0" />}
+      <circle cx={cx} cy={cy} r={r} fill="#0C1210" stroke="#2D3936" strokeWidth="1" />
+      {d && <path d={d} fill="#E4EAE8" />}
     </svg>
   );
 }
@@ -111,7 +111,7 @@ export const SkyMapCalendarView: React.FC<SkyMapCalendarViewProps> = ({
   };
 
   return (
-    <div className="flex-1 overflow-y-auto obs-scroll p-6 bg-[#07090E]">
+    <div className="flex-1 overflow-y-auto obs-scroll p-6 bg-[#030605]">
       <div className="max-w-[1360px] mx-auto grid grid-cols-1 xl:grid-cols-12 gap-6">
         <div className="xl:col-span-6 flex flex-col">
           <SkyDomeMap
@@ -128,7 +128,7 @@ export const SkyMapCalendarView: React.FC<SkyMapCalendarViewProps> = ({
         </div>
 
         <section className="xl:col-span-6 flex flex-col gap-5">
-          <div className="bg-[#0B0F17] border border-slate-800 p-4">
+          <div className="bg-[#070B0A] border border-slate-800 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-cyan-400" />
@@ -141,7 +141,7 @@ export const SkyMapCalendarView: React.FC<SkyMapCalendarViewProps> = ({
                 <button
                   type="button"
                   onClick={() => changeMonth(-1)}
-                  className="p-1.5 border border-slate-800 bg-[#07090E] text-slate-300 hover:bg-slate-800 cursor-pointer"
+                  className="p-1.5 border border-slate-800 bg-[#030605] text-slate-300 hover:bg-slate-800 cursor-pointer"
                   aria-label="Mês anterior"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -155,14 +155,14 @@ export const SkyMapCalendarView: React.FC<SkyMapCalendarViewProps> = ({
                     setSelectedDay(now.getDate());
                     onResetTimeToNow();
                   }}
-                  className="px-2.5 py-1 text-xs border border-slate-800 bg-[#07090E] text-cyan-300 hover:bg-slate-800 cursor-pointer"
+                  className="px-2.5 py-1 text-xs border border-slate-800 bg-[#030605] text-cyan-300 hover:bg-slate-800 cursor-pointer"
                 >
                   Hoje
                 </button>
                 <button
                   type="button"
                   onClick={() => changeMonth(1)}
-                  className="p-1.5 border border-slate-800 bg-[#07090E] text-slate-300 hover:bg-slate-800 cursor-pointer"
+                  className="p-1.5 border border-slate-800 bg-[#030605] text-slate-300 hover:bg-slate-800 cursor-pointer"
                   aria-label="Próximo mês"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -180,7 +180,7 @@ export const SkyMapCalendarView: React.FC<SkyMapCalendarViewProps> = ({
 
             <div className="grid grid-cols-7 gap-1 mt-1">
               {Array.from({ length: firstWeekday }).map((_, i) => (
-                <div key={`empty_${i}`} className="h-14 bg-[#07090E]/40 border border-slate-800/40" />
+                <div key={`empty_${i}`} className="h-14 bg-[#030605]/40 border border-slate-800/40" />
               ))}
 
               {monthDays.map((d) => {
@@ -204,7 +204,7 @@ export const SkyMapCalendarView: React.FC<SkyMapCalendarViewProps> = ({
                         ? 'bg-[#0F1929] border-cyan-400'
                         : isSimDay
                           ? 'bg-[#121A26] border-amber-500/50'
-                          : 'bg-[#07090E] border-slate-800/80 hover:border-slate-700'
+                          : 'bg-[#030605] border-slate-800/80 hover:border-slate-700'
                     }`}
                   >
                     <div className="flex items-center justify-between w-full">
@@ -265,7 +265,7 @@ export const SkyMapCalendarView: React.FC<SkyMapCalendarViewProps> = ({
             )}
           </div>
 
-          <div className="bg-[#0B0F17] border border-slate-800 p-4 flex-1">
+          <div className="bg-[#070B0A] border border-slate-800 p-4 flex-1">
             <h3 className="text-sm font-semibold text-slate-100 pb-3 border-b border-slate-800">
               Efemérides e Eventos de {MONTH_NAMES[calMonth]}
             </h3>

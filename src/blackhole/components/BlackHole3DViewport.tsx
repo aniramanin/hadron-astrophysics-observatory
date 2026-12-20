@@ -1200,7 +1200,7 @@ export const BlackHole3DViewport: React.FC<BlackHole3DViewportProps> = ({
   };
 
   return (
-    <div className="relative flex flex-col bg-[#0B0F18] border border-slate-800 rounded-lg overflow-hidden">
+    <div className="relative flex flex-col bg-[#070B0A] border border-slate-800 rounded-lg overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-b border-slate-800 bg-[#0E131F]">
         <div className="flex items-center gap-3 text-xs font-mono tabular-nums text-slate-300">
           <span className="text-slate-400">Observatório 3D</span>
@@ -1215,7 +1215,7 @@ export const BlackHole3DViewport: React.FC<BlackHole3DViewportProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <div className="flex items-center p-0.5 bg-[#07090E] border border-slate-800 rounded">
+          <div className="flex items-center p-0.5 bg-[#030605] border border-slate-800 rounded">
             <button
               type="button"
               onClick={() => setInteractionTool('orbit')}
@@ -1333,12 +1333,12 @@ export const BlackHole3DViewport: React.FC<BlackHole3DViewportProps> = ({
         <div ref={mountRef} className={`w-full h-full ${cursorClass}`} />
 
         {contextLost && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#07090E]/95 text-sm text-slate-300">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#030605]/95 text-sm text-slate-300">
             Contexto WebGL temporariamente suspenso. Aguardando restauração da GPU.
           </div>
         )}
 
-        <div className="pointer-events-none absolute top-3 left-3 flex flex-col gap-1 text-[11px] font-mono tabular-nums bg-[#07090E]/90 border border-slate-800 rounded px-2.5 py-1.5 text-slate-300">
+        <div className="pointer-events-none absolute top-3 left-3 flex flex-col gap-1 text-[11px] font-mono tabular-nums bg-[#030605]/90 border border-slate-800 rounded px-2.5 py-1.5 text-slate-300">
           <div>
             {isGrabbingProbe
               ? 'Arrastando sonda em 3D (solte em movimento para lançar)'
@@ -1356,7 +1356,7 @@ export const BlackHole3DViewport: React.FC<BlackHole3DViewportProps> = ({
 
         <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5">
           <div
-            className={`flex items-center gap-2 text-xs font-mono tabular-nums px-3 py-1.5 rounded border bg-[#07090E]/90 ${
+            className={`flex items-center gap-2 text-xs font-mono tabular-nums px-3 py-1.5 rounded border bg-[#030605]/90 ${
               isCaptured
                 ? 'border-rose-500/60 text-rose-300'
                 : mode === 'free_3d' && gravityPull
@@ -1394,7 +1394,7 @@ export const BlackHole3DViewport: React.FC<BlackHole3DViewportProps> = ({
           )}
         </div>
 
-        <div className="absolute bottom-3 right-3 flex flex-wrap items-center gap-1 p-1 rounded border border-slate-800 bg-[#07090E]/90">
+        <div className="absolute bottom-3 right-3 flex flex-wrap items-center gap-1 p-1 rounded border border-slate-800 bg-[#030605]/90">
           {(
             [
               { id: 'perspective', label: 'Perspectiva 3D' },
@@ -1419,7 +1419,7 @@ export const BlackHole3DViewport: React.FC<BlackHole3DViewportProps> = ({
         </div>
 
         {showOverlays && (
-          <div className="pointer-events-none hidden sm:flex absolute bottom-3 left-3 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono bg-[#07090E]/90 border border-slate-800 rounded px-2.5 py-1.5 text-slate-300">
+          <div className="pointer-events-none hidden sm:flex absolute bottom-3 left-3 flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono bg-[#030605]/90 border border-slate-800 rounded px-2.5 py-1.5 text-slate-300">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-0.5 bg-rose-500 inline-block" /> r₊ / Puxão
             </span>

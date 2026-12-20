@@ -109,7 +109,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
   return (
     <section
       id="bh-curva-temporal"
-      className="bg-[#0B0F18] border border-slate-800 rounded-lg p-5 flex flex-col gap-4"
+      className="bg-[#070B0A] border border-slate-800 rounded-lg p-5 flex flex-col gap-4"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
@@ -151,7 +151,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                   y1={y}
                   x2={width - pad.right}
                   y2={y}
-                  stroke="#1E293B"
+                  stroke="#1b2523"
                   strokeWidth={1}
                 />
                 <text
@@ -176,7 +176,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                   y1={pad.top}
                   x2={x}
                   y2={height - pad.bottom}
-                  stroke="#1E293B"
+                  stroke="#1b2523"
                   strokeWidth={1}
                 />
                 <text
@@ -211,8 +211,8 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
 
           {[
             { r: telemetry.rPlusRs, label: 'r₊', color: '#F43F5E' },
-            { r: telemetry.rPhotonRs, label: 'r_ph', color: '#F59E0B' },
-            { r: telemetry.rIscoRs, label: 'ISCO', color: '#38BDF8' },
+            { r: telemetry.rPhotonRs, label: 'r_ph', color: '#11C4A0' },
+            { r: telemetry.rIscoRs, label: 'ISCO', color: '#9DE9D5' },
           ].map((marker) => {
             if (marker.r < rMin || marker.r > rMax) return null;
             const mx = xToPx(marker.r);
@@ -243,14 +243,14 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
           <path
             d={stationaryPath}
             fill="none"
-            stroke="#F59E0B"
+            stroke="#11C4A0"
             strokeWidth={2}
             strokeLinejoin="round"
           />
           <path
             d={orbitalPath}
             fill="none"
-            stroke="#06B6D4"
+            stroke="#9DE9D5"
             strokeWidth={2}
             strokeDasharray="6 4"
             strokeLinejoin="round"
@@ -271,8 +271,8 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                 cx={probeX}
                 cy={probeY}
                 r={5}
-                fill={mode === 'circular_orbit' ? '#06B6D4' : '#F59E0B'}
-                stroke="#07090E"
+                fill={mode === 'circular_orbit' ? '#9DE9D5' : '#11C4A0'}
+                stroke="#030605"
                 strokeWidth={2}
               />
             </g>
@@ -285,7 +285,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                 y1={pad.top}
                 x2={xToPx(hoverRadius)}
                 y2={height - pad.bottom}
-                stroke="#94A3B8"
+                stroke="#7D8C88"
                 strokeWidth={1}
                 strokeOpacity={0.5}
               />
@@ -294,7 +294,7 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                   cx={xToPx(hoverRadius)}
                   cy={yToPx(hoverStat.timeDilationFactor)}
                   r={3.5}
-                  fill="#F59E0B"
+                  fill="#11C4A0"
                 />
               )}
               {hoverOrb.isValid && (
@@ -302,14 +302,14 @@ export const DilationCurveChart: React.FC<DilationCurveChartProps> = ({
                   cx={xToPx(hoverRadius)}
                   cy={yToPx(hoverOrb.timeDilationFactor)}
                   r={3.5}
-                  fill="#06B6D4"
+                  fill="#9DE9D5"
                 />
               )}
             </g>
           )}
         </svg>
 
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#07090E] border border-slate-800/90 rounded text-xs font-mono tabular-nums text-slate-300">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#030605] border border-slate-800/90 rounded text-xs font-mono tabular-nums text-slate-300">
           {hoverRadius !== null && hoverStat && hoverOrb ? (
             <>
               <span>

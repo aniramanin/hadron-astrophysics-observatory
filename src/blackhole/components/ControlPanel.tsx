@@ -79,7 +79,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
   ];
 
   return (
-    <aside className="bg-[#0B0F18] border border-slate-800 rounded-lg p-5 flex flex-col gap-6">
+    <aside className="bg-[#070B0A] border border-slate-800 rounded-lg p-5 flex flex-col gap-6">
       <div>
         <div className="flex items-baseline justify-between mb-2.5">
           <h2 className="text-sm font-semibold text-slate-100">
@@ -130,7 +130,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           </span>
         </div>
 
-        <div className="grid grid-cols-3 gap-1 p-1 bg-[#07090E] border border-slate-800 rounded-md">
+        <div className="grid grid-cols-3 gap-1 p-1 bg-[#030605] border border-slate-800 rounded-md">
           <button
             type="button"
             onClick={() => onChangeMode('free_3d')}
@@ -204,7 +204,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           <span>+11 r_s</span>
         </div>
 
-        <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs font-mono tabular-nums bg-[#07090E] border border-slate-800/90 rounded px-3 py-2">
+        <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs font-mono tabular-nums bg-[#030605] border border-slate-800/90 rounded px-3 py-2">
           <div>
             <div className="text-[11px] text-slate-500">Raio Físico</div>
             <div className="text-slate-200 mt-0.5">{formatDistancePt(telemetry.radiusMeters)}</div>

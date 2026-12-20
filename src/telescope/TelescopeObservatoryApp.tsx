@@ -395,9 +395,9 @@ export default function TelescopeObservatoryApp() {
   const fwhmArcsec = Number((seeingArcsec + Math.abs(focusMm) * 1.45).toFixed(2));
 
   return (
-    <div className="telescope-lab-root h-full min-h-[600px] flex flex-col bg-[#07090E] text-slate-100">
+    <div className="telescope-lab-root h-full min-h-[600px] flex flex-col bg-[#030605] text-slate-100">
       {/* Sub-header for Telescope Observatory Modes */}
-      <header className="flex items-center justify-between gap-8 px-6 py-2.5 border-b border-slate-800 bg-[#0B0F17] shrink-0">
+      <header className="flex items-center justify-between gap-8 px-6 py-2.5 border-b border-slate-800 bg-[#070B0A] shrink-0">
         <button
           type="button"
           onClick={() => setActiveView('telescope')}
@@ -418,7 +418,7 @@ export default function TelescopeObservatoryApp() {
               rx="9"
               ry="3.6"
               transform="rotate(-30 12 12)"
-              stroke="#F59E0B"
+              stroke="#11C4A0"
               strokeWidth="1.25"
             />
             <circle cx="12" cy="12" r="2" fill="currentColor" />
@@ -498,7 +498,7 @@ export default function TelescopeObservatoryApp() {
         </div>
       </header>
 
-      <div className="flex md:hidden items-center justify-around border-b border-slate-800 bg-[#0B0F17] px-2 py-1.5 text-xs shrink-0">
+      <div className="flex md:hidden items-center justify-around border-b border-slate-800 bg-[#070B0A] px-2 py-1.5 text-xs shrink-0">
         <button
           type="button"
           onClick={() => setActiveView('telescope')}
@@ -598,7 +598,7 @@ export default function TelescopeObservatoryApp() {
       {/* Main Content Area */}
       {activeView === 'telescope' && (
         <div className="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
-          <aside className="w-full lg:w-[340px] border-b lg:border-b-0 lg:border-r border-slate-800 bg-[#0B0F17] flex flex-col shrink-0 max-h-[48vh] lg:max-h-none">
+          <aside className="w-full lg:w-[340px] border-b lg:border-b-0 lg:border-r border-slate-800 bg-[#070B0A] flex flex-col shrink-0 max-h-[48vh] lg:max-h-none">
             <div className="grid grid-cols-2 border-b border-slate-800 p-1 bg-[#080B11] shrink-0">
               <button
                 type="button"
@@ -644,7 +644,7 @@ export default function TelescopeObservatoryApp() {
                       <button
                         type="button"
                         onClick={() => nudgeMount(0, currentSpeed.degPerPress)}
-                        className="py-2 bg-[#111827] hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-200 cursor-pointer"
+                        className="py-2 bg-[#101715] hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-200 cursor-pointer"
                         title="Mover para Norte (+Dec)"
                         aria-label="Mover para Norte"
                       >
@@ -655,7 +655,7 @@ export default function TelescopeObservatoryApp() {
                       <button
                         type="button"
                         onClick={() => nudgeMount(currentSpeed.degPerPress, 0)}
-                        className="py-2 bg-[#111827] hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-200 cursor-pointer"
+                        className="py-2 bg-[#101715] hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-200 cursor-pointer"
                         title="Mover para Leste (+RA)"
                         aria-label="Mover para Leste"
                       >
@@ -671,7 +671,7 @@ export default function TelescopeObservatoryApp() {
                             });
                           }
                         }}
-                        className="py-2 bg-[#111827] hover:bg-slate-800 border border-slate-800 text-[10px] font-mono text-amber-400 cursor-pointer"
+                        className="py-2 bg-[#101715] hover:bg-slate-800 border border-slate-800 text-[10px] font-mono text-amber-400 cursor-pointer"
                         title="Centralizar objeto selecionado"
                       >
                         CENTRAR
@@ -679,7 +679,7 @@ export default function TelescopeObservatoryApp() {
                       <button
                         type="button"
                         onClick={() => nudgeMount(-currentSpeed.degPerPress, 0)}
-                        className="py-2 bg-[#111827] hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-200 cursor-pointer"
+                        className="py-2 bg-[#101715] hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-200 cursor-pointer"
                         title="Mover para Oeste (-RA)"
                         aria-label="Mover para Oeste"
                       >
@@ -690,7 +690,7 @@ export default function TelescopeObservatoryApp() {
                       <button
                         type="button"
                         onClick={() => nudgeMount(0, -currentSpeed.degPerPress)}
-                        className="py-2 bg-[#111827] hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-200 cursor-pointer"
+                        className="py-2 bg-[#101715] hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-200 cursor-pointer"
                         title="Mover para Sul (-Dec)"
                         aria-label="Mover para Sul"
                       >
@@ -734,7 +734,7 @@ export default function TelescopeObservatoryApp() {
                         value={quickSearch}
                         onChange={(e) => setQuickSearch(e.target.value)}
                         placeholder="Filtrar planeta, Messier, estrela..."
-                        className="w-full bg-[#07090E] border border-slate-800 pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
+                        className="w-full bg-[#030605] border border-slate-800 pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
                       />
                     </div>
 
@@ -821,7 +821,7 @@ export default function TelescopeObservatoryApp() {
                     <select
                       value={filterId}
                       onChange={(e) => setFilterId(e.target.value as OpticalFilterId)}
-                      className="w-full bg-[#07090E] border border-slate-800 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-cyan-500"
+                      className="w-full bg-[#030605] border border-slate-800 px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-cyan-500"
                     >
                       {OPTICAL_FILTERS.map((f) => (
                         <option key={f.id} value={f.id}>
@@ -1017,7 +1017,7 @@ export default function TelescopeObservatoryApp() {
               />
 
               {selectedObject && (
-                <div className="hidden sm:block absolute bottom-3 right-3 w-[320px] bg-[#0B0F17]/95 border border-slate-800 p-3.5 text-xs">
+                <div className="hidden sm:block absolute bottom-3 right-3 w-[320px] bg-[#070B0A]/95 border border-slate-800 p-3.5 text-xs">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h2 className="text-sm font-semibold text-slate-100 truncate">
@@ -1152,7 +1152,7 @@ export default function TelescopeObservatoryApp() {
       )}
 
       {activeView === 'site' && (
-        <div className="flex-1 overflow-y-auto obs-scroll p-6 bg-[#07090E]">
+        <div className="flex-1 overflow-y-auto obs-scroll p-6 bg-[#030605]">
           <div className="max-w-[1360px] mx-auto space-y-6">
             <div className="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
@@ -1199,7 +1199,7 @@ export default function TelescopeObservatoryApp() {
                   className={`p-5 border transition-colors cursor-pointer ${
                     siteId === 'user_location'
                       ? 'bg-[#0E1522] border-cyan-500/70'
-                      : 'bg-[#0B0F17] border-slate-800 hover:border-slate-700'
+                      : 'bg-[#070B0A] border-slate-800 hover:border-slate-700'
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
@@ -1245,7 +1245,7 @@ export default function TelescopeObservatoryApp() {
                   )}
                 </div>
 
-                <div className="p-4 bg-[#0B0F17] border border-slate-800 space-y-4">
+                <div className="p-4 bg-[#070B0A] border border-slate-800 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div>
                       <h3 className="text-xs font-medium text-slate-200 flex items-center gap-1.5">
@@ -1266,25 +1266,25 @@ export default function TelescopeObservatoryApp() {
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1 font-mono text-xs">
-                    <div className="p-2.5 bg-[#07090E] border border-slate-800">
+                    <div className="p-2.5 bg-[#030605] border border-slate-800">
                       <span className="text-[10px] text-slate-500 block">Hora Local</span>
                       <span className="text-slate-100 text-sm font-semibold">
                         {simDate.toLocaleTimeString('pt-BR')}
                       </span>
                     </div>
-                    <div className="p-2.5 bg-[#07090E] border border-slate-800">
+                    <div className="p-2.5 bg-[#030605] border border-slate-800">
                       <span className="text-[10px] text-slate-500 block">Tempo Sideral (TSL)</span>
                       <span className="text-cyan-400 text-sm font-semibold">
                         {formatTimeHMS(lstHours)}
                       </span>
                     </div>
-                    <div className="p-2.5 bg-[#07090E] border border-slate-800">
+                    <div className="p-2.5 bg-[#030605] border border-slate-800">
                       <span className="text-[10px] text-slate-500 block">Altura do Sol</span>
                       <span className={sunHor.altDeg < -6 ? 'text-emerald-400 text-sm font-semibold' : 'text-amber-400 text-sm font-semibold'}>
                         {sunHor.altDeg.toFixed(1)}°
                       </span>
                     </div>
-                    <div className="p-2.5 bg-[#07090E] border border-slate-800">
+                    <div className="p-2.5 bg-[#030605] border border-slate-800">
                       <span className="text-[10px] text-slate-500 block">Condição</span>
                       <span className="text-slate-200 text-sm font-sans font-medium">
                         {sunHor.altDeg > 0
@@ -1341,7 +1341,7 @@ export default function TelescopeObservatoryApp() {
                         className={`text-left p-4 border transition-colors cursor-pointer ${
                           siteId === s.id
                             ? 'bg-slate-800/70 border-cyan-500/60'
-                            : 'bg-[#0B0F17] border-slate-800 hover:border-slate-700'
+                            : 'bg-[#070B0A] border-slate-800 hover:border-slate-700'
                         }`}
                       >
                         <div className="flex items-baseline justify-between gap-2">
@@ -1363,7 +1363,7 @@ export default function TelescopeObservatoryApp() {
                       className={`text-left p-4 border transition-colors cursor-pointer ${
                         siteId === 'custom'
                           ? 'bg-slate-800/70 border-cyan-500/60'
-                          : 'bg-[#0B0F17] border-slate-800 hover:border-slate-700'
+                          : 'bg-[#070B0A] border-slate-800 hover:border-slate-700'
                       }`}
                     >
                       <div className="flex items-baseline justify-between gap-2">
@@ -1385,7 +1385,7 @@ export default function TelescopeObservatoryApp() {
                 </div>
 
                 {siteId === 'custom' && (
-                  <div className="p-4 bg-[#0B0F17] border border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="p-4 bg-[#070B0A] border border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
                       <label className="block text-xs text-slate-400 mb-1">Latitude (°)</label>
                       <input
@@ -1400,7 +1400,7 @@ export default function TelescopeObservatoryApp() {
                             lat: Math.max(-90, Math.min(90, parseFloat(e.target.value) || 0)),
                           }))
                         }
-                        className="w-full bg-[#07090E] border border-slate-800 px-3 py-1.5 text-xs font-mono text-slate-100"
+                        className="w-full bg-[#030605] border border-slate-800 px-3 py-1.5 text-xs font-mono text-slate-100"
                       />
                     </div>
                     <div>
@@ -1417,7 +1417,7 @@ export default function TelescopeObservatoryApp() {
                             lon: Math.max(-180, Math.min(180, parseFloat(e.target.value) || 0)),
                           }))
                         }
-                        className="w-full bg-[#07090E] border border-slate-800 px-3 py-1.5 text-xs font-mono text-slate-100"
+                        className="w-full bg-[#030605] border border-slate-800 px-3 py-1.5 text-xs font-mono text-slate-100"
                       />
                     </div>
                     <div>
@@ -1433,7 +1433,7 @@ export default function TelescopeObservatoryApp() {
                             bortle: Math.max(1, Math.min(9, parseInt(e.target.value, 10) || 4)),
                           }))
                         }
-                        className="w-full bg-[#07090E] border border-slate-800 px-3 py-1.5 text-xs font-mono text-slate-100"
+                        className="w-full bg-[#030605] border border-slate-800 px-3 py-1.5 text-xs font-mono text-slate-100"
                       />
                     </div>
                   </div>

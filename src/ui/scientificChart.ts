@@ -1,6 +1,16 @@
 import { PlotConfig } from '../types.ts';
 import { formatScientific } from '../engine/constants.ts';
 
+// Unified mission-control series palette (mint primary, then neutral/ice tones)
+const SERIES_PALETTE = ['#11C4A0', '#E4EAE8', '#7DDCC5', '#F2C66D', '#5C6B67'];
+
+function fitText(ctx: CanvasRenderingContext2D, text: string, maxW: number): string {
+  if (ctx.measureText(text).width <= maxW) return text;
+  let t = text;
+  while (t.length > 3 && ctx.measureText(`${t}…`).width > maxW) t = t.slice(0, -1);
+  return `${t}…`;
+}
+
 export function renderScientificChart(
   canvas: HTMLCanvasElement,
   plot: PlotConfig,
@@ -22,13 +32,11 @@ export function renderScientificChart(
   // Background
   ctx.fillStyle = '#040807';
   ctx.fillRect(0, 0, width, height);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
+  const seriesColor = (i: number): string => SERIES_PALETTE[i % SERIES_PALETTE.length];
 
   const padLeft = 58;
   const padRight = 16;
-  const padTop = 32;
+  const padTop = 48;
   const padBottom = 38;
   const plotW = Math.max(40, width - padLeft - padRight);
   const plotH = Math.max(40, height - padTop - padBottom);
@@ -95,9 +103,9 @@ export function renderScientificChart(
   };
 
   // Grid lines & Ticks
-  ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillStyle = '#94a3b8';
-  ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+  ctx.font = '9.5px "IBM Plex Mono", ui-monospace, monospace';
+  ctx.fillStyle = '#7D8C88';
+  ctx.strokeStyle = 'rgba(190, 255, 235, 0.07)';
   ctx.lineWidth = 1;
 
   const numTicks = 4;
@@ -127,13 +135,13 @@ export function renderScientificChart(
   }
 
   // Title & Axis Labels
-  ctx.font = '600 11px "Google Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#e2e8f0';
+  ctx.font = '600 11.5px Inter, system-ui, sans-serif';
+  ctx.fillStyle = '#F4F8F7';
   ctx.textAlign = 'left';
-  ctx.fillText(plot.title, padLeft, 18);
+  ctx.fillText(fitText(ctx, plot.title, width - 24), 12, 19);
 
-  ctx.font = '10px "Google Sans", system-ui, sans-serif';
-  ctx.fillStyle = '#94a3b8';
+  ctx.font = '10px Inter, system-ui, sans-serif';
+  ctx.fillStyle = '#7D8C88';
   ctx.textAlign = 'center';
   ctx.fillText(plot.xLabel, padLeft + plotW / 2, height - 6);
 
@@ -149,9 +157,9 @@ export function renderScientificChart(
   ctx.rect(padLeft, padTop, plotW, plotH);
   ctx.clip();
 
-  for (const s of plot.series) {
-    if (s.points.length === 0) continue;
-    ctx.strokeStyle = s.color;
+  plot.series.forEach((s, si) => {
+    if (s.points.length === 0) return;
+    ctx.strokeStyle = seriesColor(si);
     ctx.lineWidth = s.dashed ? 1.4 : 2.0;
     ctx.setLineDash(s.dashed ? [5, 4] : []);
     ctx.beginPath();
@@ -168,14 +176,14 @@ export function renderScientificChart(
       }
     }
     ctx.stroke();
-  }
+  });
   ctx.setLineDash([]);
 
   // Active Marker Callout
   if (plot.marker && Number.isFinite(plot.marker.x) && Number.isFinite(plot.marker.y)) {
     const mx = toScreenX(plot.marker.x);
     const my = toScreenY(plot.marker.y);
-    const mCol = plot.marker.color ?? '#11C4A0';
+    const mCol = '#11C4A0';
 
     ctx.strokeStyle = 'rgba(17, 196, 160, 0.35)';
     ctx.lineWidth = 1;
@@ -202,23 +210,26 @@ export function renderScientificChart(
   }
   ctx.restore();
 
-  // Legend
-  let legX = width - padRight - 4;
-  ctx.font = '10px "Google Sans", system-ui, sans-serif';
-  ctx.textAlign = 'right';
-  for (let i = plot.series.length - 1; i >= 0; i--) {
-    const s = plot.series[i];
-    const textW = ctx.measureText(s.label).width;
-    ctx.fillStyle = '#cbd5e1';
-    ctx.fillText(s.label, legX, 18);
-    ctx.strokeStyle = s.color;
+  // Legend (second header row, left-aligned under the title)
+  let legX = 12;
+  ctx.font = '10px "IBM Plex Mono", ui-monospace, monospace';
+  ctx.textAlign = 'left';
+  plot.series.forEach((s, si) => {
+    const label = fitText(ctx, s.label, Math.max(40, width - legX - 30));
+    const textW = ctx.measureText(label).width;
+    if (legX + textW + 18 > width - 8) return;
+    ctx.strokeStyle = seriesColor(si);
     ctx.lineWidth = 2;
+    ctx.setLineDash(s.dashed ? [4, 3] : []);
     ctx.beginPath();
-    ctx.moveTo(legX - textW - 14, 15);
-    ctx.lineTo(legX - textW - 4, 15);
+    ctx.moveTo(legX, 33);
+    ctx.lineTo(legX + 12, 33);
     ctx.stroke();
-    legX -= textW + 24;
-  }
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#A6B3AF';
+    ctx.fillText(label, legX + 17, 36);
+    legX += textW + 32;
+  });
 
   ctx.restore();
 }

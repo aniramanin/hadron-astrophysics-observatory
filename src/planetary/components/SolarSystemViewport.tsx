@@ -1007,7 +1007,7 @@ export function SolarSystemViewport({
               onClick={() => onSelectBody(body.id)}
               className={`absolute top-0 left-0 px-2 py-0.5 text-[11px] font-medium tracking-wide whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400 ${
                 isSelected
-                  ? 'text-amber-300 bg-[#0B101B]/95 border border-amber-400/50 rounded'
+                  ? 'text-amber-300 bg-[#070B0A]/95 border border-amber-400/50 rounded'
                   : 'text-slate-300/90 hover:text-white bg-[#05070B]/75 border border-white/10 rounded'
               }`}
             >
@@ -1019,7 +1019,7 @@ export function SolarSystemViewport({
 
       {hoveredBody && (
         <div
-          className="pointer-events-none absolute z-30 px-2.5 py-1.5 rounded bg-[#0B101B]/95 border border-slate-700/80 text-xs shadow-lg"
+          className="pointer-events-none absolute z-30 px-2.5 py-1.5 rounded bg-[#070B0A]/95 border border-slate-700/80 text-xs shadow-lg"
           style={{
             left: hoveredBody.x + 14,
             top: hoveredBody.y - 10,
@@ -1032,7 +1032,7 @@ export function SolarSystemViewport({
 
       {contextLost && (
         <div className="absolute inset-0 z-40 flex items-center justify-center bg-[#05070B] text-slate-200">
-          <div className="max-w-sm border border-slate-800 bg-[#0B101B] p-6 rounded-lg text-center">
+          <div className="max-w-sm border border-slate-800 bg-[#070B0A] p-6 rounded-lg text-center">
             <h2 className="font-display text-lg font-semibold mb-2">
               Contexto 3D interrompido
             </h2>
